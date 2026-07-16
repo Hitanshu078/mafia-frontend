@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Mafia: The City - Day Discussion</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;family=IBM+Plex+Mono:wght@600&amp;family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#00344c",
+                    "primary-deep": "#0077B6",
+                    "error": "#FFB4C2",
+                    "surface-tint": "#84cfff",
+                    "outline": "#87929b",
+                    "inverse-surface": "#dee3ea",
+                    "primary": "#88d0ff",
+                    "background": "#0e1419",
+                    "surface-panel": "#07111F",
+                    "neutral": "#F3F8FF",
+                    "border-locked": "#7DD3FC",
+                    "surface": "#02040A",
+                    "surface-modal": "#08131F",
+                    "primary-fixed": "#c7e7ff",
+                    "on-tertiary-container": "#860024",
+                    "on-surface-variant": "#bdc8d2",
+                    "warning": "#F59E0B",
+                    "border-strong": "#1E5278",
+                    "secondary-fixed-dim": "#b3c9e0",
+                    "surface-card": "#091827",
+                    "on-surface": "#F3F8FF",
+                    "primary-soft": "#7DD3FC",
+                    "mafia-deep": "#8F1230",
+                    "tertiary-container": "#ff8a92",
+                    "on-secondary-fixed": "#051d2f",
+                    "on-surface-secondary": "#A9BFD6",
+                    "secondary-container": "#364b5e",
+                    "primary-fixed-dim": "#84cfff",
+                    "surface-bright": "#343a3f",
+                    "secondary": "#b3c9e0",
+                    "tertiary-fixed": "#ffdada",
+                    "surface-container": "#1b2025",
+                    "on-tertiary": "#68001a",
+                    "on-error": "#690005",
+                    "on-background": "#dee3ea",
+                    "surface-container-low": "#171c21",
+                    "on-secondary": "#1d3245",
+                    "on-secondary-fixed-variant": "#34495c",
+                    "on-secondary-container": "#a5bbd2",
+                    "inverse-on-surface": "#2b3136",
+                    "ink": "#020617",
+                    "outline-variant": "#3d4850",
+                    "border-disabled": "#334155",
+                    "border-interactive": "#00B8FF",
+                    "inverse-primary": "#00658e",
+                    "surface-container-highest": "#30353b",
+                    "border-subtle": "#12304A",
+                    "surface-deep": "#00020A",
+                    "surface-variant": "#30353b",
+                    "on-surface-faint": "#647890",
+                    "surface-container-lowest": "#090f13",
+                    "on-primary-container": "#004563",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#920028",
+                    "surface-dim": "#0e1419",
+                    "tertiary": "#E11D48",
+                    "tertiary-fixed-dim": "#ffb3b6",
+                    "error-container": "#93000a",
+                    "surface-container-high": "#252b30",
+                    "mafia-crimson": "#E11D48",
+                    "on-primary-fixed-variant": "#004c6c",
+                    "primary-container": "#00b8ff",
+                    "on-tertiary-fixed": "#40000c",
+                    "surface-card-elevated": "#0D2236",
+                    "on-primary-fixed": "#001e2e",
+                    "surface-canvas": "#050914",
+                    "success": "#22C55E",
+                    "secondary-fixed": "#cfe5fd"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "2xl": "48px",
+                    "tap-target": "44px",
+                    "4xl": "96px",
+                    "sm": "8px",
+                    "3xl": "64px",
+                    "md": "16px",
+                    "xl": "32px",
+                    "lg": "24px",
+                    "page-mobile": "24px",
+                    "page-desktop": "48px",
+                    "none": "0px",
+                    "gutter": "16px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "headline-hero": [
+                            "Barlow Condensed"
+                    ],
+                    "label-lg": [
+                            "Inter"
+                    ],
+                    "code-md": [
+                            "IBM Plex Mono"
+                    ],
+                    "headline-md": [
+                            "Space Grotesk"
+                    ],
+                    "body-sm": [
+                            "Inter"
+                    ],
+                    "label-sm": [
+                            "Inter"
+                    ],
+                    "headline-sm": [
+                            "Space Grotesk"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "headline-lg": [
+                            "Barlow Condensed"
+                    ],
+                    "label-md": [
+                            "Inter"
+                    ],
+                    "headline-display": [
+                            "Barlow Condensed"
+                    ],
+                    "code-lg": [
+                            "IBM Plex Mono"
+                    ]
+            },
+            "fontSize": {
+                    "headline-hero": [
+                            "60px",
+                            {
+                                    "lineHeight": "0.95",
+                                    "letterSpacing": "0.06em",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "label-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "letterSpacing": "0.02em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "code-md": [
+                            "18px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "letterSpacing": "0.12em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-md": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-sm": [
+                            "14px",
+                            {
+                                    "lineHeight": "1.45",
+                                    "letterSpacing": "0em",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "1.0",
+                                    "letterSpacing": "0.08em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-sm": [
+                            "24px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "0em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.55",
+                                    "letterSpacing": "0em",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "1.55",
+                                    "letterSpacing": "0em",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg": [
+                            "40px",
+                            {
+                                    "lineHeight": "1.0",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "label-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "letterSpacing": "0.04em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-display": [
+                            "88px",
+                            {
+                                    "lineHeight": "0.95",
+                                    "letterSpacing": "0.08em",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "code-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.0",
+                                    "letterSpacing": "0.12em",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .blue-glow { box-shadow: 0 0 15px rgba(0, 184, 255, 0.4); }
+        .ice-glow { box-shadow: 0 0 15px rgba(125, 211, 252, 0.3); }
+        .red-glow { box-shadow: 0 0 15px rgba(225, 29, 72, 0.4); }
+        .inset-highlight { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1); }
+        .film-grain {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0.03;
+            background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+        }
+        .bg-daylight-gradient {
+            background: radial-gradient(circle at 50% 0%, rgba(0, 119, 182, 0.15) 0%, rgba(5, 9, 20, 1) 70%);
+        }
+        
+        /* Landscape blocker */
+        @media (max-height: 400px) and (orientation: landscape) {
+            .landscape-blocker {
+                display: flex !important;
+            }
+            .main-content-wrapper {
+                display: none !important;
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-canvas text-on-surface min-h-screen flex flex-col font-body-md overflow-x-hidden relative selection:bg-primary-container selection:text-on-primary-container">
+<div class="film-grain"></div>
+<!-- Landscape Blocker Overlay -->
+<div class="landscape-blocker hidden fixed inset-0 z-[100] bg-surface-deep flex-col items-center justify-center p-gutter text-center border-y-4 border-mafia-crimson">
+<span class="material-symbols-outlined text-mafia-crimson text-6xl mb-lg" style="font-variation-settings: 'FILL' 1;">screen_rotation</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-sm">ROTATE DEVICE</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">This dossier requires portrait orientation for optimal viewing. Please rotate your device to continue.</p>
+</div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface-deep/80 backdrop-blur-md shadow-md shadow-mafia-deep/10 border-b border-border-subtle">
+<div class="flex justify-between items-center px-gutter h-tap-target w-full">
+<button class="text-on-surface-variant hover:bg-surface-card-elevated transition-colors active:scale-95 duration-150 ease-in-out p-sm rounded-lg flex items-center justify-center h-full aspect-square">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm tracking-widest font-black text-mafia-crimson uppercase">MAFIA: THE CITY</h1>
+<button class="text-on-surface-variant hover:bg-surface-card-elevated transition-colors active:scale-95 duration-150 ease-in-out p-sm rounded-lg flex items-center justify-center h-full aspect-square">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="main-content-wrapper flex-1 mt-tap-target mb-20 bg-daylight-gradient relative z-10 flex flex-col">
+<!-- Day/Phase Header & Timer -->
+<section class="w-full px-gutter pt-lg pb-md flex flex-col items-center justify-center border-b border-border-subtle bg-surface-deep/40">
+<div class="flex items-center gap-2 mb-xs">
+<span class="material-symbols-outlined text-primary-soft text-sm">light_mode</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface tracking-widest uppercase">Day 1 — Discussion</h2>
+</div>
+<div class="relative group mt-sm">
+<!-- Extended State Simulation (Ice Glow) -->
+<div class="absolute -inset-2 bg-primary/20 blur-xl rounded-full opacity-50"></div>
+<div class="relative flex items-center gap-md bg-surface-card border border-border-interactive px-lg py-sm rounded-DEFAULT ice-glow inset-highlight">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">timer</span>
+<span class="font-code-lg text-code-lg text-primary tracking-widest">03:45</span>
+</div>
+</div>
+<!-- Host Extension Controls -->
+<div class="mt-md flex gap-sm">
+<button class="flex items-center gap-xs px-md py-xs rounded-DEFAULT border border-border-interactive bg-surface-card hover:bg-surface-card-elevated text-primary transition-colors active:scale-95 text-label-sm font-label-sm uppercase inset-highlight">
+<span class="material-symbols-outlined text-[16px]">add</span>
+                    30s Extension
+                </button>
+<button class="flex items-center gap-xs px-md py-xs rounded-DEFAULT border border-border-disabled bg-surface-container text-on-surface-faint cursor-not-allowed text-label-sm font-label-sm uppercase relative group" disabled="">
+<span class="material-symbols-outlined text-[16px]">add</span>
+                    Max Ext.
+                    <!-- Tooltip -->
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-sm py-xs bg-surface-deep border border-border-subtle text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                        Max time reached
+                    </div>
+</button>
+</div>
+</section>
+<!-- Dossier Grid -->
+<section class="flex-1 p-gutter overflow-y-auto">
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-md pb-24">
+<!-- Player Card: Self -->
+<button class="relative bg-surface-card border border-border-strong rounded-DEFAULT inset-highlight overflow-hidden flex flex-col active:scale-[0.98] transition-transform text-left">
+<div class="aspect-square bg-surface-deep w-full relative">
+<img alt="Player avatar" class="w-full h-full object-cover opacity-80 mix-blend-luminosity" data-alt="A striking portrait of a male suspect with a rugged, tense expression, set against a stark, shadowed concrete background. The lighting is intensely cinematic, employing a deep blue-noir hue with a subtle electric blue rim light tracing his jawline. The atmosphere evokes a gritty, high-stakes interrogation scene within a midnight graphic novel aesthetic. High contrast and deep shadows emphasize the moody, dossier-like presentation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8awZS48DzZX6BGwNhkNYYRZ2Y7zrENB4ap5eN7G0TmpNpUauls5ORbldWLihDkgqyvp0_XfVw1fiR3PHECUTMcFvkft3HRNlTJP4XiT5vjv7PqXCrb4k99YfbgguXXJCUWp5Jz5dke5a9aBJFBc9y3iOmyPP3Yip1B9RlZZ8bQOxVbSjZT1IRL7E3Dib_hRUfpIsxIIhEuRW7H3HjbeLdIHfKR0l7zuI-yhSm7V_a1XISEU3YCKyLYErIikPbiMWLBlILktsOfCA"/>
+<div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-surface-card to-transparent h-1/2"></div>
+<div class="absolute top-sm right-sm bg-surface-deep/80 backdrop-blur text-primary-soft border border-border-subtle px-2 py-0.5 rounded text-[10px] font-code-md tracking-widest uppercase">
+                            You
+                        </div>
+</div>
+<div class="p-sm flex flex-col">
+<span class="font-label-md text-label-md text-on-surface truncate">V. CROSS</span>
+<span class="font-label-sm text-label-sm text-on-surface-faint mt-xs">ALIVE</span>
+</div>
+</button>
+<!-- Player Card: Target/Suspect -->
+<button class="relative bg-surface-card border border-border-interactive rounded-DEFAULT inset-highlight overflow-hidden flex flex-col active:scale-[0.98] transition-transform text-left blue-glow">
+<div class="aspect-square bg-surface-deep w-full relative">
+<img alt="Player avatar" class="w-full h-full object-cover opacity-90 mix-blend-luminosity" data-alt="A dramatic profile shot of a female suspect with sharp features, partially obscured by heavy cinematic shadows. The setting is a minimalist, dark urban environment bathed in a cold, deep navy-blue light. A distinct, bright ice-blue rim light highlights the contour of her face and shoulder, conveying tension and focus. The overall mood is stylized, brutalist-noir, reminiscent of a high-contrast comic book panel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD63dhRX8piUvXpCdimYLlZKuOTJlxXzhUAXcTMBffSMpztn7-KIG9z0Robr_yBO4V9YPu7p7tzADCbXgAdb0gbHM-2RoTRb1XtJYv1XULiKguY51OyLoanoHBIlmee-pU83v-XnKTmd0EI_WfZYg6xcKTNU4YGTHorCtU2r6x9LggOX3nMljKmHciqnuWsjQjFiCTrlfcVCm5KCARZL8qEt90ONCVL-goXv23qm9wFN4nuPDKZ2xS8Vhe1YtRPAPJBkMji6jre_XU"/>
+<div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-surface-card to-transparent h-1/2"></div>
+</div>
+<div class="p-sm flex flex-col">
+<span class="font-label-md text-label-md text-primary truncate">E. WINTERS</span>
+<span class="font-label-sm text-label-sm text-primary-soft mt-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">visibility</span>
+                            SUSPECTED
+                        </span>
+</div>
+</button>
+<!-- Player Card: Standard -->
+<button class="relative bg-surface-card border border-border-subtle rounded-DEFAULT inset-highlight overflow-hidden flex flex-col active:scale-[0.98] transition-transform text-left hover:border-border-strong">
+<div class="aspect-square bg-surface-deep w-full relative">
+<div class="w-full h-full flex items-center justify-center bg-surface-container text-on-surface-faint">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'wght' 200;">person</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-surface-card to-transparent h-1/2"></div>
+</div>
+<div class="p-sm flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant truncate">J. BLACK</span>
+<span class="font-label-sm text-label-sm text-on-surface-faint mt-xs">ALIVE</span>
+</div>
+</button>
+<!-- Player Card: Dead/Disabled -->
+<div class="relative bg-surface-card/40 border border-border-disabled border-dashed rounded-DEFAULT overflow-hidden flex flex-col text-left opacity-60">
+<div class="aspect-square bg-surface-deep w-full relative">
+<img alt="Player avatar" class="w-full h-full object-cover grayscale opacity-30 mix-blend-multiply" data-alt="A faded, low-contrast portrait of a male figure rendered in stark black and white, resembling an archived or heavily redacted dossier photograph. The image is grainy and desaturated, placed against a pitch-black background. There are no rim lights; the subject appears flat and distant, visually communicating elimination or absence within a dark, gritty noir visual language." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbKu-aLX3tY6U3LJIBQtdrpZf94FTghRjNDrjhZTqql62b1o_4e6kad5MMSnC1ckxHE-xrPcfMOZneyWzuih4OTBCI_DfrEwQiC8IcKO38QlO8p509uhz5D3STgYWi7Orys4gsFPE_MU1DYC6bbsVTMTCiwpFFnzEf-B4CfmVnggK3GcF97y3RwAOdm3haVvsSm30pDHEKqLfXIsaC-pbu7d2A-iUOJidkukV0KV1FrvgQxQZ-RJpoa639FC7XS6_PovsdeDeYeSk"/>
+<div class="absolute inset-0 flex items-center justify-center bg-surface-deep/60">
+<span class="material-symbols-outlined text-mafia-crimson text-3xl" style="font-variation-settings: 'FILL' 1;">close</span>
+</div>
+</div>
+<div class="p-sm flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-faint line-through truncate">M. STEEL</span>
+<span class="font-label-sm text-label-sm text-mafia-crimson mt-xs">ELIMINATED</span>
+</div>
+</div>
+<!-- Player Card: Standard -->
+<button class="relative bg-surface-card border border-border-subtle rounded-DEFAULT inset-highlight overflow-hidden flex flex-col active:scale-[0.98] transition-transform text-left hover:border-border-strong">
+<div class="aspect-square bg-surface-deep w-full relative">
+<div class="w-full h-full flex items-center justify-center bg-surface-container text-on-surface-faint">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'wght' 200;">person</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-surface-card to-transparent h-1/2"></div>
+</div>
+<div class="p-sm flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant truncate">S. REED</span>
+<span class="font-label-sm text-label-sm text-on-surface-faint mt-xs">ALIVE</span>
+</div>
+</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 border-t border-border-strong bg-surface-panel shadow-[0_-4px_12px_rgba(0,0,0,0.5)] md:hidden">
+<div class="flex justify-around items-center h-20 w-full px-md pb-safe">
+<button class="flex flex-col items-center justify-center text-on-surface-faint p-2 hover:text-on-surface hover:bg-surface-container transition-all active:scale-90 w-16">
+<span class="material-symbols-outlined mb-1">home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary-soft shadow-[0_0_15px_rgba(125,211,252,0.3)] bg-surface-card-elevated rounded-xl p-2 hover:text-on-surface hover:bg-surface-container transition-all active:scale-90 w-16">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">group</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-faint p-2 hover:text-on-surface hover:bg-surface-container transition-all active:scale-90 w-16">
+<span class="material-symbols-outlined mb-1">history</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-faint p-2 hover:text-on-surface hover:bg-surface-container transition-all active:scale-90 w-16">
+<span class="material-symbols-outlined mb-1">person</span>
+</button>
+</div>
+</nav>
+<!-- FAB Placeholder Area -->
+<div class="fixed bottom-24 right-gutter z-40">
+<!-- Space reserved for future FAB -->
+</div>
+</body></html>

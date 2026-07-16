@@ -1,0 +1,14 @@
+{
+  "name": "mafia-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:tokens": "tsx scripts/build-tokens.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "playwright": "^1.61.1",
+    "tsx": "^4.7.1",
+    "yaml": "^2.3.4"
+  }
+}

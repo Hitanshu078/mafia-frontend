@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dawn - Save</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;family=IBM+Plex+Mono:wght@600&amp;family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#84cfff",
+                        "neutral": "#F3F8FF",
+                        "on-tertiary-fixed": "#40000c",
+                        "inverse-surface": "#dee3ea",
+                        "surface-bright": "#343a3f",
+                        "on-tertiary-container": "#860024",
+                        "tertiary-fixed": "#ffdada",
+                        "tertiary": "#E11D48",
+                        "error": "#FFB4C2",
+                        "on-secondary-fixed": "#051d2f",
+                        "error-container": "#93000a",
+                        "surface-card": "#091827",
+                        "warning": "#F59E0B",
+                        "surface-container-highest": "#30353b",
+                        "secondary": "#b3c9e0",
+                        "primary-container": "#00b8ff",
+                        "inverse-primary": "#00658e",
+                        "border-disabled": "#334155",
+                        "surface": "#02040A",
+                        "border-interactive": "#00B8FF",
+                        "border-locked": "#7DD3FC",
+                        "secondary-fixed": "#cfe5fd",
+                        "primary": "#88d0ff",
+                        "on-primary": "#00344c",
+                        "surface-tint": "#84cfff",
+                        "surface-container": "#1b2025",
+                        "on-primary-fixed-variant": "#004c6c",
+                        "success": "#22C55E",
+                        "on-surface": "#dee3ea",
+                        "surface-canvas": "#050914",
+                        "primary-soft": "#7DD3FC",
+                        "on-error": "#690005",
+                        "mafia-deep": "#8F1230",
+                        "on-surface-secondary": "#A9BFD6",
+                        "border-subtle": "#12304A",
+                        "surface-panel": "#07111F",
+                        "surface-dim": "#0e1419",
+                        "surface-modal": "#08131F",
+                        "on-secondary-container": "#a5bbd2",
+                        "on-tertiary": "#68001a",
+                        "on-background": "#dee3ea",
+                        "outline": "#87929b",
+                        "tertiary-container": "#ff8a92",
+                        "surface-deep": "#00020A",
+                        "ink": "#020617",
+                        "secondary-container": "#364b5e",
+                        "secondary-fixed-dim": "#b3c9e0",
+                        "primary-fixed": "#c7e7ff",
+                        "outline-variant": "#3d4850",
+                        "on-primary-container": "#004563",
+                        "surface-variant": "#30353b",
+                        "on-tertiary-fixed-variant": "#920028",
+                        "on-primary-fixed": "#001e2e",
+                        "inverse-on-surface": "#2b3136",
+                        "on-secondary-fixed-variant": "#34495c",
+                        "border-strong": "#1E5278",
+                        "background": "#0e1419",
+                        "tertiary-fixed-dim": "#ffb3b6",
+                        "on-secondary": "#1d3245",
+                        "surface-card-elevated": "#0D2236",
+                        "surface-container-low": "#171c21",
+                        "surface-container-high": "#252b30",
+                        "mafia-crimson": "#E11D48",
+                        "on-surface-faint": "#647890",
+                        "surface-container-lowest": "#090f13",
+                        "on-error-container": "#ffdad6",
+                        "on-surface-variant": "#bdc8d2",
+                        "primary-deep": "#0077B6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "2xl": "48px",
+                        "md": "16px",
+                        "page-desktop": "48px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "page-mobile": "24px",
+                        "tap-target": "44px",
+                        "none": "0px",
+                        "4xl": "96px",
+                        "lg": "24px",
+                        "3xl": "64px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "code-lg": ["IBM Plex Mono"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-hero": ["Barlow Condensed"],
+                        "body-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "code-md": ["IBM Plex Mono"],
+                        "headline-sm": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"],
+                        "headline-display": ["Barlow Condensed"],
+                        "headline-lg": ["Barlow Condensed"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.08em", "fontWeight": "600" }],
+                        "code-lg": ["32px", { "lineHeight": "1.0", "letterSpacing": "0.12em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.45", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.55", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "headline-hero": ["60px", { "lineHeight": "0.95", "letterSpacing": "0.06em", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "1.55", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "label-lg": ["18px", { "lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1.1", "letterSpacing": "0.04em", "fontWeight": "600" }],
+                        "code-md": ["18px", { "lineHeight": "1.1", "letterSpacing": "0.12em", "fontWeight": "600" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.2", "letterSpacing": "0em", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "1.1", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-display": ["88px", { "lineHeight": "0.95", "letterSpacing": "0.08em", "fontWeight": "800" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .ice-glow {
+            box-shadow: 0 0 15px rgba(125, 211, 252, 0.4), inset 0 0 10px rgba(125, 211, 252, 0.2);
+        }
+        .bg-geometric-shield {
+            background-image: linear-gradient(rgba(125, 211, 252, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(125, 211, 252, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: center center;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-deep text-on-surface font-body-md min-h-screen flex flex-col items-center justify-center relative overflow-hidden">
+<!-- Ambient Background / Abstract Geometric Shield -->
+<div class="absolute inset-0 bg-geometric-shield z-0 pointer-events-none opacity-20"></div>
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(125,211,252,0.1)_0%,transparent_70%)] z-0 pointer-events-none"></div>
+<!-- Main Canvas -->
+<main class="relative z-10 w-full max-w-[420px] px-page-mobile flex flex-col items-center gap-xl">
+<!-- Opening State Title Beat -->
+<div class="flex flex-col items-center text-center gap-sm">
+<span class="material-symbols-outlined text-border-locked text-[48px]" style="font-variation-settings: 'FILL' 1;">
+                shield_locked
+            </span>
+<h1 class="font-headline-display text-headline-display text-on-surface tracking-widest uppercase">
+                THE CITY AWAKENS
+            </h1>
+</div>
+<!-- Outcome Card -->
+<div class="w-full bg-surface-card border border-border-locked rounded-xl p-lg flex flex-col items-center gap-md ice-glow relative overflow-hidden">
+<!-- Inset Highlight -->
+<div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-primary-soft to-transparent opacity-50"></div>
+<div class="flex flex-col items-center text-center z-10">
+<span class="material-symbols-outlined text-border-locked text-[32px] mb-xs" style="font-variation-settings: 'FILL' 0;">
+                    medical_services
+                </span>
+<h2 class="font-headline-md text-headline-md text-border-locked">
+                    The city survived the night.
+                </h2>
+<p class="font-body-sm text-body-sm text-on-surface-secondary mt-sm">
+                    A clinical intervention disrupted the syndicate's operation. No casualties reported.
+                </p>
+</div>
+<!-- Graphic Element within card -->
+<div class="w-full h-24 mt-sm border border-border-subtle rounded-lg bg-surface-deep/50 flex items-center justify-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(125,211,252,0.05)_50%,transparent_75%)] bg-[length:10px_10px]"></div>
+<img alt="Abstract clinical imagery" class="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-screen" data-alt="A moody, high-contrast digital illustration of a glowing cyan medical cross or shield icon set against a deep blue-black cinematic background. The scene features clinical, precise rim lighting in ice blue, creating a high-tech, graphic novel aesthetic. Subtle geometric patterns and a faint mist add depth and tension. The mood is sterile yet hopeful, characteristic of a midnight comic-noir style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuApVePvw3cDTtjEOi8xrOz6CCUSTyUZJFH7DdOrI6HMRJI_WtCQLOQzCXkLFumYuqJZMYlGW9L-Ud6OTs93n4vgiNyLY-sx2U2cv9OTdEpd9mEEHSanvOx4aavPZ45UbSWnLn46mecLwTNOk7DBulmI2GdtKXqRYH87weI2AgUr0OMQftvYTyZwgNaZk6K41qX2HhczPMCiqfq87WVKZOQuEKNuu5xg6G8NObAv9PmkKSjS5x6_sEO5A1dCLE-L2y8l-h9HNsva0hQ"/>
+<span class="font-code-lg text-code-lg text-primary-soft z-10 tracking-[0.2em] relative">SECURED</span>
+</div>
+</div>
+<!-- Timer / Action (Visual Demotion) -->
+<div class="mt-xl flex flex-col items-center gap-xs">
+<span class="font-label-sm text-label-sm text-on-surface-faint uppercase">Next phase in</span>
+<div class="font-code-lg text-code-lg text-on-surface-secondary bg-surface-dim border border-border-subtle px-md py-xs rounded">
+                00:45
+            </div>
+</div>
+<button class="mt-md w-full bg-surface-deep border border-border-strong text-primary-soft font-label-lg text-label-lg py-md rounded-lg flex items-center justify-center gap-sm hover:border-border-locked hover:bg-surface-card transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">
+                arrow_forward
+            </span>
+            PROCEED
+        </button>
+</main>
+<!-- Landscape Blocker Overlay (Hidden by default, assumed CSS logic handles display on landscape) -->
+<div class="fixed inset-0 bg-surface-deep z-[100] hidden flex-col items-center justify-center landscape:flex text-center p-page-desktop">
+<span class="material-symbols-outlined text-error text-[64px] mb-md" style="font-variation-settings: 'FILL' 0;">
+            screen_rotation
+        </span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Rotate Device</h2>
+<p class="font-body-md text-body-md text-on-surface-secondary mt-sm max-w-[300px]">
+            This dossier requires portrait orientation for optimal viewing.
+        </p>
+</div>
+</body></html>

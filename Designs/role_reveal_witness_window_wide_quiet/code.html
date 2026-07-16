@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mafia - Villager Role Reveal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@700&amp;family=Barlow+Condensed:wght@800&amp;family=IBM+Plex+Mono:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface": "#dee3ea",
+                        "secondary-fixed": "#cfe5fd",
+                        "surface-modal": "#08131F",
+                        "surface-deep": "#00020A",
+                        "tertiary": "#E11D48",
+                        "surface": "#02040A",
+                        "border-strong": "#1E5278",
+                        "warning": "#F59E0B",
+                        "inverse-on-surface": "#2b3136",
+                        "on-error": "#690005",
+                        "mafia-deep": "#8F1230",
+                        "surface-container": "#1b2025",
+                        "primary-container": "#00b8ff",
+                        "on-tertiary-fixed-variant": "#920028",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed": "#001e2e",
+                        "on-surface-secondary": "#A9BFD6",
+                        "secondary": "#b3c9e0",
+                        "surface-card-elevated": "#0D2236",
+                        "on-surface-faint": "#647890",
+                        "secondary-container": "#364b5e",
+                        "inverse-surface": "#dee3ea",
+                        "tertiary-container": "#ff8a92",
+                        "on-primary-container": "#004563",
+                        "border-locked": "#7DD3FC",
+                        "success": "#22C55E",
+                        "surface-container-high": "#252b30",
+                        "outline": "#87929b",
+                        "surface-panel": "#07111F",
+                        "outline-variant": "#3d4850",
+                        "tertiary-fixed-dim": "#ffb3b6",
+                        "surface-container-low": "#171c21",
+                        "secondary-fixed-dim": "#b3c9e0",
+                        "border-disabled": "#334155",
+                        "on-background": "#dee3ea",
+                        "primary-fixed-dim": "#84cfff",
+                        "on-secondary-fixed": "#051d2f",
+                        "mafia-crimson": "#E11D48",
+                        "ink": "#020617",
+                        "primary-fixed": "#c7e7ff",
+                        "on-tertiary-fixed": "#40000c",
+                        "neutral": "#F3F8FF",
+                        "surface-container-highest": "#30353b",
+                        "surface-card": "#091827",
+                        "on-secondary-container": "#a5bbd2",
+                        "error-container": "#93000a",
+                        "surface-bright": "#343a3f",
+                        "tertiary-fixed": "#ffdada",
+                        "surface-variant": "#30353b",
+                        "surface-dim": "#0e1419",
+                        "primary-soft": "#7DD3FC",
+                        "on-tertiary-container": "#860024",
+                        "primary-deep": "#0077B6",
+                        "on-secondary": "#1d3245",
+                        "background": "#0e1419",
+                        "surface-canvas": "#050914",
+                        "on-tertiary": "#68001a",
+                        "on-primary-fixed-variant": "#004c6c",
+                        "border-subtle": "#12304A",
+                        "surface-tint": "#84cfff",
+                        "inverse-primary": "#00658e",
+                        "error": "#FFB4C2",
+                        "on-surface-variant": "#bdc8d2",
+                        "on-secondary-fixed-variant": "#34495c",
+                        "on-primary": "#00344c",
+                        "surface-container-lowest": "#090f13",
+                        "primary": "#88d0ff",
+                        "border-interactive": "#00B8FF"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    spacing: {
+                        "lg": "24px",
+                        "tap-target": "44px",
+                        "md": "16px",
+                        "page-desktop": "48px",
+                        "sm": "8px",
+                        "4xl": "96px",
+                        "gutter": "16px",
+                        "3xl": "64px",
+                        "page-mobile": "24px",
+                        "xl": "32px",
+                        "2xl": "48px",
+                        "xs": "4px",
+                        "none": "0px"
+                    },
+                    fontFamily: {
+                        "label-sm": ["Inter"],
+                        "headline-sm": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"],
+                        "headline-display": ["Barlow Condensed"],
+                        "code-md": ["IBM Plex Mono"],
+                        "label-lg": ["Inter"],
+                        "code-lg": ["IBM Plex Mono"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Barlow Condensed"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-hero": ["Barlow Condensed"]
+                    },
+                    fontSize: {
+                        "label-sm": ["12px", { lineHeight: "1.0", letterSpacing: "0.08em", fontWeight: "600" }],
+                        "headline-sm": ["24px", { lineHeight: "1.2", letterSpacing: "0em", fontWeight: "700" }],
+                        "headline-md": ["32px", { lineHeight: "1.1", letterSpacing: "-0.01em", fontWeight: "700" }],
+                        "headline-display": ["88px", { lineHeight: "0.95", letterSpacing: "0.08em", fontWeight: "800" }],
+                        "code-md": ["18px", { lineHeight: "1.1", letterSpacing: "0.12em", fontWeight: "600" }],
+                        "label-lg": ["18px", { lineHeight: "1.1", letterSpacing: "0.02em", fontWeight: "600" }],
+                        "code-lg": ["32px", { lineHeight: "1.0", letterSpacing: "0.12em", fontWeight: "600" }],
+                        "body-md": ["16px", { lineHeight: "1.55", letterSpacing: "0em", fontWeight: "400" }],
+                        "headline-lg": ["40px", { lineHeight: "1.0", letterSpacing: "0.05em", fontWeight: "800" }],
+                        "body-sm": ["14px", { lineHeight: "1.45", letterSpacing: "0em", fontWeight: "400" }],
+                        "body-lg": ["18px", { lineHeight: "1.55", letterSpacing: "0em", fontWeight: "400" }],
+                        "label-md": ["14px", { lineHeight: "1.1", letterSpacing: "0.04em", fontWeight: "600" }],
+                        "headline-hero": ["60px", { lineHeight: "0.95", letterSpacing: "0.06em", fontWeight: "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.055;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        .vignette-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0, 2, 10, 0.8) 100%);
+            opacity: 0.5;
+        }
+        .blue-glow {
+            box-shadow: 0 0 15px rgba(0, 184, 255, 0.3);
+        }
+        .ice-glow {
+            box-shadow: 0 0 20px rgba(125, 211, 252, 0.4);
+        }
+        .inset-highlight {
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-deep text-on-surface min-h-screen flex flex-col relative overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<div class="noise-overlay"></div>
+<div class="vignette-overlay"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-lg h-tap-target bg-surface-deep dark:bg-surface-deep border-b border-border-strong text-primary dark:text-primary-soft font-headline-display text-headline-sm uppercase tracking-widest">
+<button aria-label="Go back" class="flex items-center justify-center hover:text-primary-container transition-colors active:scale-95 duration-150 w-tap-target h-tap-target">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</button>
+<h1 class="flex-1 text-center font-headline-display text-headline-lg text-on-surface tracking-tighter uppercase m-0">ROLE ASSIGNMENT</h1>
+<div class="w-tap-target h-tap-target"></div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col pt-3xl pb-4xl px-page-mobile md:px-page-desktop relative z-10 max-w-4xl mx-auto w-full">
+<!-- Hero Illustration Area (Bento-style Dossier Frame) -->
+<div class="flex-1 w-full bg-surface-panel border border-border-subtle rounded-xl overflow-hidden relative mb-xl inset-highlight flex flex-col justify-end">
+<div class="absolute inset-0 z-0">
+<img alt="A desaturated, moody cityscape viewed through a large rain-streaked window at night. The atmosphere is quiet, tense, and cinematic, rendered in deep black-blue tones with minimal contrast. A small, solitary silhouette of a civilian in a 1940s trench coat stands in the lower third, dwarfed by the massive window frame and urban expanse outside. The lighting is low-key, evoking a classic film noir mystery setting." class="w-full h-full object-cover opacity-60 mix-blend-luminosity" data-alt="A desaturated, moody cityscape viewed through a large rain-streaked window at night. The atmosphere is quiet, tense, and cinematic, rendered in deep black-blue tones with minimal contrast. A small, solitary silhouette of a civilian in a 1940s trench coat stands in the lower third, dwarfed by the massive window frame and urban expanse outside. The lighting is low-key, evoking a classic film noir mystery setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADBEAbb6h0K-__n7v0ish1gQGJovp1N31I683hS-YJfuxVU1If7B78VrSPXHlplJtQ_lwfc7AWFUolKHDTzaqVNLOdwy4cqxSbiCXODzGXd6g5jNxkEWVz9Y4kuXphHKEUYPPuIp7XSnXKykb2HjI6D05zCSY_hbeyOgx2Oq14gZqzXudwkMBDovsmhrSS13xC2HYSk38sVJDt4w45aZiR8ciciwFenYlTo22_JT9OusrbiLUi6bGenKslL5yd2RMlOLwr3X66vdY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-panel via-surface-panel/50 to-transparent"></div>
+</div>
+<div class="relative z-10 p-lg text-center flex flex-col items-center justify-end h-full pt-4xl">
+<!-- Role Identity Elements -->
+<div class="mb-sm">
+<span class="material-symbols-outlined text-on-surface-secondary text-[48px]" style="font-variation-settings: 'FILL' 0;">visibility</span>
+</div>
+<h2 class="font-headline-display text-headline-display text-on-surface uppercase tracking-widest m-0 leading-none drop-shadow-lg">VILLAGER</h2>
+<p class="font-body-lg text-body-lg text-on-surface-secondary mt-md max-w-md mx-auto">Find the Mafia. Vote them out.</p>
+</div>
+</div>
+<!-- Sticky Footer CTA -->
+<div class="fixed bottom-0 left-0 w-full p-page-mobile bg-gradient-to-t from-surface-deep via-surface-deep/90 to-transparent z-50 flex justify-center pb-safe">
+<button class="w-full max-w-md bg-primary-container text-ink font-label-lg text-label-lg uppercase tracking-wider py-md px-lg rounded flex items-center justify-center gap-sm blue-glow transition-transform active:scale-95 inset-highlight border border-primary">
+                I understand my role
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">check_circle</span>
+</button>
+</div>
+</main>
+</body></html>

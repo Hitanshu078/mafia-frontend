@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mafia Night Phase - Dossier</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;family=IBM+Plex+Mono:wght@600&amp;family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "background": "#0e1419",
+                "primary": "#88d0ff",
+                "on-primary-fixed": "#001e2e",
+                "border-disabled": "#334155",
+                "on-surface": "#dee3ea",
+                "outline-variant": "#3d4850",
+                "on-background": "#dee3ea",
+                "secondary": "#b3c9e0",
+                "surface-container": "#1b2025",
+                "surface-bright": "#343a3f",
+                "on-error": "#690005",
+                "error-container": "#93000a",
+                "primary-deep": "#0077B6",
+                "on-primary-container": "#004563",
+                "on-error-container": "#ffdad6",
+                "primary-container": "#00b8ff",
+                "tertiary-container": "#ff8a92",
+                "primary-fixed": "#c7e7ff",
+                "surface-canvas": "#050914",
+                "primary-fixed-dim": "#84cfff",
+                "on-secondary": "#1d3245",
+                "on-secondary-fixed-variant": "#34495c",
+                "on-primary-fixed-variant": "#004c6c",
+                "on-secondary-container": "#a5bbd2",
+                "border-locked": "#7DD3FC",
+                "inverse-surface": "#dee3ea",
+                "surface-container-lowest": "#090f13",
+                "on-primary": "#02040A",
+                "secondary-fixed": "#cfe5fd",
+                "on-surface-faint": "#647890",
+                "border-subtle": "#12304A",
+                "success": "#22C55E",
+                "inverse-primary": "#00658e",
+                "on-secondary-fixed": "#051d2f",
+                "surface-card-elevated": "#0D2236",
+                "on-tertiary-fixed-variant": "#920028",
+                "surface-container-highest": "#30353b",
+                "on-tertiary-fixed": "#40000c",
+                "secondary-container": "#364b5e",
+                "mafia-deep": "#8F1230",
+                "ink": "#020617",
+                "tertiary": "#E11D48",
+                "surface-tint": "#84cfff",
+                "surface-modal": "#08131F",
+                "surface": "#02040A",
+                "outline": "#87929b",
+                "border-interactive": "#00B8FF",
+                "surface-deep": "#00020A",
+                "on-surface-variant": "#bdc8d2",
+                "surface-dim": "#0e1419",
+                "on-surface-secondary": "#A9BFD6",
+                "surface-panel": "#07111F",
+                "primary-soft": "#7DD3FC",
+                "border-strong": "#1E5278",
+                "on-tertiary-container": "#860024",
+                "error": "#FFB4C2",
+                "warning": "#F59E0B",
+                "secondary-fixed-dim": "#b3c9e0",
+                "tertiary-fixed-dim": "#ffb3b6",
+                "surface-container-low": "#171c21",
+                "neutral": "#F3F8FF",
+                "inverse-on-surface": "#2b3136",
+                "on-tertiary": "#68001a",
+                "mafia-crimson": "#E11D48",
+                "tertiary-fixed": "#ffdada",
+                "surface-variant": "#30353b",
+                "surface-container-high": "#252b30",
+                "surface-card": "#091827"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+        },
+        "spacing": {
+                "2xl": "48px",
+                "page-desktop": "48px",
+                "md": "16px",
+                "3xl": "64px",
+                "xl": "32px",
+                "none": "0px",
+                "gutter": "16px",
+                "4xl": "96px",
+                "xs": "4px",
+                "lg": "24px",
+                "sm": "8px",
+                "page-mobile": "24px",
+                "tap-target": "44px"
+        },
+        "fontFamily": {
+                "headline-hero": [
+                        "Barlow Condensed"
+                ],
+                "code-md": [
+                        "IBM Plex Mono"
+                ],
+                "label-md": [
+                        "Inter"
+                ],
+                "body-md": [
+                        "Inter"
+                ],
+                "body-lg": [
+                        "Inter"
+                ],
+                "headline-sm": [
+                        "Space Grotesk"
+                ],
+                "body-sm": [
+                        "Inter"
+                ],
+                "label-lg": [
+                        "Inter"
+                ],
+                "headline-md": [
+                        "Space Grotesk"
+                ],
+                "headline-lg": [
+                        "Barlow Condensed"
+                ],
+                "label-sm": [
+                        "Inter"
+                ],
+                "headline-display": [
+                        "Barlow Condensed"
+                ],
+                "code-lg": [
+                        "IBM Plex Mono"
+                ]
+        },
+        "fontSize": {
+                "headline-hero": [
+                        "60px",
+                        {
+                                "lineHeight": "0.95",
+                                "letterSpacing": "0.06em",
+                                "fontWeight": "800"
+                        }
+                ],
+                "code-md": [
+                        "18px",
+                        {
+                                "lineHeight": "1.1",
+                                "letterSpacing": "0.12em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-md": [
+                        "14px",
+                        {
+                                "lineHeight": "1.1",
+                                "letterSpacing": "0.04em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "1.55",
+                                "letterSpacing": "0em",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "1.55",
+                                "letterSpacing": "0em",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-sm": [
+                        "24px",
+                        {
+                                "lineHeight": "1.2",
+                                "letterSpacing": "0em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "body-sm": [
+                        "14px",
+                        {
+                                "lineHeight": "1.45",
+                                "letterSpacing": "0em",
+                                "fontWeight": "400"
+                        }
+                ],
+                "label-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "1.1",
+                                "letterSpacing": "0.02em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-md": [
+                        "32px",
+                        {
+                                "lineHeight": "1.1",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "headline-lg": [
+                        "40px",
+                        {
+                                "lineHeight": "1.0",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "800"
+                        }
+                ],
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "1.0",
+                                "letterSpacing": "0.08em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-display": [
+                        "88px",
+                        {
+                                "lineHeight": "0.95",
+                                "letterSpacing": "0.08em",
+                                "fontWeight": "800"
+                        }
+                ],
+                "code-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "1.0",
+                                "letterSpacing": "0.12em",
+                                "fontWeight": "600"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+  .grain {
+    position: relative;
+  }
+  .grain::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0.055;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+  .vignette {
+    box-shadow: inset 0 0 100px rgba(0,0,0,0.5);
+  }
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-canvas text-on-surface min-h-screen grain vignette antialiased flex flex-col items-center pb-24 md:pb-0">
+<!-- Top Timer Area -->
+<header class="w-full flex justify-center pt-xl pb-md px-gutter relative z-20">
+<div class="font-code-lg text-code-lg text-mafia-crimson flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">timer</span>
+      00:45
+    </div>
+</header>
+<!-- Allies Dossier Strip -->
+<section class="w-full max-w-md px-gutter mb-lg z-20">
+<div class="flex gap-md overflow-x-auto pb-sm hide-scrollbar">
+<!-- Ally Card 1 -->
+<div class="flex-shrink-0 w-24 bg-surface-card border border-border-subtle rounded-DEFAULT p-sm relative overflow-hidden">
+<div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+<div class="aspect-[3/4] bg-surface-deep mb-2 rounded-sm overflow-hidden relative grayscale opacity-70">
+<img alt="Male portrait redacted" class="w-full h-full object-cover" data-alt="A gritty, black-and-white dossier photo of a male suspect. The image is high-contrast, moody, and heavily shadowed, evoking a noir detective theme. His face is partially obscured by a harsh shadow. The composition is framed tightly like a vintage polaroid. Subtle digital grain texture overlay." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkcwaWoO23zztWugYlBVFa1C19UigVbkkPdDjPq8ibfa7323jjQX2r7DM2HtiD4zkiFJRr1bfMsVTjQLQX1YGO4ECrnCiRQduXw3JSTruWRAu3M6aE424ufiIULQjMnXb3zWzwtXYGCWp7K46SBgmJ6KEE664U2t8VcoqQWN257Ow3Lr5tkuJtlwB0249P4WdfDNyb7eCms9FqEq3t9D2tfj1KWI6fDqPwbh9L1EgAZRnoFKbTZpwdKizrqG52vTaZyNC42MtcC-g"/>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface truncate text-center">V. Rossi</p>
+<div class="mt-1 flex justify-center">
+<span class="font-label-sm text-[10px] text-mafia-crimson tracking-widest uppercase bg-mafia-deep/20 px-1.5 rounded-sm border border-mafia-deep/30">Ally</span>
+</div>
+</div>
+<!-- Ally Card 2 -->
+<div class="flex-shrink-0 w-24 bg-surface-card border border-border-subtle rounded-DEFAULT p-sm relative overflow-hidden">
+<div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+<div class="aspect-[3/4] bg-surface-deep mb-2 rounded-sm overflow-hidden relative grayscale opacity-70">
+<img alt="Female portrait redacted" class="w-full h-full object-cover" data-alt="A gritty, black-and-white dossier photo of a female suspect. The image is high-contrast, moody, and heavily shadowed, evoking a noir detective theme. Her expression is stoic. The composition is framed tightly like a vintage polaroid. Subtle digital grain texture overlay." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqLwLW0wgSHmjzyNZRkVRrSCV1zWrnmw5tF2OQwWwbGomGbHMDWh57HHOWqi6HaNfPpHCe-avFGrRyXSGDh7DQb4z3kijwC1aq2aYaCziOxuB-pSxwwWKrYX5WD3gwheF97RQFHDe1ilQwiiYGaJ2W4n34CW3jb1E_SPaFATTykRxj1ADwUvCy2EkolpjrCjkltI6R8obaizF6PTZ22C6KWAGdMuZxzFmwTywyBGhyNd4V-lU5nR4LjNxBeyEZaK7OBtzMq4HVOmU"/>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface truncate text-center">M. Ricci</p>
+<div class="mt-1 flex justify-center">
+<span class="font-label-sm text-[10px] text-mafia-crimson tracking-widest uppercase bg-mafia-deep/20 px-1.5 rounded-sm border border-mafia-deep/30">Ally</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Targets Header -->
+<div class="w-full max-w-md px-gutter mb-md z-20">
+<h2 class="font-headline-sm text-headline-sm text-on-surface uppercase tracking-widest flex items-center gap-2">
+          Select Target
+          <span class="flex-grow h-px bg-gradient-to-r from-border-subtle to-transparent"></span>
+</h2>
+</div>
+<!-- Targets Grid -->
+<main class="w-full max-w-md px-gutter grid grid-cols-2 gap-md z-20 mb-3xl">
+<!-- Target Card: Alex M. -->
+<div class="bg-surface-card border border-primary-deep rounded-DEFAULT p-sm relative cursor-pointer hover:border-primary-container transition-colors">
+<div class="absolute top-0 inset-x-0 h-px bg-white/10"></div>
+<div class="aspect-square bg-surface-deep mb-2 rounded-sm overflow-hidden relative">
+<img alt="Alex M portrait" class="w-full h-full object-cover opacity-80" data-alt="A moody, desaturated portrait of a man, styled like a suspect profile in a digital dossier. The lighting is harsh and directional, creating deep shadows. The color palette is dominated by dark blues and slate grays, fitting a cinematic noir aesthetic. High contrast and subtle film grain." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyV_W6G49ihksWCEmEccAXn2vkGyn3SbeikvyyFBxOpRyJGfdIO_BzjlOGZ14JZzyQZMX5lvBrbBYwqp7Nr1uCe-KcDxDvsQf0BF0DwD9myyP0Z08AF2y94C8ay0p6_zi3ZztwBqbwjkomRItAB1HAQZzSBc_URc5-lnEpZkpboSIeRBlCOw0CZum1ydIRj5RBEjx2vjUxDb5BW8eBOHPoQSJXZu3Tin8edmlFcn6AZ9vDn1lL7uBiRf3lgmlEXkibFZFAaK6phVk"/>
+</div>
+<p class="font-label-md text-label-md text-on-surface text-center">Alex M.</p>
+</div>
+<!-- Target Card: Sarah T. (SELECTED) -->
+<div class="bg-surface-card border-2 border-mafia-crimson rounded-DEFAULT p-sm relative cursor-pointer shadow-[0_0_15px_rgba(225,29,72,0.4)]">
+<div class="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-mafia-crimson -mt-0.5 -ml-0.5"></div>
+<div class="absolute top-0 inset-x-0 h-px bg-white/20"></div>
+<div class="aspect-square bg-surface-deep mb-2 rounded-sm overflow-hidden relative">
+<img alt="Sarah T portrait" class="w-full h-full object-cover grayscale mix-blend-luminosity" data-alt="A dramatic, high-contrast portrait of a woman in a dark setting, styled as a targeted individual in a mafia dossier. A faint crimson tint overlays the image. The lighting is cinematic, casting stark shadows. The overall mood is tense and secretive. Noir aesthetic with digital grain." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqoYJS2cAX5Zu0xQzzE49BKwcQjCY1FZOaMaCUOGS-fL7GCNVCu5mv90fpWj5xkm3IBVAT5qCkKnphNRKMGkAEep1oExqECvGg8AfA3eNEsQINVLGgtmQUQ0D6DsPToZGCm0WVG6TXHuJnjNDBMRSjsmebU4bJ9Glx9pui6aWrlXvMTXHZyUD1651APcHtIcbIRjWjGbaKAUwAvD4ZZG0klGvOU9XdaeNPbwEp4QiHItxna0NTJ7d-gMxO74H_xb-hAgTXJiOpobk"/>
+<div class="absolute inset-0 bg-mafia-crimson/20 mix-blend-overlay"></div>
+<div class="absolute top-1 right-1 text-mafia-crimson bg-surface-deep/80 rounded-full p-0.5">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">target</span>
+</div>
+</div>
+<p class="font-label-md text-label-md text-mafia-crimson text-center font-bold">Sarah T.</p>
+</div>
+<!-- Target Card: James K. -->
+<div class="bg-surface-card border border-primary-deep rounded-DEFAULT p-sm relative cursor-pointer hover:border-primary-container transition-colors">
+<div class="absolute top-0 inset-x-0 h-px bg-white/10"></div>
+<div class="aspect-square bg-surface-deep mb-2 rounded-sm overflow-hidden relative">
+<img alt="James K portrait" class="w-full h-full object-cover opacity-80" data-alt="A moody, desaturated portrait of a man, styled like a suspect profile in a digital dossier. The lighting is harsh and directional, creating deep shadows. The color palette is dominated by dark blues and slate grays, fitting a cinematic noir aesthetic. High contrast and subtle film grain." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcn73XzSRFShqluta3VwGFvcLQtRmKuulAu_tQhzAC_j-FC8UB5c5tamyDwCxbQxPOgdHst-6P1HlgowFJQRzxxggEytztnj5Qy0ud5eRmlXtUp3SwWDQLe0KOs7EbcvxzJ7Vs5invXHr1XcA5LnXu9U8BIa2uleacel9IIVZFG_vBPH-hB2xteQotLV7Ma4UXOytJz7QhHGRhidyIqj7BozFKfs6pRCcgErwh_gIAq7IgIW8Icr_FRvVKU51uerVKsc31ESkJ0B0"/>
+</div>
+<p class="font-label-md text-label-md text-on-surface text-center">James K.</p>
+</div>
+<!-- Target Card: Elena V. -->
+<div class="bg-surface-card border border-primary-deep rounded-DEFAULT p-sm relative cursor-pointer hover:border-primary-container transition-colors">
+<div class="absolute top-0 inset-x-0 h-px bg-white/10"></div>
+<div class="aspect-square bg-surface-deep mb-2 rounded-sm overflow-hidden relative">
+<img alt="Elena V portrait" class="w-full h-full object-cover opacity-80" data-alt="A moody, desaturated portrait of a woman, styled like a suspect profile in a digital dossier. The lighting is harsh and directional, creating deep shadows. The color palette is dominated by dark blues and slate grays, fitting a cinematic noir aesthetic. High contrast and subtle film grain." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqqqYQ9DisPyoom9pVuPhe2XNacDQUHHRiMVmBPE044Pw3r7H_YqYwhY9w-kAcA5URnVDsWRgTYfFvIXXBQk9CDyOYbPL1Tn3eN1dDrRJZz7WmvgRcuAy1_9mlvT_LdTNizb2KeZmzOl2sgBy0xdbrjvjwf85xvgG6CX_rQXYg534oN6CodBRSf5A5Qa57t5yJzBXUefkOuytJ7eSLt5is8y6uP_j5G0f53lEIJJthHZka9FxwPBtiJTDLnBfUoqO1cSCj35Q5JRs"/>
+</div>
+<p class="font-label-md text-label-md text-on-surface text-center">Elena V.</p>
+</div>
+<!-- Target Card: David W. -->
+<div class="bg-surface-card border border-primary-deep rounded-DEFAULT p-sm relative cursor-pointer hover:border-primary-container transition-colors">
+<div class="absolute top-0 inset-x-0 h-px bg-white/10"></div>
+<div class="aspect-square bg-surface-deep mb-2 rounded-sm overflow-hidden relative">
+<img alt="David W portrait" class="w-full h-full object-cover opacity-80" data-alt="A moody, desaturated portrait of a man, styled like a suspect profile in a digital dossier. The lighting is harsh and directional, creating deep shadows. The color palette is dominated by dark blues and slate grays, fitting a cinematic noir aesthetic. High contrast and subtle film grain." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn7uh7TiVGn6fxIf-2_b4sUODV3nnRV6ngbPWLK7vyImnLvvG7P68JoCAVSRTHtorEW4WyD9jwM-dSmbL3fjvazVLP4SRH-Fre7sXqy9Pkdy93fRgNozi6SOqeifjzAsFua5Yh8ZfbrSNWB9K8Wy4DI2TpOnlbRRnti0YufQ4CCNCsDHb6VpIqBw3lFPbZJfG-y7BnArvRZOPDv8If1M8Of5VmV8xR7qspfAZaNCT99d-iUUB2YcXhOfSSgPR3ofFFSvXtjebBQag"/>
+</div>
+<p class="font-label-md text-label-md text-on-surface text-center">David W.</p>
+</div>
+<!-- Target Card: Viktor L. -->
+<div class="bg-surface-card border border-primary-deep rounded-DEFAULT p-sm relative cursor-pointer hover:border-primary-container transition-colors">
+<div class="absolute top-0 inset-x-0 h-px bg-white/10"></div>
+<div class="aspect-square bg-surface-deep mb-2 rounded-sm overflow-hidden relative">
+<img alt="Viktor L portrait" class="w-full h-full object-cover opacity-80" data-alt="A moody, desaturated portrait of a man, styled like a suspect profile in a digital dossier. The lighting is harsh and directional, creating deep shadows. The color palette is dominated by dark blues and slate grays, fitting a cinematic noir aesthetic. High contrast and subtle film grain." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvVU__BZmqLm0r0oZEunAm-m3ay-1Oy4jxHsemE5sziz2DlU-K_JDQhY5LyLZrkGR1TK7A_Iyke_-_qlwU0_0KMiFqqPO4OmJzTkDLBscBXAsfSWAEx2vXOMlPSE6QWTFBFpl3ei38GgC9JEVINPa8XSZz74ZMoFGeWPJIWaQqGL0vrKCqSL3KgPQkRIBvEzXf16A_bNjxgT68pGqprMQgBNn26vXb64LuDzx_4VuQBlcZe1VfXoRqWVZbHcim2zMxWmnPEYwM0Eo"/>
+</div>
+<p class="font-label-md text-label-md text-on-surface text-center">Viktor L.</p>
+</div>
+</main>
+<!-- Sticky Bottom Actions -->
+<footer class="fixed bottom-0 w-full max-w-md mx-auto z-50 bg-surface-panel border-t border-border-strong shadow-[0_-4px_24px_rgba(0,0,0,0.8)] px-gutter py-md pb-safe">
+<div class="flex flex-col gap-sm">
+<button class="w-full h-tap-target bg-mafia-crimson text-white font-label-lg text-label-lg rounded-DEFAULT border border-tertiary-container shadow-[0_0_12px_rgba(225,29,72,0.4)] hover:bg-mafia-deep active:scale-95 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">skull</span>
+              CONFIRM ELIMINATION
+          </button>
+<button class="w-full h-tap-target bg-transparent text-on-surface-variant font-label-lg text-label-lg rounded-DEFAULT border border-border-subtle hover:bg-surface-bright hover:text-on-surface active:scale-95 transition-all">
+              CANCEL
+          </button>
+</div>
+</footer>
+</body></html>

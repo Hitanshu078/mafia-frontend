@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>MAFIA - Midnight Comic-Noir</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&amp;family=Barlow+Condensed:wght@400;800&amp;family=IBM+Plex+Mono:wght@400;600&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#343a3f",
+                        "surface-deep": "#00020A",
+                        "secondary-fixed-dim": "#b3c9e0",
+                        "on-secondary-fixed": "#051d2f",
+                        "on-background": "#dee3ea",
+                        "on-tertiary-container": "#860024",
+                        "on-primary": "#00344c",
+                        "surface-tint": "#84cfff",
+                        "border-interactive": "#00B8FF",
+                        "surface-container": "#1b2025",
+                        "surface-card": "#091827",
+                        "ink": "#020617",
+                        "on-surface": "#F3F8FF",
+                        "border-disabled": "#334155",
+                        "on-tertiary": "#68001a",
+                        "on-secondary": "#1d3245",
+                        "on-surface-secondary": "#A9BFD6",
+                        "on-error": "#690005",
+                        "error": "#FFB4C2",
+                        "on-surface-faint": "#647890",
+                        "on-primary-fixed-variant": "#004c6c",
+                        "primary-soft": "#7DD3FC",
+                        "on-tertiary-fixed-variant": "#920028",
+                        "surface-card-elevated": "#0D2236",
+                        "on-primary-fixed": "#001e2e",
+                        "success": "#22C55E",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed": "#40000c",
+                        "primary-fixed": "#c7e7ff",
+                        "border-strong": "#1E5278",
+                        "outline-variant": "#3d4850",
+                        "on-primary-container": "#004563",
+                        "surface-variant": "#30353b",
+                        "inverse-on-surface": "#2b3136",
+                        "on-secondary-container": "#a5bbd2",
+                        "tertiary-container": "#ff8a92",
+                        "mafia-deep": "#8F1230",
+                        "surface-panel": "#07111F",
+                        "secondary-container": "#364b5e",
+                        "neutral": "#F3F8FF",
+                        "surface-container-low": "#171c21",
+                        "border-subtle": "#12304A",
+                        "outline": "#87929b",
+                        "surface-container-lowest": "#090f13",
+                        "warning": "#F59E0B",
+                        "background": "#0e1419",
+                        "on-error-container": "#ffdad6",
+                        "primary-container": "#00b8ff",
+                        "tertiary-fixed": "#ffdada",
+                        "on-surface-variant": "#bdc8d2",
+                        "on-secondary-fixed-variant": "#34495c",
+                        "mafia-crimson": "#E11D48",
+                        "surface-modal": "#08131F",
+                        "secondary": "#b3c9e0",
+                        "tertiary-fixed-dim": "#ffb3b6",
+                        "primary-fixed-dim": "#84cfff",
+                        "surface-container-highest": "#30353b",
+                        "tertiary": "#E11D48",
+                        "border-locked": "#7DD3FC",
+                        "surface-canvas": "#050914",
+                        "surface-dim": "#0e1419",
+                        "inverse-primary": "#00658e",
+                        "primary-deep": "#0077B6",
+                        "secondary-fixed": "#cfe5fd",
+                        "surface-container-high": "#252b30",
+                        "surface": "#02040A",
+                        "primary": "#88d0ff",
+                        "inverse-surface": "#dee3ea"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "tap-target": "44px",
+                        "md": "16px",
+                        "3xl": "64px",
+                        "xl": "32px",
+                        "none": "0px",
+                        "page-desktop": "48px",
+                        "page-mobile": "24px",
+                        "xs": "4px",
+                        "4xl": "96px",
+                        "gutter": "16px",
+                        "2xl": "48px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Space Grotesk"],
+                        "headline-hero": ["Barlow Condensed"],
+                        "code-md": ["IBM Plex Mono"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "headline-lg": ["Barlow Condensed"],
+                        "headline-display": ["Barlow Condensed"],
+                        "code-lg": ["IBM Plex Mono"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", { "lineHeight": "1.1", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-hero": ["60px", { "lineHeight": "0.95", "letterSpacing": "0.06em", "fontWeight": "800" }],
+                        "code-md": ["18px", { "lineHeight": "1.1", "letterSpacing": "0.12em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.55", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.55", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "1.45", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "label-lg": ["18px", { "lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "800" }],
+                        "headline-display": ["88px", { "lineHeight": "0.95", "letterSpacing": "0.08em", "fontWeight": "800" }],
+                        "code-lg": ["32px", { "lineHeight": "1.0", "letterSpacing": "0.12em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.08em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1.1", "letterSpacing": "0.04em", "fontWeight": "600" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.2", "letterSpacing": "0em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .blue-glow { box-shadow: 0 0 15px rgba(0, 184, 255, 0.4); }
+        .red-glow { box-shadow: 0 0 15px rgba(225, 29, 72, 0.4); }
+        .ice-glow { box-shadow: 0 0 10px rgba(132, 207, 255, 0.3); }
+        .inset-highlight { box-shadow: inset 0 1px 0 rgba(255,255,255,0.1); }
+        
+        /* Graphic Novel Framing Textures */
+        .halftone-bg {
+            background-image: radial-gradient(circle at center, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 4px 4px;
+        }
+        .vignette {
+            background: radial-gradient(circle at center, transparent 30%, rgba(0,0,0,0.8) 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-canvas text-on-surface min-h-screen flex flex-col md:flex-row gap-lg p-lg overflow-x-auto items-start antialiased selection:bg-mafia-crimson selection:text-white">
+<!-- Screen 1: Default Landing (375x812 container) -->
+<main class="w-[375px] h-[812px] min-w-[375px] bg-surface-deep relative flex flex-col border border-border-strong overflow-hidden shrink-0">
+<!-- Background Vignette & Texture -->
+<div class="absolute inset-0 halftone-bg opacity-50 z-0"></div>
+<div class="absolute inset-0 vignette z-0 pointer-events-none"></div>
+<!-- Top Header Block (Graphic Novel Style) -->
+<header class="relative z-10 w-full pt-xl px-page-mobile flex flex-col items-center border-b border-border-subtle bg-surface-panel pb-md">
+<div class="w-full flex justify-between items-center mb-sm opacity-60">
+<span class="font-code-md text-code-md text-primary-soft">VOL. 01</span>
+<span class="font-code-md text-code-md text-mafia-crimson">ISSUE #001</span>
+</div>
+<h1 class="font-headline-display text-headline-display text-mafia-crimson tracking-widest uppercase leading-none drop-shadow-md">
+                MAFIA
+            </h1>
+<div class="h-px w-full bg-gradient-to-r from-transparent via-border-interactive to-transparent mt-sm"></div>
+</header>
+<!-- Main Graphic Area (Empty of characters, structural) -->
+<section class="flex-1 relative z-10 flex flex-col justify-center items-center px-page-mobile py-xl">
+<!-- Panel Frame -->
+<div class="w-full h-full border border-border-interactive bg-surface-card-elevated relative flex flex-col items-center justify-center p-md inset-highlight">
+<!-- Corner Ticks -->
+<div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-primary-soft"></div>
+<div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-primary-soft"></div>
+<div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-primary-soft"></div>
+<div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-primary-soft"></div>
+<!-- Central Motif / Graphic Structure -->
+<div class="w-24 h-24 border border-mafia-crimson rounded-full flex items-center justify-center mb-lg relative">
+<span class="material-symbols-outlined text-mafia-crimson text-[48px] opacity-80" style="font-variation-settings: 'FILL' 0;">visibility</span>
+<div class="absolute inset-0 border border-mafia-crimson rounded-full animate-[pulse_4s_ease-in-out_infinite] scale-110 opacity-30"></div>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface text-center mb-sm uppercase tracking-wider">
+                    Trust no one.
+                </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant text-center opacity-80">
+                    Survive the night.
+                </p>
+</div>
+</section>
+<!-- Bottom Action Block -->
+<footer class="relative z-10 w-full px-page-mobile pb-xl pt-md bg-gradient-to-t from-surface-deep via-surface-deep to-transparent">
+<div class="flex flex-col gap-md">
+<button class="w-full h-tap-target bg-primary-container text-ink font-label-lg text-label-lg uppercase rounded-DEFAULT flex items-center justify-center blue-glow transition-transform active:scale-95 border border-primary-soft inset-highlight">
+                    Create Game
+                </button>
+<button class="w-full h-tap-target bg-surface-panel text-primary-soft font-label-lg text-label-lg uppercase rounded-DEFAULT border border-border-interactive flex items-center justify-center transition-colors active:bg-surface-bright">
+                    Join Game
+                </button>
+</div>
+</footer>
+</main>
+<!-- Screen 2: Returning Session -->
+<main class="w-[375px] h-[812px] min-w-[375px] bg-surface-deep relative flex flex-col border border-border-strong overflow-hidden shrink-0">
+<div class="absolute inset-0 halftone-bg opacity-50 z-0"></div>
+<div class="absolute inset-0 vignette z-0 pointer-events-none"></div>
+<!-- Rejoin Banner Warning Strip -->
+<div class="absolute top-0 left-0 w-full bg-mafia-crimson text-white z-50 flex items-center justify-center py-xs font-code-md text-code-md uppercase tracking-widest text-sm font-bold border-b-2 border-mafia-deep shadow-[0_4px_10px_rgba(225,29,72,0.3)]">
+<span class="material-symbols-outlined text-sm mr-2" style="font-variation-settings: 'FILL' 1;">warning</span>
+            Active Session Detected
+        </div>
+<header class="relative z-10 w-full pt-xl mt-md px-page-mobile flex flex-col items-center border-b border-border-subtle bg-surface-panel pb-md">
+<h1 class="font-headline-display text-headline-display text-mafia-crimson tracking-widest uppercase leading-none drop-shadow-md">
+                MAFIA
+            </h1>
+</header>
+<section class="flex-1 relative z-10 flex flex-col justify-center items-center px-page-mobile py-xl">
+<div class="w-full h-auto border border-border-interactive bg-surface-card-elevated relative flex flex-col p-lg inset-highlight">
+<div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-primary-soft"></div>
+<div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-primary-soft"></div>
+<h2 class="font-headline-sm text-headline-sm text-primary-soft mb-sm uppercase border-b border-border-subtle pb-xs">Recover Data</h2>
+<div class="flex items-center gap-md my-md bg-surface-deep p-sm border border-border-subtle rounded-sm">
+<span class="material-symbols-outlined text-border-interactive text-3xl">hub</span>
+<div>
+<p class="font-code-md text-code-md text-on-surface">LOBBY_ID: <span class="text-primary-soft">#8842-X</span></p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Last Sync: 2 mins ago</p>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-faint text-center mb-md">
+                    You were disconnected from an ongoing investigation.
+                </p>
+<button class="w-full h-tap-target bg-primary-container text-ink font-label-lg text-label-lg uppercase rounded-DEFAULT flex items-center justify-center blue-glow transition-transform active:scale-95 border border-primary-soft inset-highlight mt-sm">
+                    Rejoin Game
+                </button>
+</div>
+</section>
+<footer class="relative z-10 w-full px-page-mobile pb-xl flex justify-center">
+<button class="text-on-surface-faint font-label-sm text-label-sm uppercase hover:text-primary-soft transition-colors underline underline-offset-4 decoration-border-subtle">
+                Abandon Session
+            </button>
+</footer>
+</main>
+<!-- Screen 3: Browser Incompatible -->
+<main class="w-[375px] h-[812px] min-w-[375px] bg-surface-deep relative flex flex-col border border-border-strong overflow-hidden shrink-0">
+<div class="absolute inset-0 halftone-bg opacity-30 z-0 grayscale"></div>
+<!-- Danger Striping Background Effect -->
+<div class="absolute inset-0 z-0 opacity-10 pointer-events-none" style="background: repeating-linear-gradient(45deg, #E11D48, #E11D48 10px, transparent 10px, transparent 20px);"></div>
+<header class="relative z-10 w-full pt-xl px-page-mobile flex flex-col items-center border-b border-border-subtle bg-surface-panel pb-md">
+<h1 class="font-headline-display text-headline-display text-mafia-crimson tracking-widest uppercase leading-none drop-shadow-md grayscale">
+                MAFIA
+            </h1>
+</header>
+<section class="flex-1 relative z-10 flex flex-col justify-center items-center px-page-mobile py-xl">
+<!-- Warning Dossier -->
+<div class="w-full border-2 border-mafia-crimson bg-surface-card relative flex flex-col items-center justify-center p-xl red-glow">
+<!-- Glitch/Error Motif -->
+<div class="mb-lg relative">
+<span class="material-symbols-outlined text-mafia-crimson text-[64px]" style="font-variation-settings: 'FILL' 1;">gpp_bad</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-mafia-crimson text-center mb-md uppercase tracking-wider">
+                    System Error
+                </h2>
+<div class="w-full border-t border-b border-border-subtle py-md mb-lg text-center">
+<p class="font-code-md text-code-md text-on-surface mb-sm text-error">ERR_BROWSER_UNSUPPORTED</p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Your current environment lacks the necessary protocols to establish a secure connection. 
+                    </p>
+</div>
+<div class="bg-surface-deep border border-border-disabled w-full p-md text-left mb-lg">
+<p class="font-label-sm text-label-sm text-on-surface-faint uppercase mb-xs">Required Specs:</p>
+<ul class="font-body-sm text-body-sm text-on-surface-variant list-disc list-inside">
+<li>Modern WebKit/Blink Engine</li>
+<li>JavaScript Enabled</li>
+<li>Local Storage Access</li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+<!-- Screen 4: Reduced Motion -->
+<main class="w-[375px] h-[812px] min-w-[375px] bg-surface-deep relative flex flex-col border border-border-strong overflow-hidden shrink-0">
+<!-- Static background, no animated textures -->
+<div class="absolute inset-0 bg-surface-canvas z-0"></div>
+<div class="absolute inset-0 border-8 border-surface-panel z-0 pointer-events-none"></div>
+<header class="relative z-10 w-full pt-xl px-page-mobile flex flex-col items-center border-b border-border-subtle bg-surface-panel pb-md">
+<h1 class="font-headline-display text-headline-display text-mafia-crimson tracking-widest uppercase leading-none drop-shadow-md">
+                MAFIA
+            </h1>
+</header>
+<section class="flex-1 relative z-10 flex flex-col justify-center items-center px-page-mobile py-xl">
+<!-- Static Panel (No pulse, no hover scales) -->
+<div class="w-full h-full border border-border-interactive bg-surface-card-elevated relative flex flex-col items-center justify-center p-md inset-highlight shadow-sm">
+<div class="w-24 h-24 border border-border-interactive rounded-sm flex items-center justify-center mb-lg bg-surface-deep">
+<span class="material-symbols-outlined text-primary-soft text-[48px]" style="font-variation-settings: 'FILL' 0;">shield</span>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface text-center mb-sm uppercase tracking-wider">
+                    Secure Line
+                </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant text-center opacity-80 mb-xl">
+                    Accessibility settings engaged. Motion effects disabled.
+                </p>
+<!-- Static indicator of setting -->
+<div class="flex items-center gap-sm bg-surface-deep border border-border-subtle px-md py-sm rounded-sm">
+<span class="material-symbols-outlined text-on-surface-faint text-sm">settings_accessibility</span>
+<span class="font-label-sm text-label-sm text-on-surface-faint uppercase">Reduced Motion: ON</span>
+</div>
+</div>
+</section>
+<footer class="relative z-10 w-full px-page-mobile pb-xl pt-md">
+<!-- Buttons without active:scale or transition effects for reduced motion -->
+<div class="flex flex-col gap-md">
+<button class="w-full h-tap-target bg-primary-container text-ink font-label-lg text-label-lg uppercase rounded-DEFAULT flex items-center justify-center border border-primary-soft inset-highlight">
+                    Create Game
+                </button>
+</div>
+</footer>
+</main>
+</body></html>

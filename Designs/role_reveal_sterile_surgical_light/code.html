@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mafia - Doctor Role</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;family=IBM+Plex+Mono:wght@600&amp;family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#00b8ff",
+                        "on-surface-variant": "#bdc8d2",
+                        "on-tertiary": "#68001a",
+                        "on-tertiary-fixed-variant": "#920028",
+                        "on-primary-fixed": "#001e2e",
+                        "surface-dim": "#0e1419",
+                        "on-surface": "#F3F8FF",
+                        "primary-soft": "#7DD3FC",
+                        "inverse-on-surface": "#2b3136",
+                        "on-tertiary-container": "#860024",
+                        "background": "#0e1419",
+                        "on-secondary-fixed-variant": "#34495c",
+                        "surface-deep": "#00020A",
+                        "outline": "#87929b",
+                        "surface-container": "#1b2025",
+                        "on-error": "#690005",
+                        "on-primary": "#00344c",
+                        "mafia-crimson": "#E11D48",
+                        "on-surface-faint": "#647890",
+                        "tertiary-fixed": "#ffdada",
+                        "border-disabled": "#334155",
+                        "surface-variant": "#30353b",
+                        "border-subtle": "#12304A",
+                        "warning": "#F59E0B",
+                        "surface-card": "#091827",
+                        "neutral": "#F3F8FF",
+                        "inverse-primary": "#00658e",
+                        "tertiary-fixed-dim": "#ffb3b6",
+                        "secondary-fixed": "#cfe5fd",
+                        "tertiary": "#E11D48",
+                        "inverse-surface": "#dee3ea",
+                        "ink": "#020617",
+                        "on-secondary-fixed": "#051d2f",
+                        "on-secondary-container": "#a5bbd2",
+                        "outline-variant": "#3d4850",
+                        "surface-card-elevated": "#0D2236",
+                        "tertiary-container": "#ff8a92",
+                        "error-container": "#93000a",
+                        "surface-bright": "#343a3f",
+                        "surface": "#02040A",
+                        "surface-container-highest": "#30353b",
+                        "primary-fixed-dim": "#84cfff",
+                        "error": "#FFB4C2",
+                        "surface-modal": "#08131F",
+                        "surface-container-low": "#171c21",
+                        "surface-container-high": "#252b30",
+                        "secondary-fixed-dim": "#b3c9e0",
+                        "secondary": "#b3c9e0",
+                        "border-locked": "#7DD3FC",
+                        "surface-container-lowest": "#090f13",
+                        "on-surface-secondary": "#A9BFD6",
+                        "primary": "#88d0ff",
+                        "border-interactive": "#00B8FF",
+                        "on-secondary": "#1d3245",
+                        "surface-tint": "#84cfff",
+                        "secondary-container": "#364b5e",
+                        "on-tertiary-fixed": "#40000c",
+                        "border-strong": "#1E5278",
+                        "success": "#22C55E",
+                        "on-primary-fixed-variant": "#004c6c",
+                        "on-background": "#dee3ea",
+                        "primary-fixed": "#c7e7ff",
+                        "on-error-container": "#ffdad6",
+                        "primary-deep": "#0077B6",
+                        "on-primary-container": "#004563",
+                        "surface-panel": "#07111F",
+                        "surface-canvas": "#050914",
+                        "mafia-deep": "#8F1230"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "page-mobile": "24px",
+                        "lg": "24px",
+                        "tap-target": "44px",
+                        "3xl": "64px",
+                        "page-desktop": "48px",
+                        "md": "16px",
+                        "gutter": "16px",
+                        "none": "0px",
+                        "xs": "4px",
+                        "2xl": "48px",
+                        "4xl": "96px",
+                        "sm": "8px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "code-lg": ["IBM Plex Mono"],
+                        "body-lg": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "headline-md": ["Space Grotesk"],
+                        "headline-sm": ["Space Grotesk"],
+                        "body-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-display": ["Barlow Condensed"],
+                        "body-md": ["Inter"],
+                        "code-md": ["IBM Plex Mono"],
+                        "headline-hero": ["Barlow Condensed"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Barlow Condensed"]
+                    },
+                    "fontSize": {
+                        "code-lg": ["32px", { "lineHeight": "1.0", "letterSpacing": "0.12em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.55", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "label-lg": ["18px", { "lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "headline-md": ["32px", { "lineHeight": "1.1", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.2", "letterSpacing": "0em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "1.45", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1.1", "letterSpacing": "0.04em", "fontWeight": "600" }],
+                        "headline-display": ["88px", { "lineHeight": "0.95", "letterSpacing": "0.08em", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "1.55", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "code-md": ["18px", { "lineHeight": "1.1", "letterSpacing": "0.12em", "fontWeight": "600" }],
+                        "headline-hero": ["60px", { "lineHeight": "0.95", "letterSpacing": "0.06em", "fontWeight": "800" }],
+                        "label-sm": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.08em", "fontWeight": "600" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .cyan-rim-glow {
+            box-shadow: inset 0 0 40px rgba(0, 184, 255, 0.15), 0 0 20px rgba(0, 184, 255, 0.2);
+            border-color: rgba(0, 184, 255, 0.6);
+        }
+        .text-cyan-glow {
+            text-shadow: 0 0 10px rgba(0, 184, 255, 0.5);
+        }
+        .bg-midnight-radial {
+            background: radial-gradient(circle at center, #0a192f 0%, #020617 100%);
+        }
+        .surgical-panel {
+            background: linear-gradient(180deg, rgba(7, 17, 31, 0.9) 0%, rgba(5, 9, 20, 0.95) 100%);
+            border: 1px solid rgba(0, 184, 255, 0.3);
+            border-top: 1px solid rgba(125, 211, 252, 0.6);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-midnight-radial min-h-screen text-on-surface antialiased flex flex-col font-body-md overflow-x-hidden selection:bg-primary-container selection:text-ink">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full bg-background dark:bg-background border-b border-border-strong flex items-center justify-between px-page-mobile h-16 z-50 transition-colors duration-300">
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:bg-surface-variant p-sm rounded-DEFAULT transition-colors duration-300">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu</span>
+</button>
+</div>
+<div class="font-headline-display text-headline-display tracking-widest text-mafia-crimson uppercase absolute left-1/2 -translate-x-1/2">
+            MAFIA
+        </div>
+<div class="w-tap-target"></div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-24 pb-32 px-page-mobile md:px-page-desktop max-w-7xl mx-auto w-full relative">
+<!-- Environment Glow Effects -->
+<div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary opacity-5 blur-[120px] rounded-full"></div>
+<!-- Cyan Rim Light Edges -->
+<div class="absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-primary-container/10 to-transparent"></div>
+<div class="absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-primary-container/10 to-transparent"></div>
+</div>
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-lg lg:gap-xl">
+<!-- Hero Illustration Column -->
+<div class="lg:col-span-7 flex flex-col items-center justify-center">
+<div class="relative w-full aspect-[4/5] max-w-md mx-auto rounded-xl overflow-hidden cyan-rim-glow border bg-surface-card z-10 transition-all duration-500 hover:shadow-[0_0_30px_rgba(0,184,255,0.3)]">
+<img alt="Doctor Character" class="absolute inset-0 w-full h-full object-cover opacity-90 mix-blend-luminosity" data-alt="A striking digital illustration in a Midnight Comic-Noir style showing a dramatic close-up of a gloved hand shielding a brilliantly glowing orb of ice-blue light. The lighting is characterized by strong cyan surgical rim lights cutting through deep midnight-blue shadows, emphasizing precision, protection, and high-stakes tension. The aesthetic is raw and structural with cinematic light leaks, set against a dark, atmospheric background devoid of any medical crosses, capturing a premium, brutalist-noir graphic novel atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAW9otKl7nULkWYNUTetUfpKegygB3Lr7AJKsZMLw3HtEOoTJtRadGubXdJIQJ_M1VJGmIeD7GHE-YdWw3LBlFoBfEAJ-4A3jdvjjxCuAlqYSV9b3tBEh_9aTvy7FktFL7pAZUldmE_1y1ol0CeQ5M30lPo1x7d-HFNSLA-X84r1lJkwWctej2y9PldAw9OYxlJJ4gybMYSyAOxyAWmYdK96aUcUtUkIAIE9HHu1BrECg-qBCdd65RGz0J0XO6U9GtySK8TDDlbnw4"/>
+<!-- Overlay Effects -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-deep via-transparent to-transparent"></div>
+<div class="absolute inset-0 bg-primary-container mix-blend-overlay opacity-20"></div>
+<!-- Role Display -->
+<div class="absolute bottom-lg left-lg right-lg flex flex-col gap-xs">
+<span class="font-code-md text-code-md text-primary-soft uppercase tracking-widest opacity-80">ROLE CONFIRMED</span>
+<h1 class="font-headline-hero text-headline-hero text-neutral text-cyan-glow tracking-wide m-0 leading-none">DOCTOR</h1>
+</div>
+<!-- Top Inset Highlight -->
+<div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary-soft/50 to-transparent"></div>
+</div>
+</div>
+<!-- Action Column -->
+<div class="lg:col-span-5 flex flex-col justify-center gap-lg">
+<div class="surgical-panel rounded-xl p-lg flex flex-col gap-md relative">
+<!-- Status Header -->
+<div class="flex items-center justify-between border-b border-border-strong pb-sm">
+<h2 class="font-headline-sm text-headline-sm text-neutral flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary-soft" style="font-variation-settings: 'FILL' 1;">shield</span>
+                            NIGHT ACTION
+                        </h2>
+<div class="font-code-md text-code-md text-primary-soft bg-surface-deep px-3 py-1 rounded border border-border-subtle flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+                            00:45
+                        </div>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                        Select a player to protect tonight. They will survive a Mafia attack.
+                    </p>
+<!-- Player Grid -->
+<div class="grid grid-cols-2 gap-sm mt-sm">
+<!-- Player Card 1 (Selected) -->
+<button class="relative bg-surface-card border border-border-interactive rounded-lg p-sm text-left flex flex-col gap-xs shadow-[0_0_15px_rgba(0,184,255,0.2)] overflow-hidden group">
+<div class="absolute inset-0 bg-primary-container/10"></div>
+<div class="absolute top-0 left-0 w-full h-px bg-primary-soft"></div>
+<span class="font-code-md text-code-md text-primary-soft block">P1</span>
+<span class="font-label-lg text-label-lg text-neutral truncate">Player One</span>
+<span class="material-symbols-outlined absolute top-sm right-sm text-primary-soft" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+<!-- Player Card 2 (Disabled/Self) -->
+<button class="bg-surface-dim border border-border-disabled border-dashed rounded-lg p-sm text-left flex flex-col gap-xs opacity-50 cursor-not-allowed" disabled="">
+<span class="font-code-md text-code-md text-on-surface-faint block">P2</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant truncate">You (Doctor)</span>
+</button>
+<!-- Player Card 3 -->
+<button class="bg-surface-card border border-border-subtle rounded-lg p-sm text-left flex flex-col gap-xs hover:border-border-interactive hover:bg-surface-card-elevated transition-colors">
+<span class="font-code-md text-code-md text-on-surface-variant block group-hover:text-primary-soft">P3</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant truncate">Player Three</span>
+</button>
+<!-- Player Card 4 -->
+<button class="bg-surface-card border border-border-subtle rounded-lg p-sm text-left flex flex-col gap-xs hover:border-border-interactive hover:bg-surface-card-elevated transition-colors">
+<span class="font-code-md text-code-md text-on-surface-variant block group-hover:text-primary-soft">P4</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant truncate">Player Four</span>
+</button>
+</div>
+<!-- Action Button -->
+<button class="mt-md w-full bg-primary-container text-ink font-label-lg text-label-lg py-3 px-6 rounded shadow-[0_0_15px_rgba(0,184,255,0.4)] hover:bg-primary-soft transition-colors flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined">health_and_safety</span>
+                        PROTECT PLAYER ONE
+                    </button>
+</div>
+<!-- Submitted State Example (Reduced Motion / Static) -->
+<div class="surgical-panel rounded-xl p-lg flex flex-col gap-md border-border-locked opacity-75">
+<div class="flex items-center gap-sm text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">lock</span>
+<span class="font-label-lg text-label-lg uppercase tracking-widest">ACTION SUBMITTED</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        You have chosen to protect <strong class="text-secondary font-semibold">Player One</strong>. Waiting for other players...
+                    </p>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-tap-target bg-surface-deep dark:bg-surface-deep border-t border-border-strong bg-surface-panel shadow-[0_-4px_20px_rgba(0,184,255,0.15)] rounded-t-xl">
+<button class="flex flex-col items-center justify-center text-primary-soft bg-surface-card-elevated rounded-xl px-4 py-2 hover:text-primary transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md text-label-md mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-faint px-4 py-2 hover:text-primary transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-label-md mt-1">History</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-faint px-4 py-2 hover:text-primary transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-md text-label-md mt-1">Rules</span>
+</button>
+</nav>
+<!-- Footer -->
+<footer class="w-full py-lg border-t border-border-subtle bg-surface-deep flex flex-col items-center gap-sm px-page-mobile text-center hidden md:flex">
+<div class="flex gap-md mb-sm">
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-faint hover:text-primary opacity-80 hover:opacity-100 transition-opacity" href="#">How to Play</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-faint hover:text-primary opacity-80 hover:opacity-100 transition-opacity" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-faint hover:text-primary opacity-80 hover:opacity-100 transition-opacity" href="#">Terms of Service</a>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">
+            NOIR GAMES
+        </div>
+<p class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-faint mt-xs">
+            © 2024 NOIR GAMES. ALL RIGHTS RESERVED.
+        </p>
+</footer>
+</body></html>

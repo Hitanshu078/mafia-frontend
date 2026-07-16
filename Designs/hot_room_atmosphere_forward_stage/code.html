@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MAFIA - Hot Room Lobby</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;family=IBM+Plex+Mono:wght@600&amp;family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary": "#02040A",
+                      "on-secondary-fixed-variant": "#34495c",
+                      "on-surface-faint": "#647890",
+                      "surface-tint": "#84cfff",
+                      "mafia-crimson": "#E11D48",
+                      "surface-bright": "#343a3f",
+                      "outline-variant": "#3d4850",
+                      "surface-card": "#091827",
+                      "surface-canvas": "#050914",
+                      "on-tertiary": "#68001a",
+                      "on-secondary-container": "#a5bbd2",
+                      "tertiary-fixed-dim": "#ffb3b6",
+                      "surface-container": "#1b2025",
+                      "inverse-primary": "#00658e",
+                      "surface-container-highest": "#30353b",
+                      "primary-container": "#00b8ff",
+                      "on-surface": "#F3F8FF",
+                      "on-tertiary-fixed": "#40000c",
+                      "primary-deep": "#0077B6",
+                      "outline": "#87929b",
+                      "inverse-surface": "#dee3ea",
+                      "error": "#FFB4C2",
+                      "border-interactive": "#00B8FF",
+                      "primary-soft": "#7DD3FC",
+                      "on-tertiary-container": "#860024",
+                      "on-error-container": "#ffdad6",
+                      "surface-variant": "#30353b",
+                      "surface-panel": "#07111F",
+                      "on-secondary-fixed": "#051d2f",
+                      "on-secondary": "#1d3245",
+                      "surface": "#02040A",
+                      "neutral": "#F3F8FF",
+                      "on-surface-variant": "#bdc8d2",
+                      "warning": "#F59E0B",
+                      "on-primary-container": "#004563",
+                      "on-background": "#dee3ea",
+                      "mafia-deep": "#8F1230",
+                      "secondary-fixed": "#cfe5fd",
+                      "primary": "#88d0ff",
+                      "surface-card-elevated": "#0D2236",
+                      "on-primary-fixed-variant": "#004c6c",
+                      "surface-deep": "#00020A",
+                      "inverse-on-surface": "#2b3136",
+                      "secondary-fixed-dim": "#b3c9e0",
+                      "surface-modal": "#08131F",
+                      "surface-container-low": "#171c21",
+                      "surface-container-lowest": "#090f13",
+                      "tertiary": "#E11D48",
+                      "secondary-container": "#364b5e",
+                      "primary-fixed-dim": "#84cfff",
+                      "border-disabled": "#334155",
+                      "tertiary-fixed": "#ffdada",
+                      "border-subtle": "#12304A",
+                      "surface-dim": "#0e1419",
+                      "primary-fixed": "#c7e7ff",
+                      "success": "#22C55E",
+                      "ink": "#020617",
+                      "tertiary-container": "#ff8a92",
+                      "border-locked": "#7DD3FC",
+                      "error-container": "#93000a",
+                      "on-primary-fixed": "#001e2e",
+                      "background": "#0e1419",
+                      "border-strong": "#1E5278",
+                      "on-surface-secondary": "#A9BFD6",
+                      "on-tertiary-fixed-variant": "#920028",
+                      "surface-container-high": "#252b30",
+                      "secondary": "#b3c9e0",
+                      "on-error": "#690005"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "sm": "8px",
+                      "3xl": "64px",
+                      "page-desktop": "48px",
+                      "lg": "24px",
+                      "gutter": "16px",
+                      "page-mobile": "24px",
+                      "2xl": "48px",
+                      "tap-target": "44px",
+                      "md": "16px",
+                      "4xl": "96px",
+                      "xs": "4px",
+                      "none": "0px",
+                      "xl": "32px"
+              },
+              "fontFamily": {
+                      "headline-display": [
+                              "Barlow Condensed"
+                      ],
+                      "code-lg": [
+                              "IBM Plex Mono"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-hero": [
+                              "Barlow Condensed"
+                      ],
+                      "headline-md": [
+                              "Space Grotesk"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "code-md": [
+                              "IBM Plex Mono"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "label-lg": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Space Grotesk"
+                      ],
+                      "headline-lg": [
+                              "Barlow Condensed"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-display": [
+                              "88px",
+                              {
+                                      "lineHeight": "0.95",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "code-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.12em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.55",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-hero": [
+                              "60px",
+                              {
+                                      "lineHeight": "0.95",
+                                      "letterSpacing": "0.06em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.45",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "code-md": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.12em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.55",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "40px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.04em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .blue-glow { box-shadow: 0 0 15px rgba(0, 184, 255, 0.4); }
+        .ice-glow { box-shadow: 0 0 12px rgba(132, 207, 255, 0.3); }
+        .red-glow { box-shadow: 0 0 15px rgba(225, 29, 72, 0.4); }
+        .vignette-heavy { background: radial-gradient(circle, transparent 40%, #00020A 120%); }
+        .noise-overlay { background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E"); pointer-events: none; }
+        .rim-light { border-top: 1px solid rgba(132, 207, 255, 0.4); border-right: 1px solid rgba(132, 207, 255, 0.2); }
+        .card-inset { box-shadow: inset 0 1px 0 rgba(255,255,255,0.05); }
+      </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-canvas text-on-surface font-body-md min-h-screen relative overflow-x-hidden p-8 flex flex-wrap gap-8 justify-center items-start">
+<!-- Global Texture / Atmosphere -->
+<div class="fixed inset-0 vignette-heavy z-[-1] pointer-events-none"></div>
+<div class="fixed inset-0 noise-overlay z-[-1] pointer-events-none"></div>
+<!-- State 1: default-host-ready -->
+<div class="w-[375px] h-[812px] bg-surface-deep relative flex flex-col overflow-hidden border border-border-strong rounded-xl shadow-2xl shrink-0">
+<!-- Top App Bar Shared Component -->
+<header class="flex items-center justify-between px-page-mobile h-16 w-full z-50 bg-background dark:bg-background border-b border-border-strong sticky top-0 shrink-0">
+<button class="h-tap-target w-tap-target flex items-center justify-center text-on-surface-variant hover:bg-surface-variant transition-colors duration-300 rounded">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-display text-headline-display tracking-widest text-mafia-crimson dark:text-mafia-crimson uppercase">MAFIA</h1>
+<div class="w-tap-target h-tap-target"></div> <!-- Spacer -->
+</header>
+<div class="flex-1 overflow-y-auto pb-32 pt-6 px-gutter relative z-10 flex flex-col gap-6">
+<!-- Room Info -->
+<div class="flex flex-col items-center justify-center text-center gap-xs">
+<p class="font-label-sm text-label-sm text-on-surface-faint uppercase tracking-widest">Lobby Code</p>
+<div class="bg-surface-panel border border-border-subtle rounded flex items-center justify-center px-4 py-2 cursor-pointer active:scale-95 transition-transform rim-light">
+<span class="font-code-lg text-code-lg text-on-surface">X7K9W</span>
+</div>
+<p class="font-body-sm text-body-sm text-primary mt-2">12 / 12 Players Ready</p>
+</div>
+<!-- Player Grid (2 columns) -->
+<div class="grid grid-cols-2 gap-4 mt-2">
+<!-- Player 1 (Host) -->
+<div class="bg-surface-card border border-border-interactive rounded flex flex-col items-center p-4 ice-glow card-inset rim-light relative">
+<div class="absolute -top-2 -right-2 bg-primary-container rounded-full w-6 h-6 flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-on-primary-container" style="font-variation-settings: 'FILL' 1;">stars</span>
+</div>
+<div class="w-12 h-12 bg-surface-variant rounded-full mb-3 overflow-hidden border border-border-subtle">
+<img alt="Male portrait" class="w-full h-full object-cover" data-alt="A close up portrait of a serious young man in shadows, cinematic blue lighting highlighting his face against a dark noir background. High contrast, gritty texture, mystery mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJD58Hl2wZMqiBLttdY1Lo7gWkmrRftx2SqTqbTJz4_Rgm0lnSW1HMnwBS9cS4keas7vGSXhLMLhIg7DrTprln_IWSOhLRFUYSERBp4v_qZeecbV5PvEEph7sqKviIWOT-Ddd48eYdGU85wlfU9Udfde2K7LXN2_MBUFVlzlTW0lZ5xzXRLmisNcc56ie7FNmx4TL2n9erJblTeru7x57kqWfsoiIIHBYRnNLEj1zSi6HL6ozjBSQ1zqwdW6VOJRmbD-lAerwpkNU"/>
+</div>
+<span class="font-label-md text-label-md text-on-surface truncate w-full text-center">DetectiveDan</span>
+</div>
+<!-- Player 2 -->
+<div class="bg-surface-card border border-border-subtle rounded flex flex-col items-center p-4 card-inset rim-light">
+<div class="w-12 h-12 bg-surface-variant rounded-full mb-3 overflow-hidden">
+<img alt="Female portrait" class="w-full h-full object-cover" data-alt="A close up portrait of a mysterious woman in shadows, cinematic blue rim light tracing her profile against a deep black void. High contrast, gritty texture, tense atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVSzXrLLcfHj1tIVxfye1qrbjbg7crvxs_tLH7BA1qeCSEVEOnKQGs9lZfQziUgAupuZRcLEmzcr7bGQBwjKEUSwNjcjLXkPShYjJHDl9kSYKd3NUdjjSnec55ILZQVy0Okga-1A4Zcb_1vz6yBC_AUh-Ej2XAcM7qSPFEBQ9lFHpDIGDKjnk5LafE-RWiegTNWTiQHWXmPgMbeR7BNWzHjP84mlbLYEiciYRZbzaYZWoQWtyHK3WLSLTx5jFdkGxcihsWqN1FiK8"/>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant truncate w-full text-center">ShadowWeaver</span>
+</div>
+<!-- Player 3 -->
+<div class="bg-surface-card border border-border-subtle rounded flex flex-col items-center p-4 card-inset rim-light opacity-80">
+<div class="w-12 h-12 bg-surface-variant rounded-full mb-3 flex items-center justify-center text-on-surface-faint">
+<span class="material-symbols-outlined">person</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant truncate w-full text-center">Vito44</span>
+</div>
+<!-- Player 4 -->
+<div class="bg-surface-card border border-border-subtle rounded flex flex-col items-center p-4 card-inset rim-light opacity-80">
+<div class="w-12 h-12 bg-surface-variant rounded-full mb-3 flex items-center justify-center text-on-surface-faint">
+<span class="material-symbols-outlined">person</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant truncate w-full text-center">LuckyCharm</span>
+</div>
+<!-- Empty Slots (simplified for comp) -->
+<div class="bg-surface-panel border border-dashed border-border-disabled rounded flex flex-col items-center justify-center p-4 opacity-45">
+<span class="material-symbols-outlined text-on-surface-faint mb-2">add</span>
+<span class="font-body-sm text-body-sm text-on-surface-faint">Open Slot</span>
+</div>
+<div class="bg-surface-panel border border-dashed border-border-disabled rounded flex flex-col items-center justify-center p-4 opacity-45">
+<span class="material-symbols-outlined text-on-surface-faint mb-2">add</span>
+<span class="font-body-sm text-body-sm text-on-surface-faint">Open Slot</span>
+</div>
+</div>
+</div>
+<!-- Bottom Action Bar (Sticky) -->
+<div class="absolute bottom-0 left-0 w-full p-page-mobile bg-gradient-to-t from-surface-deep via-surface-deep to-transparent z-40 pb-safe">
+<button class="w-full h-[56px] bg-primary text-on-primary font-label-lg text-label-lg rounded flex items-center justify-center blue-glow active:scale-95 transition-transform">
+                START GAME
+            </button>
+</div>
+</div>
+<!-- State 2: player-joining -->
+<div class="w-[375px] h-[812px] bg-surface-deep relative flex flex-col overflow-hidden border border-border-strong rounded-xl shadow-2xl shrink-0">
+<header class="flex items-center justify-between px-page-mobile h-16 w-full z-50 bg-background dark:bg-background border-b border-border-strong sticky top-0 shrink-0">
+<button class="h-tap-target w-tap-target flex items-center justify-center text-on-surface-variant hover:bg-surface-variant transition-colors duration-300 rounded">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-display text-headline-display tracking-widest text-mafia-crimson dark:text-mafia-crimson uppercase">MAFIA</h1>
+<div class="w-tap-target h-tap-target"></div>
+</header>
+<div class="flex-1 overflow-y-auto pb-32 pt-6 px-gutter relative z-10 flex flex-col gap-6">
+<div class="flex flex-col items-center justify-center text-center gap-xs">
+<p class="font-label-sm text-label-sm text-on-surface-faint uppercase tracking-widest">Lobby Code</p>
+<div class="bg-surface-panel border border-border-subtle rounded flex items-center justify-center px-4 py-2 rim-light">
+<span class="font-code-lg text-code-lg text-on-surface">X7K9W</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-faint mt-2">Waiting for players...</p>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-2">
+<!-- Player 1 (Host) -->
+<div class="bg-surface-card border border-border-interactive rounded flex flex-col items-center p-4 ice-glow card-inset rim-light relative">
+<div class="absolute -top-2 -right-2 bg-primary-container rounded-full w-6 h-6 flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-on-primary-container" style="font-variation-settings: 'FILL' 1;">stars</span>
+</div>
+<div class="w-12 h-12 bg-surface-variant rounded-full mb-3 overflow-hidden border border-border-subtle">
+<span class="material-symbols-outlined text-on-surface flex items-center justify-center w-full h-full">person</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface truncate w-full text-center">DetectiveDan</span>
+</div>
+<!-- Joining Player (Animation State) -->
+<div class="bg-surface-card-elevated border-2 border-primary rounded flex flex-col items-center p-4 card-inset rim-light blue-glow scale-105 z-10 transform -translate-y-2">
+<div class="w-12 h-12 bg-surface-variant rounded-full mb-3 overflow-hidden flex items-center justify-center border border-primary">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<span class="font-label-md text-label-md text-primary truncate w-full text-center">NewBlood...</span>
+</div>
+</div>
+</div>
+<!-- Disabled Action Bar -->
+<div class="absolute bottom-0 left-0 w-full p-page-mobile bg-gradient-to-t from-surface-deep via-surface-deep to-transparent z-40 pb-safe">
+<button class="w-full h-[56px] bg-surface-panel border border-border-disabled text-on-surface-faint font-label-lg text-label-lg rounded flex items-center justify-center opacity-50 cursor-not-allowed">
+                WAITING...
+            </button>
+</div>
+</div>
+<!-- State 3: host-disconnect-transferring -->
+<div class="w-[375px] h-[812px] bg-surface-deep relative flex flex-col overflow-hidden border border-border-strong rounded-xl shadow-2xl shrink-0">
+<header class="flex items-center justify-between px-page-mobile h-16 w-full z-50 bg-background dark:bg-background border-b border-border-strong sticky top-0 shrink-0 opacity-50">
+<button class="h-tap-target w-tap-target flex items-center justify-center text-on-surface-variant hover:bg-surface-variant transition-colors duration-300 rounded">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-display text-headline-display tracking-widest text-mafia-crimson dark:text-mafia-crimson uppercase">MAFIA</h1>
+<div class="w-tap-target h-tap-target"></div>
+</header>
+<div class="flex-1 overflow-y-auto pb-32 pt-6 px-gutter relative z-10 flex flex-col gap-6 opacity-50">
+<div class="flex flex-col items-center justify-center text-center gap-xs">
+<p class="font-label-sm text-label-sm text-on-surface-faint uppercase tracking-widest">Lobby Code</p>
+<div class="bg-surface-panel border border-border-subtle rounded flex items-center justify-center px-4 py-2">
+<span class="font-code-lg text-code-lg text-on-surface">X7K9W</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-2">
+<!-- Old Host (Disconnected) -->
+<div class="bg-surface-card border border-error border-dashed rounded flex flex-col items-center p-4 opacity-50">
+<div class="w-12 h-12 bg-surface-variant rounded-full mb-3 flex items-center justify-center">
+<span class="material-symbols-outlined text-error">wifi_off</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant line-through truncate w-full text-center">DetectiveDan</span>
+</div>
+<!-- New Host -->
+<div class="bg-surface-card border border-border-interactive rounded flex flex-col items-center p-4 ice-glow card-inset rim-light relative">
+<!-- Transfer Animation Visual -->
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 flex flex-col items-center text-primary">
+<span class="material-symbols-outlined mb-1 text-[20px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="material-symbols-outlined text-[16px]">arrow_downward</span>
+</div>
+<div class="w-12 h-12 bg-surface-variant rounded-full mb-3 flex items-center justify-center border border-primary mt-2">
+<span class="material-symbols-outlined text-on-surface">person</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface truncate w-full text-center mt-2">ShadowWeaver</span>
+</div>
+</div>
+</div>
+<!-- Toast Notification -->
+<div class="absolute top-[80px] left-1/2 -translate-x-1/2 w-[calc(100%-32px)] z-50">
+<div class="bg-surface-panel border border-warning rounded p-4 shadow-xl flex items-center gap-4">
+<span class="material-symbols-outlined text-warning">warning</span>
+<p class="font-body-md text-body-md text-on-surface">Host disconnected. Transferring roles...</p>
+</div>
+</div>
+</div>
+<!-- State 4: kick-confirmation-modal -->
+<div class="w-[375px] h-[812px] bg-surface-deep relative flex flex-col overflow-hidden border border-border-strong rounded-xl shadow-2xl shrink-0">
+<!-- Blurred Background -->
+<div class="absolute inset-0 bg-surface-canvas/80 backdrop-blur-sm z-40"></div>
+<header class="flex items-center justify-between px-page-mobile h-16 w-full z-10 bg-background border-b border-border-strong sticky top-0 shrink-0">
+<button class="h-tap-target w-tap-target flex items-center justify-center text-on-surface-variant"><span class="material-symbols-outlined">menu</span></button>
+<h1 class="font-headline-display text-headline-display tracking-widest text-mafia-crimson uppercase">MAFIA</h1>
+<div class="w-tap-target h-tap-target"></div>
+</header>
+<div class="flex-1 overflow-y-auto pb-32 pt-6 px-gutter relative z-10 flex flex-col gap-6">
+<!-- Content exists behind blur -->
+</div>
+<!-- Modal -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] bg-surface-modal border border-border-strong rounded-xl z-50 shadow-[0_0_40px_rgba(0,0,0,0.8)] flex flex-col overflow-hidden rim-light">
+<div class="p-6 text-center border-b border-border-subtle card-inset bg-surface-card text-left">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-2">Kick Player?</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Are you sure you want to remove <span class="text-on-surface font-semibold">ShadowWeaver</span> from the lobby?</p>
+</div>
+<div class="flex flex-col">
+<button class="w-full h-tap-target flex items-center justify-center font-label-lg text-label-lg text-mafia-crimson bg-surface-panel hover:bg-surface-variant transition-colors border-b border-border-subtle">
+                    Remove
+                </button>
+<button class="w-full h-tap-target flex items-center justify-center font-label-lg text-label-lg text-on-surface-variant bg-surface-panel hover:bg-surface-variant transition-colors">
+                    Cancel
+                </button>
+</div>
+</div>
+</div>
+<!-- State 5: settings-drawer-open-non-host -->
+<div class="w-[375px] h-[812px] bg-surface-deep relative flex overflow-hidden border border-border-strong rounded-xl shadow-2xl shrink-0">
+<!-- Main Content (Pushed/Dimmed) -->
+<div class="flex-1 flex flex-col w-full relative z-10 bg-surface-canvas/50">
+<header class="flex items-center justify-between px-page-mobile h-16 w-full z-10 bg-background border-b border-border-strong sticky top-0 shrink-0">
+<button class="h-tap-target w-tap-target flex items-center justify-center text-on-surface-variant"><span class="material-symbols-outlined">menu</span></button>
+<h1 class="font-headline-display text-headline-display tracking-widest text-mafia-crimson uppercase">MAFIA</h1>
+<div class="w-tap-target h-tap-target"></div>
+</header>
+</div>
+<!-- NavigationDrawer Shared Component (Adapted for Rules) -->
+<div class="fixed inset-y-0 left-0 z-[60] flex flex-col h-full w-80 bg-surface-panel dark:bg-surface-panel border-r border-border-strong shadow-2xl transform translate-x-0 transition-transform duration-300">
+<!-- Header -->
+<div class="p-6 border-b border-border-subtle bg-surface-card rim-light card-inset flex flex-col items-start gap-4">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[32px] text-primary">gavel</span>
+<div>
+<h2 class="font-headline-lg text-headline-lg text-mafia-crimson">Game Settings</h2>
+<p class="font-body-sm text-body-sm text-on-surface-faint">Read-only (Non-Host)</p>
+</div>
+</div>
+</div>
+<!-- Content -->
+<div class="flex-1 overflow-y-auto p-6 flex flex-col gap-6">
+<!-- Rule Group -->
+<div class="flex flex-col gap-3">
+<h3 class="font-label-sm text-label-sm text-on-surface-faint uppercase tracking-widest border-b border-border-subtle pb-1">Role Distribution</h3>
+<div class="flex flex-wrap gap-2">
+<div class="bg-surface-card border border-border-subtle rounded-full px-3 py-1 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-mafia-crimson"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Mafia (3)</span>
+</div>
+<div class="bg-surface-card border border-border-subtle rounded-full px-3 py-1 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-soft"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Doctor (1)</span>
+</div>
+<div class="bg-surface-card border border-border-subtle rounded-full px-3 py-1 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-inverse-primary"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Detective (1)</span>
+</div>
+</div>
+</div>
+<!-- Rule Group -->
+<div class="flex flex-col gap-3">
+<h3 class="font-label-sm text-label-sm text-on-surface-faint uppercase tracking-widest border-b border-border-subtle pb-1">Timers</h3>
+<div class="bg-surface-card border border-border-subtle rounded p-3 flex justify-between items-center opacity-80">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Day Phase</span>
+<span class="font-code-md text-code-md text-on-surface">3:00</span>
+</div>
+<div class="bg-surface-card border border-border-subtle rounded p-3 flex justify-between items-center opacity-80">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Night Phase</span>
+<span class="font-code-md text-code-md text-on-surface">1:30</span>
+</div>
+</div>
+</div>
+<button class="h-[56px] w-full bg-surface-card-elevated border-t border-border-subtle text-primary-soft font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-surface-bright transition-colors duration-300">
+<span class="material-symbols-outlined">close</span>
+                Close Drawer
+            </button>
+</div>
+</div>
+<!-- State 6: Reduced-motion variant -->
+<div class="w-[375px] h-[812px] bg-surface-deep relative flex flex-col overflow-hidden border border-border-strong rounded-xl shadow-2xl shrink-0">
+<header class="flex items-center justify-between px-page-mobile h-16 w-full z-50 bg-background dark:bg-background border-b border-border-strong sticky top-0 shrink-0">
+<button class="h-tap-target w-tap-target flex items-center justify-center text-on-surface-variant hover:bg-surface-variant transition-colors duration-300 rounded">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-display text-headline-display tracking-widest text-mafia-crimson dark:text-mafia-crimson uppercase">MAFIA</h1>
+<div class="w-tap-target h-tap-target"></div>
+</header>
+<div class="flex-1 overflow-y-auto pb-32 pt-6 px-gutter relative z-10 flex flex-col gap-6">
+<div class="flex flex-col items-center justify-center text-center gap-xs">
+<p class="font-label-sm text-label-sm text-on-surface-faint uppercase tracking-widest">Lobby Code</p>
+<div class="bg-surface-panel border border-border-subtle rounded flex items-center justify-center px-4 py-2 rim-light">
+<span class="font-code-lg text-code-lg text-on-surface">X7K9W</span>
+</div>
+<!-- Note indicator for design intent -->
+<div class="bg-surface-container border border-outline-variant px-2 py-1 rounded text-[10px] text-on-surface-variant uppercase mt-2">Reduced Motion: On</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-2">
+<!-- Group fade-in style representation (static opacity instead of transform animation) -->
+<div class="bg-surface-card border border-border-interactive rounded flex flex-col items-center p-4 card-inset rim-light relative opacity-100 transition-opacity duration-[2000ms]">
+<div class="w-12 h-12 bg-surface-variant rounded-full mb-3 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface">person</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface truncate w-full text-center">DetectiveDan</span>
+</div>
+<div class="bg-surface-card border border-border-subtle rounded flex flex-col items-center p-4 card-inset rim-light opacity-100 transition-opacity duration-[2000ms]">
+<div class="w-12 h-12 bg-surface-variant rounded-full mb-3 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface">person</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface truncate w-full text-center">ShadowWeaver</span>
+</div>
+<!-- Static broken borders for empty -->
+<div class="bg-surface-panel border-2 border-dotted border-border-disabled rounded flex flex-col items-center justify-center p-4 opacity-45">
+<span class="material-symbols-outlined text-on-surface-faint mb-2">person_add_disabled</span>
+<span class="font-body-sm text-body-sm text-on-surface-faint">Open Slot</span>
+</div>
+<div class="bg-surface-panel border-2 border-dotted border-border-disabled rounded flex flex-col items-center justify-center p-4 opacity-45">
+<span class="material-symbols-outlined text-on-surface-faint mb-2">person_add_disabled</span>
+<span class="font-body-sm text-body-sm text-on-surface-faint">Open Slot</span>
+</div>
+</div>
+</div>
+</div>
+</body></html>

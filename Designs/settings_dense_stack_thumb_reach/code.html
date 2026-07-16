@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MAFIA NOIR - Game Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&amp;family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "warning": "#F59E0B",
+                        "surface-modal": "#08131F",
+                        "primary-deep": "#0077B6",
+                        "secondary-fixed": "#cfe5fd",
+                        "background": "#0e1419",
+                        "on-primary-fixed-variant": "#004c6c",
+                        "tertiary-fixed-dim": "#ffb3b6",
+                        "primary-fixed": "#c7e7ff",
+                        "border-disabled": "#334155",
+                        "inverse-primary": "#00658e",
+                        "border-subtle": "#12304A",
+                        "surface-container-lowest": "#090f13",
+                        "ink": "#020617",
+                        "on-error": "#690005",
+                        "surface-panel": "#07111F",
+                        "on-secondary": "#1d3245",
+                        "on-background": "#dee3ea",
+                        "on-surface": "#F3F8FF",
+                        "on-primary": "#00344c",
+                        "primary-soft": "#7DD3FC",
+                        "on-tertiary-fixed-variant": "#920028",
+                        "on-primary-fixed": "#001e2e",
+                        "mafia-deep": "#8F1230",
+                        "primary": "#88d0ff",
+                        "on-tertiary": "#68001a",
+                        "on-surface-faint": "#647890",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#ff8a92",
+                        "on-secondary-fixed": "#051d2f",
+                        "secondary": "#b3c9e0",
+                        "mafia-crimson": "#E11D48",
+                        "surface-container": "#1b2025",
+                        "surface": "#02040A",
+                        "surface-canvas": "#050914",
+                        "surface-container-high": "#252b30",
+                        "success": "#22C55E",
+                        "border-interactive": "#00B8FF",
+                        "primary-container": "#00b8ff",
+                        "on-primary-container": "#004563",
+                        "inverse-on-surface": "#2b3136",
+                        "inverse-surface": "#dee3ea",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#34495c",
+                        "surface-dim": "#0e1419",
+                        "primary-fixed-dim": "#84cfff",
+                        "on-tertiary-container": "#860024",
+                        "on-surface-secondary": "#A9BFD6",
+                        "error": "#FFB4C2",
+                        "border-locked": "#7DD3FC",
+                        "surface-container-low": "#171c21",
+                        "surface-container-highest": "#30353b",
+                        "surface-card": "#091827",
+                        "surface-deep": "#00020A",
+                        "secondary-fixed-dim": "#b3c9e0",
+                        "surface-card-elevated": "#0D2236",
+                        "on-surface-variant": "#bdc8d2",
+                        "border-strong": "#1E5278",
+                        "surface-variant": "#30353b",
+                        "on-secondary-container": "#a5bbd2",
+                        "outline-variant": "#3d4850",
+                        "outline": "#87929b",
+                        "secondary-container": "#364b5e",
+                        "neutral": "#F3F8FF",
+                        "surface-tint": "#84cfff",
+                        "tertiary-fixed": "#ffdada",
+                        "tertiary": "#E11D48",
+                        "surface-bright": "#343a3f",
+                        "on-tertiary-fixed": "#40000c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "gutter": "16px",
+                        "3xl": "64px",
+                        "page-mobile": "24px",
+                        "2xl": "48px",
+                        "4xl": "96px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "tap-target": "44px",
+                        "xl": "32px",
+                        "page-desktop": "48px",
+                        "sm": "8px",
+                        "none": "0px"
+                    },
+                    "fontFamily": {
+                        "code-md": ["IBM Plex Mono"],
+                        "body-sm": ["Inter"],
+                        "code-lg": ["IBM Plex Mono"],
+                        "label-lg": ["Inter"],
+                        "headline-md": ["Space Grotesk"],
+                        "body-lg": ["Inter"],
+                        "headline-display": ["Barlow Condensed"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Barlow Condensed"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Space Grotesk"],
+                        "body-md": ["Inter"],
+                        "headline-hero": ["Barlow Condensed"]
+                    },
+                    "fontSize": {
+                        "code-md": ["18px", {"lineHeight": "1.1", "letterSpacing": "0.12em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "1.45", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "code-lg": ["32px", {"lineHeight": "1.0", "letterSpacing": "0.12em", "fontWeight": "600"}],
+                        "label-lg": ["18px", {"lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "1.1", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.55", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "headline-display": ["88px", {"lineHeight": "0.95", "letterSpacing": "0.08em", "fontWeight": "800"}],
+                        "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                        "headline-lg": ["40px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "800"}],
+                        "label-md": ["14px", {"lineHeight": "1.1", "letterSpacing": "0.04em", "fontWeight": "600"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.2", "letterSpacing": "0em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.55", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "headline-hero": ["60px", {"lineHeight": "0.95", "letterSpacing": "0.06em", "fontWeight": "800"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0e1419; /* surface-dim fallback */
+        }
+        .blue-glow {
+            box-shadow: 0 0 12px rgba(0, 184, 255, 0.4);
+        }
+        .ice-glow {
+            box-shadow: 0 0 8px rgba(125, 211, 252, 0.3);
+        }
+        /* Custom scrollbar for webkit to match theme */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090f13; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #12304A; 
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1E5278; 
+        }
+        
+        /* Toggle Switch Customization */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #00B8FF;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #00B8FF;
+        }
+        .toggle-checkbox {
+            right: 4px;
+            z-index: 1;
+            border-color: #334155;
+            transition: all 0.3s;
+        }
+        .toggle-label {
+            background-color: #07111F;
+            border: 1px solid #1E5278;
+            transition: all 0.3s;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-canvas text-on-surface h-screen w-full flex items-end justify-center overflow-hidden">
+<!-- Scrim / Backdrop -->
+<div class="fixed inset-0 bg-ink/80 backdrop-blur-sm z-40"></div>
+<!-- Bottom Sheet Container (Drawer) -->
+<div class="w-full max-w-md bg-surface-modal rounded-t-xl border-t border-border-interactive shadow-[0_-8px_30px_rgba(0,184,255,0.15)] flex flex-col z-50 transform transition-transform" style="max-height: 90vh;">
+<!-- Handle & Header Area -->
+<div class="w-full flex flex-col items-center pt-sm pb-md px-gutter relative border-b border-border-subtle bg-surface-card-elevated rounded-t-xl">
+<!-- Drag Handle Affordance -->
+<div class="w-12 h-1 bg-border-strong rounded-full mb-md opacity-60"></div>
+<div class="flex w-full justify-between items-center">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary-soft text-[28px]" style="font-variation-settings: 'FILL' 1;">tune</span>
+<h2 class="font-headline-md text-headline-md text-primary tracking-tight">Game Settings</h2>
+</div>
+<!-- Close Button (implied for UX) -->
+<button class="w-tap-target h-tap-target flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]">close</span>
+</button>
+</div>
+<!-- Contextual Banner: Game Started (Locked) -->
+<div class="w-full mt-md bg-warning/10 border border-warning rounded-DEFAULT p-sm flex items-center gap-sm">
+<span class="material-symbols-outlined text-warning text-[20px]" style="font-variation-settings: 'FILL' 1;">lock</span>
+<p class="font-body-sm text-body-sm text-warning">Game is currently active. Core settings are locked.</p>
+</div>
+</div>
+<!-- Scrollable Content Area -->
+<div class="flex-1 overflow-y-auto px-gutter py-md pb-[80px] flex flex-col gap-sm">
+<!-- Setting Row 1: Game Phase Timer -->
+<div class="flex justify-between items-center bg-surface-panel border border-border-subtle rounded-DEFAULT p-md min-h-[72px] relative group border-t border-t-white/5">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-DEFAULT bg-surface-card-elevated flex items-center justify-center border border-border-strong">
+<span class="material-symbols-outlined text-on-surface-secondary text-[22px]">timer</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Game Phase Timer</span>
+<span class="font-body-sm text-body-sm text-on-surface-faint">Duration of discussion</span>
+</div>
+</div>
+<!-- Host Control: Select -->
+<div class="relative flex items-center gap-xs">
+<!-- Autosave Indicator (Hidden by default, shown for example) -->
+<span class="material-symbols-outlined text-success text-[18px] opacity-100" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<select class="appearance-none bg-surface-card border border-border-interactive text-primary font-code-md text-code-md rounded-DEFAULT h-tap-target pl-md pr-xl focus:outline-none focus:border-primary-soft focus:ring-1 focus:ring-primary-soft ice-glow cursor-pointer">
+<option value="60">60s</option>
+<option selected="" value="90">90s</option>
+<option value="120">120s</option>
+<option value="0">Off</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-primary">
+<span class="material-symbols-outlined text-[20px]">arrow_drop_down</span>
+</div>
+</div>
+</div>
+<!-- Setting Row 2: Role Reveal -->
+<div class="flex justify-between items-center bg-surface-panel border border-border-subtle rounded-DEFAULT p-md min-h-[72px] relative group border-t border-t-white/5">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-DEFAULT bg-surface-card-elevated flex items-center justify-center border border-border-strong">
+<span class="material-symbols-outlined text-on-surface-secondary text-[22px]">visibility</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Role Reveal</span>
+<span class="font-body-sm text-body-sm text-on-surface-faint">Show roles on death</span>
+</div>
+</div>
+<!-- Host Control: Switch -->
+<div class="relative inline-block w-14 mr-2 align-middle select-none transition duration-200 ease-in h-tap-target flex items-center">
+<div class="relative w-12 h-6 rounded-full bg-surface-card border border-border-strong overflow-hidden cursor-pointer">
+<!-- Checked State styling applied manually for visual -->
+<div class="absolute inset-0 bg-primary-container opacity-20"></div>
+<div class="absolute right-1 top-1 w-4 h-4 rounded-full bg-primary-container shadow-[0_0_8px_rgba(0,184,255,0.8)] transition-transform"></div>
+</div>
+</div>
+</div>
+<!-- Setting Row 3: Discussion Time (Read-Only Example for Non-Host) -->
+<div class="flex justify-between items-center bg-surface-panel border border-border-subtle rounded-DEFAULT p-md min-h-[72px] relative group opacity-80 border-t border-t-white/5">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-DEFAULT bg-surface-card-elevated flex items-center justify-center border border-border-strong">
+<span class="material-symbols-outlined text-on-surface-secondary text-[22px]">forum</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Discussion Time</span>
+<span class="font-body-sm text-body-sm text-on-surface-faint">Pre-vote debate</span>
+</div>
+</div>
+<!-- Non-Host Control: ReadOnlyChip -->
+<div class="h-tap-target flex items-center">
+<span class="px-sm py-xs bg-surface-card-elevated border border-border-locked rounded-DEFAULT font-code-md text-code-md text-primary-soft ice-glow">
+                        3 MIN
+                    </span>
+</div>
+</div>
+<!-- Setting Row 4: Voting Method -->
+<div class="flex justify-between items-center bg-surface-panel border border-border-subtle rounded-DEFAULT p-md min-h-[72px] relative group border-t border-t-white/5">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-DEFAULT bg-surface-card-elevated flex items-center justify-center border border-border-strong">
+<span class="material-symbols-outlined text-on-surface-secondary text-[22px]">how_to_vote</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Voting Method</span>
+<span class="font-body-sm text-body-sm text-on-surface-faint">Majority vs Plurality</span>
+</div>
+</div>
+<!-- Host Control: Select -->
+<div class="relative flex items-center">
+<select class="appearance-none bg-surface-card border border-border-strong text-on-surface-variant font-label-md text-label-md rounded-DEFAULT h-tap-target pl-md pr-xl focus:outline-none focus:border-border-interactive focus:ring-1 focus:ring-border-interactive cursor-pointer">
+<option selected="" value="majority">Majority</option>
+<option value="plurality">Plurality</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">arrow_drop_down</span>
+</div>
+</div>
+</div>
+<!-- Setting Row 5: Sound Effects -->
+<div class="flex justify-between items-center bg-surface-panel border border-border-subtle rounded-DEFAULT p-md min-h-[72px] relative group border-t border-t-white/5">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-DEFAULT bg-surface-card-elevated flex items-center justify-center border border-border-strong">
+<span class="material-symbols-outlined text-on-surface-secondary text-[22px]">volume_up</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Sound Effects</span>
+<span class="font-body-sm text-body-sm text-on-surface-faint">In-game audio cues</span>
+</div>
+</div>
+<!-- Host Control: Switch (Off state) -->
+<div class="relative inline-block w-14 mr-2 align-middle select-none transition duration-200 ease-in h-tap-target flex items-center">
+<div class="relative w-12 h-6 rounded-full bg-surface-card border border-border-strong overflow-hidden cursor-pointer">
+<div class="absolute left-1 top-1 w-4 h-4 rounded-full bg-on-surface-variant transition-transform"></div>
+</div>
+</div>
+</div>
+<!-- Setting Row 6: Anonymous Voting -->
+<div class="flex justify-between items-center bg-surface-panel border border-border-subtle rounded-DEFAULT p-md min-h-[72px] relative group border-t border-t-white/5">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-DEFAULT bg-surface-card-elevated flex items-center justify-center border border-border-strong">
+<span class="material-symbols-outlined text-on-surface-secondary text-[22px]">lock_person</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Anonymous Voting</span>
+<span class="font-body-sm text-body-sm text-on-surface-faint">Hide vote sources</span>
+</div>
+</div>
+<!-- Host Control: Switch (On state) -->
+<div class="relative inline-block w-14 mr-2 align-middle select-none transition duration-200 ease-in h-tap-target flex items-center">
+<div class="relative w-12 h-6 rounded-full bg-surface-card border border-border-strong overflow-hidden cursor-pointer">
+<div class="absolute inset-0 bg-primary-container opacity-20"></div>
+<div class="absolute right-1 top-1 w-4 h-4 rounded-full bg-primary-container shadow-[0_0_8px_rgba(0,184,255,0.8)] transition-transform"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Fading Edge for Scroll Hint -->
+<div class="absolute bottom-0 left-0 w-full h-md bg-gradient-to-t from-surface-modal to-transparent pointer-events-none rounded-b-xl"></div>
+</div>
+</body></html>

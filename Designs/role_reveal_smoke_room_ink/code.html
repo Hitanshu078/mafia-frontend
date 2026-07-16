@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Role Reveal - Mafia</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;family=Space+Grotesk:wght@700&amp;family=Inter:wght@400;600&amp;family=IBM+Plex+Mono:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Static particle/smoke overlays to simulate atmosphere without animation */
+        .bg-smoke-overlay {
+            background-image: radial-gradient(circle at 50% 50%, rgba(7, 17, 31, 0) 0%, rgba(0, 2, 10, 0.8) 100%), 
+                              url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.05"/%3E%3C/svg%3E');
+        }
+        .rain-streaks {
+            background-image: repeating-linear-gradient(15deg, transparent, transparent 10px, rgba(125, 211, 252, 0.03) 10px, rgba(125, 211, 252, 0.03) 11px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-card": "#091827",
+                        "surface-variant": "#30353b",
+                        "surface-container-high": "#252b30",
+                        "tertiary-fixed": "#ffdada",
+                        "mafia-crimson": "#E11D48",
+                        "on-tertiary": "#68001a",
+                        "tertiary-fixed-dim": "#ffb3b6",
+                        "surface-container-low": "#171c21",
+                        "neutral": "#F3F8FF",
+                        "inverse-on-surface": "#2b3136",
+                        "warning": "#F59E0B",
+                        "secondary-fixed-dim": "#b3c9e0",
+                        "on-tertiary-container": "#860024",
+                        "error": "#FFB4C2",
+                        "surface-panel": "#07111F",
+                        "primary-soft": "#7DD3FC",
+                        "border-strong": "#1E5278",
+                        "surface-dim": "#0e1419",
+                        "on-surface-secondary": "#A9BFD6",
+                        "on-surface-variant": "#bdc8d2",
+                        "surface-deep": "#00020A",
+                        "border-interactive": "#00B8FF",
+                        "outline": "#87929b",
+                        "surface": "#02040A",
+                        "surface-modal": "#08131F",
+                        "tertiary": "#E11D48",
+                        "surface-tint": "#84cfff",
+                        "ink": "#020617",
+                        "secondary-container": "#364b5e",
+                        "mafia-deep": "#8F1230",
+                        "surface-container-highest": "#30353b",
+                        "on-tertiary-fixed": "#40000c",
+                        "on-tertiary-fixed-variant": "#920028",
+                        "surface-card-elevated": "#0D2236",
+                        "on-primary": "#00344c",
+                        "on-secondary-fixed": "#051d2f",
+                        "inverse-primary": "#00658e",
+                        "on-surface-faint": "#647890",
+                        "border-subtle": "#12304A",
+                        "success": "#22C55E",
+                        "secondary-fixed": "#cfe5fd",
+                        "surface-container-lowest": "#090f13",
+                        "inverse-surface": "#dee3ea",
+                        "border-locked": "#7DD3FC",
+                        "on-secondary-container": "#a5bbd2",
+                        "on-secondary-fixed-variant": "#34495c",
+                        "on-primary-fixed-variant": "#004c6c",
+                        "on-secondary": "#1d3245",
+                        "on-surface": "#F3F8FF",
+                        "primary-fixed-dim": "#84cfff",
+                        "surface-canvas": "#050914",
+                        "primary-container": "#00b8ff",
+                        "tertiary-container": "#ff8a92",
+                        "primary-fixed": "#c7e7ff",
+                        "on-primary-container": "#004563",
+                        "on-error-container": "#ffdad6",
+                        "primary-deep": "#0077B6",
+                        "surface-container": "#1b2025",
+                        "surface-bright": "#343a3f",
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "secondary": "#b3c9e0",
+                        "outline-variant": "#3d4850",
+                        "on-background": "#dee3ea",
+                        "border-disabled": "#334155",
+                        "on-primary-fixed": "#001e2e",
+                        "background": "#0e1419",
+                        "primary": "#88d0ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "4xl": "96px",
+                        "xl": "32px",
+                        "none": "0px",
+                        "2xl": "48px",
+                        "page-desktop": "48px",
+                        "md": "16px",
+                        "3xl": "64px",
+                        "tap-target": "44px",
+                        "page-mobile": "24px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Space Grotesk"],
+                        "label-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-display": ["Barlow Condensed"],
+                        "code-lg": ["IBM Plex Mono"],
+                        "headline-lg": ["Barlow Condensed"],
+                        "label-md": ["Inter"],
+                        "code-md": ["IBM Plex Mono"],
+                        "headline-hero": ["Barlow Condensed"],
+                        "headline-sm": ["Space Grotesk"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", { "lineHeight": "1.1", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-lg": ["18px", { "lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.45", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.08em", "fontWeight": "600" }],
+                        "headline-display": ["88px", { "lineHeight": "0.95", "letterSpacing": "0.08em", "fontWeight": "800" }],
+                        "code-lg": ["32px", { "lineHeight": "1.0", "letterSpacing": "0.12em", "fontWeight": "600" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "800" }],
+                        "label-md": ["14px", { "lineHeight": "1.1", "letterSpacing": "0.04em", "fontWeight": "600" }],
+                        "code-md": ["18px", { "lineHeight": "1.1", "letterSpacing": "0.12em", "fontWeight": "600" }],
+                        "headline-hero": ["60px", { "lineHeight": "0.95", "letterSpacing": "0.06em", "fontWeight": "800" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.2", "letterSpacing": "0em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.55", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.55", "letterSpacing": "0em", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-canvas text-on-surface min-h-screen relative overflow-x-hidden antialiased">
+<!-- Atmospheric Background Layers -->
+<div class="fixed inset-0 bg-surface-deep z-[-3]"></div>
+<div class="fixed inset-0 bg-smoke-overlay opacity-80 z-[-2]"></div>
+<div class="fixed inset-0 rain-streaks z-[-1]"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full flex items-center justify-between px-page-mobile h-16 z-50 bg-background dark:bg-background border-b border-border-strong">
+<button aria-label="Menu" class="text-primary dark:text-primary p-2 -ml-2 rounded-full hover:bg-surface-variant transition-colors duration-300">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="font-headline-md text-headline-md font-headline-display tracking-widest text-mafia-crimson dark:text-mafia-crimson uppercase">
+            MAFIA
+        </div>
+<div class="w-10"></div> <!-- Spacer for center alignment -->
+</header>
+<!-- Main Content Area: Role Reveal Dossier -->
+<main class="pt-24 pb-safe px-page-mobile flex flex-col items-center justify-center min-h-screen">
+<!-- Dossier Card Frame -->
+<article class="w-full max-w-sm bg-surface-card border border-border-strong rounded-xl relative shadow-[0_10px_40px_rgba(0,2,10,0.8)] p-6 flex flex-col gap-lg before:content-[''] before:absolute before:inset-0 before:rounded-xl before:shadow-[inset_0_1px_0_rgba(125,211,252,0.1)]">
+<!-- Graphic Element: The Masked Figure -->
+<div class="w-full aspect-[4/5] bg-surface-panel border border-border-subtle rounded-lg relative overflow-hidden flex flex-col justify-end bg-cover bg-center shadow-[inset_0_0_60px_rgba(0,2,10,0.9)]" data-alt="A striking graphic novel style illustration of a mysterious figure wearing a dark fedora and obscured mask, rendered with heavy, high-contrast black ink shadows typical of neo-noir comics. The background is a dense, moody alleyway choked with visible smoke and subtle rain-streak particles against a deep noir-blue canvas. A sharp, electric-blue rim light catches the edge of the figure's silhouette, separating them from the darkness. Slashes of stark crimson red cut through the composition, adding an aggressive, tension-filled Midnight Comic-Noir aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB79KgrxDOqDAT39Ox4I3BUl7_IKJO1-li-qF7XvIki4Qa8cd8nB1ez49SN_PQptOlsKQzs0UCf3K08COfdkZl38QvQYRjh1RJcQh6v4nxN9gpiNAELUm6n5ADZuElT7am7Vg1W6CqY1OszFkz_flRY-KsXuhKlAL4IbeEL6zg9LWsmbPd93E5r0Hx86t9IaDzJZDrUsGB0pm-YcYtgMx4PQTHWu2VQBty_ZkGD0EWxpxiMtd0D63f5iI1IrwFXmcs3hKKJhRF0uUs');">
+<!-- Inner glow and stab cuts -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-deep via-transparent to-transparent opacity-90"></div>
+<div class="absolute inset-0 shadow-[inset_0_0_20px_rgba(225,29,72,0.2)] border border-transparent border-b-mafia-crimson/50 border-r-border-interactive/30"></div>
+<!-- Text Overlay Content -->
+<div class="relative z-10 p-4 text-center flex flex-col items-center justify-end h-full w-full bg-gradient-to-t from-surface-deep to-transparent">
+<h1 class="font-headline-hero text-headline-hero text-mafia-crimson tracking-widest uppercase drop-shadow-[0_0_12px_rgba(225,29,72,0.6)]">MAFIA</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-sm px-4 text-center drop-shadow-md">
+                        Eliminate villagers. Don't get caught.
+                    </p>
+</div>
+</div>
+<!-- States: Multi-Mafia Dossier (Allies) -->
+<section class="w-full bg-surface-container-low border border-border-subtle rounded-lg p-4 flex flex-col gap-sm relative">
+<!-- Decorative rim light on dossier -->
+<div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-border-subtle to-transparent"></div>
+<h2 class="font-label-sm text-label-sm text-primary-soft uppercase tracking-widest flex items-center gap-2 border-b border-border-disabled pb-2 mb-1">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">groups</span>
+                    Known Associates
+                </h2>
+<div class="flex items-center justify-between py-2">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-variant border border-mafia-crimson shadow-[0_0_10px_rgba(225,29,72,0.2)] flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-mafia-crimson opacity-80">skull</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Vito Scaletta</span>
+<span class="font-body-sm text-body-sm text-mafia-crimson opacity-80">Enforcer</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-border-interactive opacity-50 text-sm">visibility</span>
+</div>
+</section>
+<!-- Action: Acknowledge / Ready -->
+<button class="w-full h-tap-target mt-2 bg-border-interactive text-ink font-label-lg text-label-lg rounded-lg shadow-[0_0_15px_rgba(0,184,255,0.3)] flex items-center justify-center gap-2 hover:bg-primary hover:shadow-[0_0_20px_rgba(0,184,255,0.5)] transition-all duration-200 active:scale-[0.98] border-b-2 border-primary-deep">
+<span>Acknowledge Role</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+</article>
+</main>
+</body></html>

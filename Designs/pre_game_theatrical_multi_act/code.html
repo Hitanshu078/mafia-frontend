@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mafia: The City - Pre-game Ramp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;family=IBM+Plex+Mono:wght@600&amp;family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom effects reflecting the design system */
+        .blue-glow {
+            box-shadow: 0 0 15px rgba(125, 211, 252, 0.3);
+        }
+        .ice-glow {
+            box-shadow: 0 0 15px rgba(0, 184, 255, 0.4);
+        }
+        .red-glow {
+            box-shadow: 0 0 20px rgba(225, 29, 72, 0.5);
+        }
+        .cinematic-vignette {
+            box-shadow: inset 0 0 100px rgba(0,0,0,0.9);
+        }
+        .noise-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+        }
+        
+        /* Scrollbar hiding for horizontal triptych */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-deep": "#00020A",
+                      "on-primary": "#02040A",
+                      "neutral": "#F3F8FF",
+                      "surface-card-elevated": "#0D2236",
+                      "on-surface": "#F3F8FF",
+                      "mafia-deep": "#8F1230",
+                      "on-secondary-container": "#a5bbd2",
+                      "on-primary-container": "#004563",
+                      "on-surface-variant": "#bdc8d2",
+                      "background": "#0e1419",
+                      "surface-panel": "#07111F",
+                      "ink": "#020617",
+                      "surface-card": "#091827",
+                      "secondary": "#b3c9e0",
+                      "tertiary-fixed-dim": "#ffb3b6",
+                      "mafia-crimson": "#E11D48",
+                      "surface-tint": "#84cfff",
+                      "surface-modal": "#08131F",
+                      "on-tertiary-fixed": "#40000c",
+                      "outline": "#87929b",
+                      "secondary-container": "#364b5e",
+                      "border-subtle": "#12304A",
+                      "on-tertiary": "#68001a",
+                      "primary": "#88d0ff",
+                      "surface-container": "#1b2025",
+                      "on-secondary-fixed-variant": "#34495c",
+                      "tertiary-container": "#ff8a92",
+                      "surface-canvas": "#050914",
+                      "on-primary-fixed-variant": "#004c6c",
+                      "surface-bright": "#343a3f",
+                      "on-error": "#690005",
+                      "tertiary": "#E11D48",
+                      "on-tertiary-container": "#860024",
+                      "secondary-fixed": "#cfe5fd",
+                      "primary-container": "#00b8ff",
+                      "surface-container-high": "#252b30",
+                      "primary-deep": "#0077B6",
+                      "border-locked": "#7DD3FC",
+                      "on-surface-secondary": "#A9BFD6",
+                      "inverse-on-surface": "#2b3136",
+                      "tertiary-fixed": "#ffdada",
+                      "surface-container-low": "#171c21",
+                      "inverse-primary": "#00658e",
+                      "on-secondary-fixed": "#051d2f",
+                      "border-disabled": "#334155",
+                      "warning": "#F59E0B",
+                      "primary-fixed": "#c7e7ff",
+                      "surface": "#02040A",
+                      "on-surface-faint": "#647890",
+                      "border-strong": "#1E5278",
+                      "primary-fixed-dim": "#84cfff",
+                      "primary-soft": "#7DD3FC",
+                      "surface-container-highest": "#30353b",
+                      "secondary-fixed-dim": "#b3c9e0",
+                      "surface-dim": "#0e1419",
+                      "success": "#22C55E",
+                      "on-secondary": "#1d3245",
+                      "inverse-surface": "#dee3ea",
+                      "surface-container-lowest": "#090f13",
+                      "outline-variant": "#3d4850",
+                      "on-primary-fixed": "#001e2e",
+                      "error-container": "#93000a",
+                      "error": "#FFB4C2",
+                      "surface-variant": "#30353b",
+                      "on-error-container": "#ffdad6",
+                      "on-background": "#dee3ea",
+                      "on-tertiary-fixed-variant": "#920028",
+                      "border-interactive": "#00B8FF"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "page-mobile": "24px",
+                      "3xl": "64px",
+                      "none": "0px",
+                      "tap-target": "44px",
+                      "lg": "24px",
+                      "xs": "4px",
+                      "md": "16px",
+                      "4xl": "96px",
+                      "gutter": "16px",
+                      "xl": "32px",
+                      "sm": "8px",
+                      "2xl": "48px",
+                      "page-desktop": "48px"
+              },
+              "fontFamily": {
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "code-md": [
+                              "IBM Plex Mono"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-display": [
+                              "Barlow Condensed"
+                      ],
+                      "headline-md": [
+                              "Space Grotesk"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Space Grotesk"
+                      ],
+                      "headline-hero": [
+                              "Barlow Condensed"
+                      ],
+                      "code-lg": [
+                              "IBM Plex Mono"
+                      ],
+                      "label-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Barlow Condensed"
+                      ]
+              },
+              "fontSize": {
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.45",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "code-md": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.12em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.55",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-display": [
+                              "88px",
+                              {
+                                      "lineHeight": "0.95",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.55",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.04em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-hero": [
+                              "60px",
+                              {
+                                      "lineHeight": "0.95",
+                                      "letterSpacing": "0.06em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "code-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.12em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "40px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "800"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-canvas text-on-surface min-h-screen overflow-x-hidden font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Anchor (Suppressed nav items for pre-game focus) -->
+<header class="fixed top-0 w-full z-50 border-b border-border-subtle bg-surface-deep/80 backdrop-blur-md shadow-md shadow-mafia-deep/10">
+<div class="flex justify-center items-center px-gutter h-tap-target w-full">
+<h1 class="font-headline-lg text-headline-lg font-black text-mafia-crimson uppercase tracking-tighter">MAFIA: THE CITY</h1>
+</div>
+</header>
+<!-- Main Container: Horizontal scrolling area for the triptych -->
+<main class="flex w-[300vw] h-screen overflow-x-auto snap-x snap-mandatory hide-scrollbar pt-[var(--spacing-tap-target)]">
+<!-- ==========================================
+             SCREEN 1: COUNTDOWN (0-10s)
+             ========================================== -->
+<section class="w-[100vw] h-full snap-start relative flex flex-col justify-center items-center bg-surface-deep noise-overlay cinematic-vignette overflow-hidden">
+<!-- Urgent red haze rising from bottom -->
+<div class="absolute bottom-0 left-0 w-full h-[530px] bg-gradient-to-t from-mafia-deep/40 via-mafia-crimson/10 to-transparent pointer-events-none"></div>
+<!-- Hero Countdown -->
+<div class="relative z-10 flex flex-col items-center justify-center flex-grow">
+<span class="font-code-lg text-code-lg text-on-surface/50 mb-sm tracking-widest">STARTING IN</span>
+<div class="font-headline-display text-[120px] font-black text-primary-soft ice-glow leading-none">3</div>
+</div>
+<!-- Tip Card & Actions -->
+<div class="relative z-20 w-full px-page-mobile pb-3xl flex flex-col gap-lg items-center">
+<!-- Tip Card: Doctor -->
+<div class="w-full max-w-md bg-surface-card border border-border-subtle rounded-xl p-md flex items-start gap-md shadow-lg shadow-black/50 relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary-soft/50 to-transparent"></div>
+<span class="material-symbols-outlined text-primary text-3xl shrink-0" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+<div>
+<h3 class="font-label-lg text-label-lg text-primary uppercase mb-xs">Doctor Tip</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">You can't protect yourself two nights in a row. Plan your defenses wisely.</p>
+</div>
+</div>
+<!-- Host Action -->
+<button class="flex items-center gap-sm px-lg py-sm border-2 border-mafia-crimson text-mafia-crimson rounded bg-surface-deep/50 hover:bg-mafia-crimson/10 active:scale-95 transition-all font-label-md text-label-md uppercase tracking-wider">
+<span class="material-symbols-outlined text-lg">close</span>
+                    Cancel Game
+                </button>
+</div>
+</section>
+<!-- ==========================================
+             SCREEN 2: WELCOME (10-12s)
+             ========================================== -->
+<section class="w-[100vw] h-full snap-start relative flex flex-col justify-center items-center bg-[#010308] cinematic-vignette">
+<!-- High contrast cinematic lighting -->
+<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-surface-card/80 via-surface-deep to-black pointer-events-none"></div>
+<div class="absolute top-1/4 w-full h-[2px] bg-primary-soft/20 blur-sm"></div>
+<div class="absolute bottom-1/4 w-full h-[2px] bg-primary-soft/20 blur-sm"></div>
+<div class="relative z-10 text-center px-page-mobile space-y-md">
+<p class="font-code-md text-code-md text-primary-soft/70 uppercase tracking-[0.3em]">Connecting to server...</p>
+<h2 class="font-headline-hero text-headline-hero font-black text-on-surface uppercase tracking-tighter leading-none drop-shadow-2xl">
+                    WELCOME TO<br/>
+<span class="text-primary-soft">THE CITY</span>
+</h2>
+<div class="w-16 h-1 bg-mafia-crimson mx-auto mt-lg shadow-[0_0_10px_rgba(225,29,72,0.8)]"></div>
+</div>
+</section>
+<!-- ==========================================
+             SCREEN 3: HIDE PHONE (12-17s)
+             ========================================== -->
+<section class="w-[100vw] h-full snap-start relative flex flex-col justify-center items-center bg-surface-deep cinematic-vignette border-[8px] border-mafia-crimson/80 red-glow box-border">
+<!-- Alert Background pattern -->
+<div class="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(225,29,72,0.05)_50%,transparent_75%,transparent_100%)] bg-[length:20px_20px] pointer-events-none"></div>
+<div class="relative z-10 flex flex-col items-center justify-center text-center px-page-mobile max-w-sm">
+<!-- Jittering Alarm Bell -->
+<div class="relative mb-xl">
+<span class="material-symbols-outlined text-[80px] text-mafia-crimson drop-shadow-[0_0_20px_rgba(225,29,72,0.6)]" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+<!-- Abstract jitter lines -->
+<div class="absolute -top-4 -left-6 w-8 h-1 bg-mafia-crimson/50 rotate-[-20deg]"></div>
+<div class="absolute -top-6 left-1/2 w-1 h-8 bg-mafia-crimson/50 -translate-x-1/2"></div>
+<div class="absolute -top-4 -right-6 w-8 h-1 bg-mafia-crimson/50 rotate-[20deg]"></div>
+</div>
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface uppercase tracking-wide mb-md">
+                    HIDE YOUR SCREEN
+                </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                    Roles are about to be distributed. Make sure nobody else can see your device.
+                </p>
+<!-- Status indicator -->
+<div class="mt-2xl flex items-center gap-sm">
+<div class="w-2 h-2 rounded-full bg-mafia-crimson shadow-[0_0_8px_rgba(225,29,72,1)]"></div>
+<span class="font-code-md text-[14px] text-mafia-crimson uppercase tracking-widest">Game Starting</span>
+</div>
+</div>
+</section>
+</main>
+</body></html>

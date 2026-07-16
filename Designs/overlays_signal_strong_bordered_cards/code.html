@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Tier 3 Utility Overlays - Midnight Comic-Noir</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;family=IBM+Plex+Mono:wght@600&amp;family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#1b2025",
+                      "border-locked": "#7DD3FC",
+                      "tertiary-fixed": "#ffdada",
+                      "surface-variant": "#30353b",
+                      "on-primary-fixed": "#001e2e",
+                      "surface-container-high": "#252b30",
+                      "error": "#FFB4C2",
+                      "mafia-crimson": "#E11D48",
+                      "on-background": "#dee3ea",
+                      "error-container": "#93000a",
+                      "on-secondary-container": "#a5bbd2",
+                      "primary-container": "#00b8ff",
+                      "on-surface-secondary": "#A9BFD6",
+                      "surface-panel": "#07111F",
+                      "on-surface-variant": "#bdc8d2",
+                      "tertiary-container": "#ff8a92",
+                      "surface-card": "#091827",
+                      "on-surface": "#dee3ea",
+                      "border-interactive": "#00B8FF",
+                      "primary-fixed-dim": "#84cfff",
+                      "on-primary": "#02040A",
+                      "warning": "#F59E0B",
+                      "surface-card-elevated": "#0D2236",
+                      "on-tertiary": "#68001a",
+                      "on-secondary-fixed-variant": "#34495c",
+                      "surface-modal": "#08131F",
+                      "on-primary-fixed-variant": "#004c6c",
+                      "secondary-fixed": "#cfe5fd",
+                      "on-secondary": "#1d3245",
+                      "border-subtle": "#12304A",
+                      "on-tertiary-container": "#860024",
+                      "success": "#22C55E",
+                      "inverse-surface": "#dee3ea",
+                      "mafia-deep": "#8F1230",
+                      "outline": "#87929b",
+                      "on-tertiary-fixed-variant": "#920028",
+                      "background": "#0e1419",
+                      "primary-deep": "#0077B6",
+                      "secondary-container": "#364b5e",
+                      "on-surface-faint": "#647890",
+                      "inverse-primary": "#00658e",
+                      "border-strong": "#1E5278",
+                      "tertiary": "#E11D48",
+                      "ink": "#020617",
+                      "secondary": "#b3c9e0",
+                      "surface-container-low": "#171c21",
+                      "inverse-on-surface": "#2b3136",
+                      "surface-bright": "#343a3f",
+                      "on-error": "#690005",
+                      "neutral": "#F3F8FF",
+                      "surface-canvas": "#050914",
+                      "secondary-fixed-dim": "#b3c9e0",
+                      "on-tertiary-fixed": "#40000c",
+                      "primary-fixed": "#c7e7ff",
+                      "surface-deep": "#00020A",
+                      "surface-container-highest": "#30353b",
+                      "border-disabled": "#334155",
+                      "tertiary-fixed-dim": "#ffb3b6",
+                      "outline-variant": "#3d4850",
+                      "on-secondary-fixed": "#051d2f",
+                      "surface-tint": "#84cfff",
+                      "surface-dim": "#0e1419",
+                      "primary": "#88d0ff",
+                      "primary-soft": "#7DD3FC",
+                      "on-primary-container": "#004563",
+                      "surface-container-lowest": "#090f13",
+                      "surface": "#02040A",
+                      "on-error-container": "#ffdad6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "16px",
+                      "sm": "8px",
+                      "xl": "32px",
+                      "md": "16px",
+                      "xs": "4px",
+                      "3xl": "64px",
+                      "4xl": "96px",
+                      "page-desktop": "48px",
+                      "lg": "24px",
+                      "none": "0px",
+                      "tap-target": "44px",
+                      "page-mobile": "24px",
+                      "2xl": "48px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Barlow Condensed", "sans-serif"],
+                      "headline-md": ["Space Grotesk", "sans-serif"],
+                      "body-sm": ["Inter", "sans-serif"],
+                      "label-sm": ["Inter", "sans-serif"],
+                      "label-md": ["Inter", "sans-serif"],
+                      "headline-sm": ["Space Grotesk", "sans-serif"],
+                      "headline-hero": ["Barlow Condensed", "sans-serif"],
+                      "body-lg": ["Inter", "sans-serif"],
+                      "code-lg": ["IBM Plex Mono", "monospace"],
+                      "body-md": ["Inter", "sans-serif"],
+                      "headline-display": ["Barlow Condensed", "sans-serif"],
+                      "code-md": ["IBM Plex Mono", "monospace"],
+                      "label-lg": ["Inter", "sans-serif"]
+              },
+              "fontSize": {
+                      "headline-lg": ["40px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "800"}],
+                      "headline-md": ["32px", {"lineHeight": "1.1", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "1.45", "letterSpacing": "0em", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                      "label-md": ["14px", {"lineHeight": "1.1", "letterSpacing": "0.04em", "fontWeight": "600"}],
+                      "headline-sm": ["24px", {"lineHeight": "1.2", "letterSpacing": "0em", "fontWeight": "700"}],
+                      "headline-hero": ["60px", {"lineHeight": "0.95", "letterSpacing": "0.06em", "fontWeight": "800"}],
+                      "body-lg": ["18px", {"lineHeight": "1.55", "letterSpacing": "0em", "fontWeight": "400"}],
+                      "code-lg": ["32px", {"lineHeight": "1.0", "letterSpacing": "0.12em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.55", "letterSpacing": "0em", "fontWeight": "400"}],
+                      "headline-display": ["88px", {"lineHeight": "0.95", "letterSpacing": "0.08em", "fontWeight": "800"}],
+                      "code-md": ["18px", {"lineHeight": "1.1", "letterSpacing": "0.12em", "fontWeight": "600"}],
+                      "label-lg": ["18px", {"lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        /* Custom Utility Classes for the Noir Aesthetic */
+        .blue-glow { box-shadow: 0 0 12px 0 rgba(0, 184, 255, 0.4); }
+        .ice-glow { box-shadow: 0 0 12px 0 rgba(125, 211, 252, 0.4); }
+        .red-glow { box-shadow: 0 0 12px 0 rgba(225, 29, 72, 0.4); }
+        .warning-glow { box-shadow: 0 0 12px 0 rgba(245, 158, 11, 0.4); }
+        
+        .inset-highlight { box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1); }
+        
+        /* Simulating the z-index stacking context for the demo */
+        .demo-canvas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+            background-color: theme('colors.surface-canvas');
+            min-height: 100vh;
+        }
+        
+        .overlay-container {
+            position: relative;
+            width: 100%;
+            height: 600px; /* Fixed height for demo framing */
+            background-color: theme('colors.background');
+            border: 1px solid theme('colors.border-disabled');
+            border-radius: theme('borderRadius.lg');
+            overflow: hidden;
+        }
+        
+        /* Spinner Animation (Minimal implementation as requested) */
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin 3s linear infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-canvas text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container">
+<main class="demo-canvas">
+<!-- A. Reconnecting Banner -->
+<div class="overlay-container flex flex-col">
+<div class="p-sm bg-surface-deep border-b border-border-strong text-on-surface-faint text-xs">A. reconnecting-banner [z-index: 50]</div>
+<!-- Mock Background Content -->
+<div class="flex-1 p-page-mobile relative">
+<div class="w-full h-3xl bg-surface-card border border-border-subtle rounded-lg mb-md"></div>
+<div class="w-full h-3xl bg-surface-card border border-border-subtle rounded-lg"></div>
+<!-- The Overlay -->
+<div class="absolute top-0 left-0 w-full z-50 p-md pointer-events-none">
+<div class="bg-surface-card-elevated border border-warning warning-glow rounded-lg px-lg py-md flex items-center justify-between inset-highlight backdrop-blur-sm pointer-events-auto">
+<span class="font-label-md text-label-md text-warning">Reconnecting...</span>
+<span class="material-symbols-outlined text-warning animate-spin-slow" style="font-variation-settings: 'FILL' 0;">autorenew</span>
+</div>
+</div>
+</div>
+</div>
+<!-- B. Disconnected Full -->
+<div class="overlay-container flex flex-col">
+<div class="p-sm bg-surface-deep border-b border-border-strong text-on-surface-faint text-xs">B. disconnected-full [z-index: 100]</div>
+<div class="flex-1 relative bg-background">
+<!-- Full Screen Overlay -->
+<div class="absolute inset-0 z-[100] bg-surface/90 backdrop-blur-md flex items-center justify-center p-page-mobile">
+<div class="w-full max-w-sm bg-surface-card border border-border-interactive blue-glow rounded-xl p-xl flex flex-col items-center text-center inset-highlight">
+<span class="material-symbols-outlined text-4xl text-primary mb-md" style="font-variation-settings: 'FILL' 0;">wifi_off</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-sm">We lost the connection.</h2>
+<p class="font-body-sm text-body-sm text-on-surface-secondary mb-xl">Attempting to re-establish secure link.</p>
+<button class="w-full h-tap-target bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded hover:bg-primary transition-colors flex items-center justify-center">
+                        Retry
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- C. Kicked -->
+<div class="overlay-container flex flex-col">
+<div class="p-sm bg-surface-deep border-b border-border-strong text-on-surface-faint text-xs">C. kicked [z-index: 100]</div>
+<div class="flex-1 relative bg-background">
+<div class="absolute inset-0 z-[100] bg-surface/95 flex items-center justify-center p-page-mobile">
+<div class="w-full max-w-sm bg-surface-modal border-2 border-mafia-crimson red-glow rounded-xl p-xl flex flex-col items-center text-center inset-highlight">
+<span class="material-symbols-outlined text-4xl text-mafia-crimson mb-md" style="font-variation-settings: 'FILL' 1;">block</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-xl">You have been removed from the lobby.</h2>
+<button class="w-full h-tap-target bg-surface-variant border border-border-strong text-on-surface font-label-lg text-label-lg rounded hover:border-primary hover:text-primary transition-colors flex items-center justify-center">
+                        Back to home
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- D. Room Expired -->
+<div class="overlay-container flex flex-col">
+<div class="p-sm bg-surface-deep border-b border-border-strong text-on-surface-faint text-xs">D. room-expired [z-index: 100]</div>
+<div class="flex-1 relative bg-background">
+<div class="absolute inset-0 z-[100] bg-surface/95 flex items-center justify-center p-page-mobile">
+<div class="w-full max-w-sm bg-surface-card border border-border-strong rounded-xl p-xl flex flex-col items-center text-center inset-highlight">
+<span class="material-symbols-outlined text-4xl text-on-surface-faint mb-md" style="font-variation-settings: 'FILL' 0;">timer_off</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-xl">Room expired due to inactivity.</h2>
+<button class="w-full h-tap-target bg-surface-variant border border-border-subtle text-on-surface font-label-lg text-label-lg rounded hover:border-border-strong transition-colors flex items-center justify-center">
+                        Back to home
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- E. Landscape Blocker -->
+<div class="overlay-container flex flex-col h-[320px]"> <!-- Simulating landscape rotation -->
+<div class="p-sm bg-surface-deep border-b border-border-strong text-on-surface-faint text-xs">E. landscape-blocker [z-index: 9999]</div>
+<div class="flex-1 relative bg-background">
+<div class="absolute inset-0 z-[9999] bg-ink flex flex-col items-center justify-center p-page-mobile">
+<span class="material-symbols-outlined text-4xl text-primary mb-md" style="font-variation-settings: 'FILL' 0;">screen_rotation</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface tracking-widest text-center">Please rotate to portrait.</h2>
+</div>
+</div>
+</div>
+<!-- F. Active in Another Tab -->
+<div class="overlay-container flex flex-col">
+<div class="p-sm bg-surface-deep border-b border-border-strong text-on-surface-faint text-xs">F. active-in-another-tab [z-index: 100]</div>
+<div class="flex-1 relative bg-background">
+<div class="absolute inset-0 z-[100] bg-surface/90 backdrop-blur-sm flex items-center justify-center p-page-mobile">
+<div class="w-full max-w-sm bg-surface-panel border-2 border-border-interactive blue-glow rounded-xl p-xl flex flex-col items-center text-center inset-highlight">
+<span class="material-symbols-outlined text-4xl text-primary-soft mb-md" style="font-variation-settings: 'FILL' 0;">tab_unselected</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">This game is active in another tab.</h2>
+</div>
+</div>
+</div>
+</div>
+<!-- G. Error Boundary -->
+<div class="overlay-container flex flex-col">
+<div class="p-sm bg-surface-deep border-b border-border-strong text-on-surface-faint text-xs">G. error-boundary [z-index: 100]</div>
+<div class="flex-1 relative bg-background">
+<div class="absolute inset-0 z-[100] bg-surface/95 flex items-center justify-center p-page-mobile">
+<div class="w-full max-w-sm bg-surface-card border border-border-strong rounded-xl p-xl flex flex-col items-center text-center inset-highlight">
+<span class="material-symbols-outlined text-4xl text-error mb-md" style="font-variation-settings: 'FILL' 0;">error</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-sm">Something went wrong.</h2>
+<p class="font-code-md text-code-md text-on-surface-faint mb-xl">ERR_SYSTEM_FAULT</p>
+<div class="w-full flex flex-col gap-sm">
+<button class="w-full h-tap-target bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded hover:bg-primary transition-colors flex items-center justify-center">
+                            Reload
+                        </button>
+<button class="w-full h-tap-target bg-surface-variant border border-border-subtle text-on-surface font-label-lg text-label-lg rounded hover:border-border-strong transition-colors flex items-center justify-center">
+                            Home
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- H. 404 -->
+<div class="overlay-container flex flex-col">
+<div class="p-sm bg-surface-deep border-b border-border-strong text-on-surface-faint text-xs">H. 404 [z-index: 100]</div>
+<div class="flex-1 relative bg-background">
+<div class="absolute inset-0 z-[100] bg-surface flex items-center justify-center p-page-mobile">
+<div class="w-full max-w-sm bg-surface-panel border border-border-subtle rounded-xl p-xl flex flex-col items-center text-center inset-highlight">
+<span class="font-headline-display text-headline-display text-primary-deep opacity-20 mb-none select-none">404</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-xl">Lost in the city? Go home.</h2>
+<button class="w-full h-tap-target bg-surface-variant border border-border-interactive text-primary font-label-lg text-label-lg rounded hover:bg-border-interactive hover:text-on-primary transition-all flex items-center justify-center">
+                        Back to home
+                    </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

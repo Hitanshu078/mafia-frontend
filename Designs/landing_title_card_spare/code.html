@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mafia - Title Cards</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;family=IBM+Plex+Mono:wght@600&amp;family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "surface-bright": "#343a3f",
+                "surface-deep": "#00020A",
+                "secondary-fixed-dim": "#b3c9e0",
+                "on-secondary-fixed": "#051d2f",
+                "on-background": "#dee3ea",
+                "on-tertiary-container": "#860024",
+                "on-primary": "#00344c",
+                "surface-tint": "#84cfff",
+                "border-interactive": "#00B8FF",
+                "surface-container": "#1b2025",
+                "surface-card": "#091827",
+                "ink": "#020617",
+                "on-surface": "#F3F8FF",
+                "border-disabled": "#334155",
+                "on-tertiary": "#68001a",
+                "on-secondary": "#1d3245",
+                "on-surface-secondary": "#A9BFD6",
+                "on-error": "#690005",
+                "error": "#FFB4C2",
+                "on-surface-faint": "#647890",
+                "on-primary-fixed-variant": "#004c6c",
+                "primary-soft": "#7DD3FC",
+                "on-tertiary-fixed-variant": "#920028",
+                "surface-card-elevated": "#0D2236",
+                "on-primary-fixed": "#001e2e",
+                "success": "#22C55E",
+                "error-container": "#93000a",
+                "on-tertiary-fixed": "#40000c",
+                "primary-fixed": "#c7e7ff",
+                "border-strong": "#1E5278",
+                "outline-variant": "#3d4850",
+                "on-primary-container": "#004563",
+                "surface-variant": "#30353b",
+                "inverse-on-surface": "#2b3136",
+                "on-secondary-container": "#a5bbd2",
+                "tertiary-container": "#ff8a92",
+                "mafia-deep": "#8F1230",
+                "surface-panel": "#07111F",
+                "secondary-container": "#364b5e",
+                "neutral": "#F3F8FF",
+                "surface-container-low": "#171c21",
+                "border-subtle": "#12304A",
+                "outline": "#87929b",
+                "surface-container-lowest": "#090f13",
+                "warning": "#F59E0B",
+                "background": "#0e1419",
+                "on-error-container": "#ffdad6",
+                "primary-container": "#00b8ff",
+                "tertiary-fixed": "#ffdada",
+                "on-surface-variant": "#bdc8d2",
+                "on-secondary-fixed-variant": "#34495c",
+                "mafia-crimson": "#E11D48",
+                "surface-modal": "#08131F",
+                "secondary": "#b3c9e0",
+                "tertiary-fixed-dim": "#ffb3b6",
+                "primary-fixed-dim": "#84cfff",
+                "surface-container-highest": "#30353b",
+                "tertiary": "#E11D48",
+                "border-locked": "#7DD3FC",
+                "surface-canvas": "#050914",
+                "surface-dim": "#0e1419",
+                "inverse-primary": "#00658e",
+                "primary-deep": "#0077B6",
+                "secondary-fixed": "#cfe5fd",
+                "surface-container-high": "#252b30",
+                "surface": "#02040A",
+                "primary": "#88d0ff",
+                "inverse-surface": "#dee3ea"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+        },
+        "spacing": {
+                "lg": "24px",
+                "tap-target": "44px",
+                "md": "16px",
+                "3xl": "64px",
+                "xl": "32px",
+                "none": "0px",
+                "page-desktop": "48px",
+                "page-mobile": "24px",
+                "xs": "4px",
+                "4xl": "96px",
+                "gutter": "16px",
+                "2xl": "48px",
+                "sm": "8px"
+        },
+        "fontFamily": {
+                "headline-md": [
+                        "Space Grotesk"
+                ],
+                "headline-hero": [
+                        "Barlow Condensed"
+                ],
+                "code-md": [
+                        "IBM Plex Mono"
+                ],
+                "body-lg": [
+                        "Inter"
+                ],
+                "body-md": [
+                        "Inter"
+                ],
+                "body-sm": [
+                        "Inter"
+                ],
+                "label-lg": [
+                        "Inter"
+                ],
+                "headline-lg": [
+                        "Barlow Condensed"
+                ],
+                "headline-display": [
+                        "Barlow Condensed"
+                ],
+                "code-lg": [
+                        "IBM Plex Mono"
+                ],
+                "label-sm": [
+                        "Inter"
+                ],
+                "label-md": [
+                        "Inter"
+                ],
+                "headline-sm": [
+                        "Space Grotesk"
+                ]
+        },
+        "fontSize": {
+                "headline-md": [
+                        "32px",
+                        {
+                                "lineHeight": "1.1",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "headline-hero": [
+                        "60px",
+                        {
+                                "lineHeight": "0.95",
+                                "letterSpacing": "0.06em",
+                                "fontWeight": "800"
+                        }
+                ],
+                "code-md": [
+                        "18px",
+                        {
+                                "lineHeight": "1.1",
+                                "letterSpacing": "0.12em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "1.55",
+                                "letterSpacing": "0em",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "1.55",
+                                "letterSpacing": "0em",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-sm": [
+                        "14px",
+                        {
+                                "lineHeight": "1.45",
+                                "letterSpacing": "0em",
+                                "fontWeight": "400"
+                        }
+                ],
+                "label-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "1.1",
+                                "letterSpacing": "0.02em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-lg": [
+                        "40px",
+                        {
+                                "lineHeight": "1.0",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "800"
+                        }
+                ],
+                "headline-display": [
+                        "88px",
+                        {
+                                "lineHeight": "0.95",
+                                "letterSpacing": "0.08em",
+                                "fontWeight": "800"
+                        }
+                ],
+                "code-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "1.0",
+                                "letterSpacing": "0.12em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "1.0",
+                                "letterSpacing": "0.08em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-md": [
+                        "14px",
+                        {
+                                "lineHeight": "1.1",
+                                "letterSpacing": "0.04em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-sm": [
+                        "24px",
+                        {
+                                "lineHeight": "1.2",
+                                "letterSpacing": "0em",
+                                "fontWeight": "700"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+  .grain-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.055;
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+  }
+  .vignette-overlay {
+    background: radial-gradient(circle, transparent 50%, #00020A 150%);
+    opacity: 0.50;
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 11;
+  }
+  .blue-glow {
+    box-shadow: 0 0 15px rgba(0, 184, 255, 0.4);
+  }
+  .btn-inset {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md h-screen w-full flex overflow-x-auto snap-x snap-mandatory hide-scrollbar gap-8 p-8 items-center bg-surface-canvas relative">
+<!-- Technical Annotations Panel -->
+<div class="fixed top-4 left-4 z-50 text-label-sm font-label-sm text-on-surface-faint flex flex-col gap-xs pointer-events-none">
+<span>Direction: Title-card / Saul-Bass spare</span>
+<span>Grain: 0.055</span>
+<span>Vignette: 0.50</span>
+<div class="flex gap-2 mt-1">
+<div class="flex items-center gap-1"><div class="w-3 h-3 bg-surface border border-border-subtle rounded-sm"></div> #02040A</div>
+<div class="flex items-center gap-1"><div class="w-3 h-3 bg-primary-container rounded-sm"></div> #00B8FF</div>
+<div class="flex items-center gap-1"><div class="w-3 h-3 bg-mafia-crimson rounded-sm"></div> #E11D48</div>
+</div>
+</div>
+<!-- Screen 1: Default -->
+<div class="w-[375px] h-[812px] min-w-[375px] bg-surface relative overflow-hidden flex flex-col justify-between border border-border-strong rounded-xl shadow-2xl snap-center shrink-0">
+<div class="grain-overlay"></div>
+<div class="vignette-overlay"></div>
+<!-- Atmospheric Background (simulated rain/fog) -->
+<div class="absolute inset-0 bg-gradient-to-b from-surface-deep via-transparent to-surface-deep opacity-80 z-0"></div>
+<!-- Content -->
+<div class="relative z-20 flex flex-col items-center justify-center h-full pt-2xl">
+<h1 class="font-headline-display text-headline-display text-on-surface uppercase tracking-[0.08em] mb-sm drop-shadow-lg">MAFIA</h1>
+<p class="font-body-lg text-body-lg text-on-surface-faint tracking-widest text-center px-lg">Trust no one.<br/>Survive the night.</p>
+</div>
+<!-- Actions -->
+<div class="relative z-20 w-full px-page-mobile pb-2xl flex flex-col gap-md">
+<button class="w-full h-tap-target bg-primary-container text-ink font-label-lg text-label-lg uppercase tracking-wider rounded border border-border-interactive blue-glow btn-inset flex items-center justify-center transition-all hover:bg-primary">
+        Create Game
+      </button>
+<button class="w-full h-tap-target bg-surface-card text-primary-soft font-label-lg text-label-lg uppercase tracking-wider rounded border border-border-interactive flex items-center justify-center transition-all hover:bg-surface-card-elevated">
+        Join Game
+      </button>
+</div>
+</div>
+<!-- Screen 2: Returning Session -->
+<div class="w-[375px] h-[812px] min-w-[375px] bg-surface relative overflow-hidden flex flex-col justify-between border border-border-strong rounded-xl shadow-2xl snap-center shrink-0">
+<div class="grain-overlay"></div>
+<div class="vignette-overlay"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-surface-deep via-transparent to-surface-deep opacity-80 z-0"></div>
+<div class="relative z-20 flex flex-col items-center justify-center h-full pt-2xl">
+<h1 class="font-headline-display text-headline-display text-on-surface uppercase tracking-[0.08em] mb-sm drop-shadow-lg">MAFIA</h1>
+<p class="font-body-lg text-body-lg text-on-surface-faint tracking-widest text-center px-lg">Trust no one.<br/>Survive the night.</p>
+</div>
+<div class="relative z-20 w-full px-page-mobile pb-2xl flex flex-col gap-md">
+<!-- Session Banner -->
+<div class="bg-surface-card-elevated border border-border-subtle rounded p-md flex items-center gap-md mb-xs">
+<span class="material-symbols-outlined text-primary-soft" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-on-surface">Active game in progress.</p>
+<p class="font-body-sm text-body-sm text-primary-soft">Rejoin?</p>
+</div>
+<button class="px-md py-sm bg-primary-container text-ink font-label-sm text-label-sm uppercase rounded">Rejoin</button>
+</div>
+<button class="w-full h-tap-target bg-surface-card text-on-surface-faint font-label-lg text-label-lg uppercase tracking-wider rounded border border-border-disabled flex items-center justify-center transition-all hover:text-on-surface hover:border-border-subtle">
+        Create New Game
+      </button>
+<button class="w-full h-tap-target bg-surface-card text-on-surface-faint font-label-lg text-label-lg uppercase tracking-wider rounded border border-border-disabled flex items-center justify-center transition-all hover:text-on-surface hover:border-border-subtle">
+        Join Other Game
+      </button>
+</div>
+</div>
+<!-- Screen 3: Browser-incompatible -->
+<div class="w-[375px] h-[812px] min-w-[375px] bg-surface relative overflow-hidden flex flex-col justify-between border border-border-strong rounded-xl shadow-2xl snap-center shrink-0">
+<!-- Warning Strip -->
+<div class="absolute top-0 left-0 w-full bg-warning text-ink font-label-sm text-label-sm px-page-mobile py-sm flex items-start gap-sm z-50">
+<span class="material-symbols-outlined text-[16px] mt-[2px]">warning</span>
+<p>Your browser does not support WebSockets. Live play may be limited.</p>
+</div>
+<div class="grain-overlay"></div>
+<div class="vignette-overlay"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-surface-deep via-transparent to-surface-deep opacity-80 z-0"></div>
+<div class="relative z-20 flex flex-col items-center justify-center h-full pt-4xl">
+<h1 class="font-headline-display text-headline-display text-on-surface uppercase tracking-[0.08em] mb-sm drop-shadow-lg opacity-80">MAFIA</h1>
+<p class="font-body-lg text-body-lg text-on-surface-faint tracking-widest text-center px-lg opacity-80">Trust no one.<br/>Survive the night.</p>
+</div>
+<div class="relative z-20 w-full px-page-mobile pb-2xl flex flex-col gap-md opacity-80">
+<button class="w-full h-tap-target bg-surface-card text-on-surface font-label-lg text-label-lg uppercase tracking-wider rounded border border-border-interactive flex items-center justify-center">
+        Create Game
+      </button>
+<button class="w-full h-tap-target bg-surface-card text-on-surface-faint font-label-lg text-label-lg uppercase tracking-wider rounded border border-border-subtle flex items-center justify-center">
+        Join Game
+      </button>
+</div>
+</div>
+<!-- Screen 4: Reduced-motion -->
+<div class="w-[375px] h-[812px] min-w-[375px] bg-surface relative overflow-hidden flex flex-col justify-between border border-border-strong rounded-xl shadow-2xl snap-center shrink-0">
+<!-- Static Grain (no animation class implied) -->
+<div class="grain-overlay opacity-50"></div>
+<div class="vignette-overlay"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-surface-deep via-transparent to-surface-deep opacity-80 z-0"></div>
+<div class="relative z-20 flex flex-col items-center justify-center h-full pt-2xl">
+<h1 class="font-headline-display text-headline-display text-on-surface uppercase tracking-[0.08em] mb-sm drop-shadow-lg">MAFIA</h1>
+<p class="font-body-lg text-body-lg text-on-surface-faint tracking-widest text-center px-lg">Trust no one.<br/>Survive the night.</p>
+</div>
+<div class="relative z-20 w-full px-page-mobile pb-2xl flex flex-col gap-md">
+<button class="w-full h-tap-target bg-primary-container text-ink font-label-lg text-label-lg uppercase tracking-wider rounded border border-border-interactive blue-glow btn-inset flex items-center justify-center">
+        Create Game
+      </button>
+<button class="w-full h-tap-target bg-surface-card text-primary-soft font-label-lg text-label-lg uppercase tracking-wider rounded border border-border-interactive flex items-center justify-center">
+        Join Game
+      </button>
+</div>
+<!-- Accessibility Indicator -->
+<div class="absolute bottom-4 right-4 z-50 text-on-surface-faint">
+<span class="material-symbols-outlined text-[16px]">accessibility_new</span>
+</div>
+</div>
+</body></html>

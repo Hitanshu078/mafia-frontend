@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mafia - Vote Results</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;family=IBM+Plex+Mono:wght@600&amp;family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-background": "#dee3ea",
+                      "neutral": "#F3F8FF",
+                      "secondary": "#b3c9e0",
+                      "on-surface": "#F3F8FF",
+                      "tertiary": "#E11D48",
+                      "on-surface-faint": "#647890",
+                      "secondary-container": "#364b5e",
+                      "on-primary-fixed-variant": "#004c6c",
+                      "mafia-crimson": "#E11D48",
+                      "secondary-fixed": "#cfe5fd",
+                      "tertiary-fixed": "#ffdada",
+                      "border-subtle": "#12304A",
+                      "surface-variant": "#30353b",
+                      "outline-variant": "#3d4850",
+                      "surface-container-highest": "#30353b",
+                      "inverse-primary": "#00658e",
+                      "background": "#0e1419",
+                      "border-locked": "#7DD3FC",
+                      "surface-canvas": "#050914",
+                      "surface-card": "#091827",
+                      "error-container": "#93000a",
+                      "primary-container": "#00b8ff",
+                      "surface-panel": "#07111F",
+                      "surface-card-elevated": "#0D2236",
+                      "surface-dim": "#0e1419",
+                      "tertiary-container": "#ff8a92",
+                      "on-secondary-fixed": "#051d2f",
+                      "on-secondary": "#1d3245",
+                      "success": "#22C55E",
+                      "on-tertiary": "#68001a",
+                      "on-surface-variant": "#bdc8d2",
+                      "on-secondary-container": "#a5bbd2",
+                      "on-primary": "#00344c",
+                      "border-disabled": "#334155",
+                      "primary-soft": "#7DD3FC",
+                      "inverse-surface": "#dee3ea",
+                      "primary-deep": "#0077B6",
+                      "on-error": "#690005",
+                      "primary-fixed": "#c7e7ff",
+                      "on-primary-container": "#004563",
+                      "outline": "#87929b",
+                      "surface-container": "#1b2025",
+                      "border-strong": "#1E5278",
+                      "on-tertiary-fixed": "#40000c",
+                      "on-tertiary-fixed-variant": "#920028",
+                      "primary-fixed-dim": "#84cfff",
+                      "on-surface-secondary": "#A9BFD6",
+                      "on-secondary-fixed-variant": "#34495c",
+                      "inverse-on-surface": "#2b3136",
+                      "surface-container-high": "#252b30",
+                      "surface": "#02040A",
+                      "on-tertiary-container": "#860024",
+                      "surface-container-lowest": "#090f13",
+                      "ink": "#020617",
+                      "surface-deep": "#00020A",
+                      "surface-tint": "#84cfff",
+                      "surface-modal": "#08131F",
+                      "mafia-deep": "#8F1230",
+                      "tertiary-fixed-dim": "#ffb3b6",
+                      "primary": "#88d0ff",
+                      "warning": "#F59E0B",
+                      "secondary-fixed-dim": "#b3c9e0",
+                      "on-error-container": "#ffdad6",
+                      "error": "#FFB4C2",
+                      "surface-container-low": "#171c21",
+                      "surface-bright": "#343a3f",
+                      "border-interactive": "#00B8FF",
+                      "on-primary-fixed": "#001e2e"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "tap-target": "44px",
+                      "page-desktop": "48px",
+                      "sm": "8px",
+                      "gutter": "16px",
+                      "3xl": "64px",
+                      "md": "16px",
+                      "xl": "32px",
+                      "none": "0px",
+                      "lg": "24px",
+                      "page-mobile": "24px",
+                      "xs": "4px",
+                      "2xl": "48px",
+                      "4xl": "96px"
+              },
+              "fontFamily": {
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "code-md": [
+                              "IBM Plex Mono"
+                      ],
+                      "code-lg": [
+                              "IBM Plex Mono"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Space Grotesk"
+                      ],
+                      "headline-lg": [
+                              "Barlow Condensed"
+                      ],
+                      "label-lg": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "headline-display": [
+                              "Barlow Condensed"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Space Grotesk"
+                      ],
+                      "headline-hero": [
+                              "Barlow Condensed"
+                      ]
+              },
+              "fontSize": {
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "code-md": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.12em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "code-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.12em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.55",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.55",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "40px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "label-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.45",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-display": [
+                              "88px",
+                              {
+                                      "lineHeight": "0.95",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.04em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-hero": [
+                              "60px",
+                              {
+                                      "lineHeight": "0.95",
+                                      "letterSpacing": "0.06em",
+                                      "fontWeight": "800"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .blue-glow { box-shadow: 0 0 15px rgba(0, 184, 255, 0.4); }
+        .ice-glow { box-shadow: 0 0 15px rgba(125, 211, 252, 0.4); }
+        .red-glow { box-shadow: 0 0 15px rgba(225, 29, 72, 0.4); }
+        .inset-highlight { box-shadow: inset 0 1px 0 rgba(255,255,255,0.1); }
+        .vignette { background: radial-gradient(circle, transparent 50%, rgba(0,0,0,0.8) 150%); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-canvas text-on-surface font-body-md min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="flex items-center justify-between px-page-mobile h-16 w-full z-50 fixed top-0 w-full bg-background dark:bg-background shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+<button class="h-tap-target w-tap-target flex items-center justify-center text-primary dark:text-primary hover:bg-surface-variant transition-colors duration-300 rounded-full">
+<span class="material-symbols-outlined text-[24px]">menu</span>
+</button>
+<h1 class="font-headline-display text-headline-display tracking-widest text-mafia-crimson dark:text-mafia-crimson uppercase">MAFIA</h1>
+<div class="w-tap-target"></div> <!-- Spacer for centering -->
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 mt-16 pb-safe px-page-mobile py-lg flex flex-col gap-lg relative vignette">
+<!-- Header / Phase Info -->
+<div class="flex flex-col items-center text-center gap-sm">
+<div class="font-code-md text-code-md text-primary-soft tracking-widest uppercase">Vote Concluded</div>
+<h2 class="font-headline-hero text-headline-hero text-on-surface">THE VERDICT</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">The town has made its choice. One player will face the consequences.</p>
+</div>
+<!-- Results Grid -->
+<div class="flex flex-col gap-md w-full max-w-3xl mx-auto mt-md">
+<!-- Leading Result (Eliminated) -->
+<div class="bg-surface-card border border-border-interactive rounded-lg p-md relative overflow-hidden inset-highlight blue-glow">
+<div class="absolute inset-0 bg-primary opacity-5 mix-blend-overlay"></div>
+<div class="flex justify-between items-end mb-sm relative z-10">
+<div class="flex items-center gap-sm">
+<img alt="Avatar" class="w-10 h-10 rounded-full border border-border-interactive object-cover" data-alt="A striking portrait of a determined-looking individual in a dark, atmospheric setting. Cinematic rim lighting highlights their features against a deep, noir-blue background. The overall aesthetic is graphic and intense, fitting a dramatic mystery theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuP7dczwgHLDxNtbX4aQKzqoTzoqI16ut42MNPpKPzO0kTrEZrudwbZ7RvydNQT4inCXDG5LdaFAGxzySiHiPMKSvqdm7abDwujRJcSoqc0p_tp11uuAtgAsA3zpzrXgxV82vVE86EHxgLOM1A1mx076-7J1AZRHM-p_sR60ceyrvevMJ4SSGkJFd-2JtZh3CElHqCr5upKAuUDKOhFlDgN7PUdEEW-LEQ1O1qxWdCwKr3ckTXLhH6837J8orfkAFXyQRaBX_7tlM"/>
+<span class="font-headline-sm text-headline-sm text-primary-soft">PLAYER 1</span>
+</div>
+<span class="font-code-lg text-code-lg text-primary-soft">5</span>
+</div>
+<!-- Progress Bar Container -->
+<div class="h-4 bg-surface-dim rounded-full overflow-hidden border border-border-subtle relative z-10">
+<!-- Progress Fill (Snaps, no motion) -->
+<div class="h-full bg-primary-container border-r border-border-locked" style="width: 62.5%;"></div>
+</div>
+<!-- Voter Avatars -->
+<div class="flex gap-xs mt-sm relative z-10">
+<img alt="Voter" class="w-6 h-6 rounded-full border border-surface-card object-cover opacity-80" data-alt="Small, gritty portrait of a suspicious character. Cinematic lighting, deep shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGOPHEpYMj61vnoHKmpzCBKQzxriIf7vYy_PWqckXoGTNpjVLrrXy7veStw3Pc99aSgJE7ttqUN9L30O5QjwBTI-Zc4505o2xll0r7gUG8EtpiLYf0yZNhVyj1W20uCYBfobVsotNWPok-XyZkPels6cyzOhInWhL5VsKrykrWGpMpGCg6I9BERI5eWaTatPs-p-_S5fhEJfp9Q3srFEbHyolXaRlDnlIdelM89rxUXpCmShucPm48IGUMK_NujZlq0rjInsSI5XM"/>
+<img alt="Voter" class="w-6 h-6 rounded-full border border-surface-card object-cover opacity-80" data-alt="Small, gritty portrait of a suspicious character. Cinematic lighting, deep shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfx7mGHd9HoxrhQ7u7kWOi3lmT8H0b42vTt3lkt83K4ef5bTQ6GowYIdz7PZz6dp4Vz5I5KAhSg82EqUO06vG4-WfTs2S96zxLfWfDdsFVGpAfcRZzYPF92MMheaAOqlaEBhti5DRixyky6DZVKQU2n2BjRSsYZUw2EORnsRj-l2BzF51U7qWAKi__FMIYZ858GWXUKXwlgxoPTzRQCXpldwY2ePdsrS_q2V6_RfEr8v6PlPTDIA2lSMirJpLcOiuDXPn1JUOQjVY"/>
+<img alt="Voter" class="w-6 h-6 rounded-full border border-surface-card object-cover opacity-80" data-alt="Small, gritty portrait of a suspicious character. Cinematic lighting, deep shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1ZSAkRRIz3Z-Mv9QxwIrC4n2jR0tt4XwmxceYQ6Em2u131jDzhK6hpdzhKclr_yF4dIFwcX--aRtiQ-_s9oBYdYS2k50hkM4kEvyNVGLa3WAO2ATC04sZvJHMb_3Wt4DWXABZUEyqiA64zuBb4MKtnG6qt1QIdiNj4QD5NUtstGtwj3QgEqDXtjGZjLSwLXrYhsomSViUz0CQ9o7Pb3ruJOs5nJqZm9uFX9vObg7wp7quhZELrusNQKmdVyz8oZdvXfwp_TJEZt8"/>
+<img alt="Voter" class="w-6 h-6 rounded-full border border-surface-card object-cover opacity-80" data-alt="Small, gritty portrait of a suspicious character. Cinematic lighting, deep shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjimQL2QovjXyM9jtjRnaMDrGxuLAhF5qX8MtBFQIF_StYbmG12BddvsidyycKL4JaRS2V3vlnQpdAR5utEs-3T6NcLBsHdOVUFv3w9u0eXjlQ0hmY6WGX_K4ijBaqimDHB8km--f0oejukxEKZwmj02ZrukoVa8SuPaw1OoM146eq1tp50nMra6SvAUFyLMYZNugFjNB0H2oluygMt60oO_n5sbxnbW4e2kKcSZPWOem9-7Vg0BLh0-LIhhUY_w8zkFqtr2awsEg"/>
+<img alt="Voter" class="w-6 h-6 rounded-full border border-surface-card object-cover opacity-80" data-alt="Small, gritty portrait of a suspicious character. Cinematic lighting, deep shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDh518pApPdRuVoc8K6nOby1fd9GUNMORo6MNFwYZvHy4oZBuVJ1L5w_OOQqPdF1byyJhSNQkm2N76FtrWydcKq3Bab7XbeE6UH4MBzNw8MJNJOU1PqWjhsAFXMVx-GjQFMou2G-MflcNJV1N6miRgQQnwndI17gE5--gLPMed6AfhFiSUu7wCpl0lQtKZGHnEwwT1DGKhWJHltMm11YS3hd3mIpUjRPZmtq_DS4_A3P5F-pAfCjIddX4akNwyx6kAznoDyYUHy5U8"/>
+</div>
+<div class="absolute top-2 right-2 text-primary-soft">
+<span class="material-symbols-outlined">how_to_vote</span>
+</div>
+</div>
+<!-- Runner Up Result (Suspicions/Danger) -->
+<div class="bg-surface-card border border-mafia-crimson rounded-lg p-md relative overflow-hidden inset-highlight red-glow mt-sm opacity-90">
+<div class="flex justify-between items-end mb-sm relative z-10">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full border border-mafia-crimson bg-surface-dim flex items-center justify-center text-mafia-crimson">
+<span class="material-symbols-outlined">person</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface-variant">PLAYER 4</span>
+</div>
+<span class="font-code-md text-code-md text-mafia-crimson">2</span>
+</div>
+<!-- Progress Bar Container -->
+<div class="h-3 bg-surface-dim rounded-full overflow-hidden border border-border-subtle relative z-10">
+<!-- Progress Fill (Snaps, no motion) -->
+<div class="h-full bg-mafia-crimson border-r border-tertiary-fixed" style="width: 25%;"></div>
+</div>
+<!-- Voter Avatars -->
+<div class="flex gap-xs mt-sm relative z-10">
+<img alt="Voter" class="w-6 h-6 rounded-full border border-surface-card object-cover opacity-60 grayscale" data-alt="Small, gritty portrait of a suspicious character. Cinematic lighting, deep shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6Bi5uDxmJDZSxgT_LFKbU0r7B1gZoQMPVCW7x-N92vZlkqvF-G6OVxow7VdFSRWnBbInQh7nljUfas5Ts9h72FR3eFrl10Mp84fn9XT5lFAFYm1-VfVaplUJm8eTUp44UQK0pdZjV8voNtugXAVuXvhjFTRUS8_6H3WfHwgUsTcqeHQN1cWbRQLU-zfZtKeXMYb-8sfZ8kx2gANoKfsi5NGmtCTBOpM5f9XGhZ7OmkOZpJ8RGd67drjYygNdCiRnmgF06Wvho08g"/>
+<img alt="Voter" class="w-6 h-6 rounded-full border border-surface-card object-cover opacity-60 grayscale" data-alt="Small, gritty portrait of a suspicious character. Cinematic lighting, deep shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXOKg5ZTluxLhiE0eQt6qMD_6IRIn8mKMP0mKp3SfPSUoHx86KqFgUaD7iZyH9T3XuHuyRCnnSKXG1QygtdDqImhQe6gk7JEni7O10vANdEXO51DleXCcS0xKtBH03Vc7iW15fUqtOh6kZ0TdPMdr22KjH-R5Tyx8errVF3bcrTsTbxLPEbnAfBfECzRBJbMFusYVgG8Oc34Vyge15kEbWnLLMsmVmn_ZIhk61fVWvYSTU2_xnyMDluUHT5jAZAR2jM3TtLnSkmtY"/>
+</div>
+</div>
+<!-- Minor Result -->
+<div class="bg-surface-card border border-border-disabled rounded-lg p-md relative overflow-hidden opacity-70">
+<div class="flex justify-between items-end mb-sm relative z-10">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full border border-border-disabled bg-surface-dim flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">person</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-faint">PLAYER 7</span>
+</div>
+<span class="font-code-md text-code-md text-on-surface-faint">1</span>
+</div>
+<!-- Progress Bar Container -->
+<div class="h-2 bg-surface-dim rounded-full overflow-hidden relative z-10">
+<!-- Progress Fill -->
+<div class="h-full bg-border-disabled" style="width: 12.5%;"></div>
+</div>
+</div>
+</div>
+<!-- Victim Pivot Overlay Context (Conceptual representation for the eliminated player) -->
+<!-- In a real implementation this might be a full screen overlay or a separate state, shown here as a contextual panel -->
+<div class="mt-xl max-w-3xl mx-auto w-full border border-outline-variant bg-surface-dim rounded-xl p-md flex items-center gap-md opacity-50 grayscale">
+<div class="flex-shrink-0 w-16 h-16 flex items-center justify-center bg-surface-card rounded-full border border-border-disabled">
+<span class="material-symbols-outlined text-[32px] text-on-surface-faint">skull</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-faint uppercase tracking-widest mb-xs">Spectator Mode</p>
+<p class="font-body-md text-body-md text-on-surface-variant">If you are the eliminated player, your screen transitions to this state.</p>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Hidden on desktop, shown on mobile if it were a top-level destination, but suppressed here as it's a specific phase result screen) -->
+<!-- Suppressed based on semantic shell mandate for transactional/phase screens -->
+</body></html>

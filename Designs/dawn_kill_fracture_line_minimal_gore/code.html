@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mafia - Dawn Kill</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&amp;family=Inter:wght@100..900&amp;family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed": "#cfe5fd",
+                      "on-secondary": "#1d3245",
+                      "border-subtle": "#12304A",
+                      "on-tertiary-container": "#860024",
+                      "on-surface": "#F3F8FF",
+                      "surface-modal": "#08131F",
+                      "on-primary-fixed-variant": "#004c6c",
+                      "on-tertiary": "#68001a",
+                      "on-secondary-fixed-variant": "#34495c",
+                      "primary-fixed-dim": "#84cfff",
+                      "on-primary": "#02040A",
+                      "warning": "#F59E0B",
+                      "surface-card-elevated": "#0D2236",
+                      "surface-card": "#091827",
+                      "border-interactive": "#00B8FF",
+                      "surface-panel": "#07111F",
+                      "on-surface-variant": "#bdc8d2",
+                      "tertiary-container": "#ff8a92",
+                      "surface-container-high": "#252b30",
+                      "error": "#FFB4C2",
+                      "mafia-crimson": "#E11D48",
+                      "on-background": "#dee3ea",
+                      "error-container": "#93000a",
+                      "on-secondary-container": "#a5bbd2",
+                      "primary-container": "#00b8ff",
+                      "on-surface-secondary": "#A9BFD6",
+                      "surface-container": "#1b2025",
+                      "border-locked": "#7DD3FC",
+                      "tertiary-fixed": "#ffdada",
+                      "surface-variant": "#30353b",
+                      "on-primary-fixed": "#001e2e",
+                      "surface-dim": "#0e1419",
+                      "primary": "#88d0ff",
+                      "primary-soft": "#7DD3FC",
+                      "on-primary-container": "#004563",
+                      "surface-container-lowest": "#090f13",
+                      "surface": "#02040A",
+                      "on-error-container": "#ffdad6",
+                      "surface-container-highest": "#30353b",
+                      "border-disabled": "#334155",
+                      "tertiary-fixed-dim": "#ffb3b6",
+                      "outline-variant": "#3d4850",
+                      "on-secondary-fixed": "#051d2f",
+                      "surface-tint": "#84cfff",
+                      "neutral": "#F3F8FF",
+                      "surface-canvas": "#050914",
+                      "secondary-fixed-dim": "#b3c9e0",
+                      "on-tertiary-fixed": "#40000c",
+                      "primary-fixed": "#c7e7ff",
+                      "surface-deep": "#00020A",
+                      "on-error": "#690005",
+                      "secondary": "#b3c9e0",
+                      "surface-container-low": "#171c21",
+                      "inverse-on-surface": "#2b3136",
+                      "surface-bright": "#343a3f",
+                      "primary-deep": "#0077B6",
+                      "secondary-container": "#364b5e",
+                      "on-surface-faint": "#647890",
+                      "inverse-primary": "#00658e",
+                      "border-strong": "#1E5278",
+                      "tertiary": "#E11D48",
+                      "ink": "#020617",
+                      "mafia-deep": "#8F1230",
+                      "outline": "#87929b",
+                      "on-tertiary-fixed-variant": "#920028",
+                      "background": "#0e1419",
+                      "success": "#22C55E",
+                      "inverse-surface": "#dee3ea"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "page-desktop": "48px",
+                      "4xl": "96px",
+                      "xs": "4px",
+                      "3xl": "64px",
+                      "xl": "32px",
+                      "sm": "8px",
+                      "md": "16px",
+                      "gutter": "16px",
+                      "tap-target": "44px",
+                      "page-mobile": "24px",
+                      "2xl": "48px",
+                      "none": "0px",
+                      "lg": "24px"
+              },
+              "fontFamily": {
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Space Grotesk"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Barlow Condensed"
+                      ],
+                      "label-lg": [
+                              "Inter"
+                      ],
+                      "code-md": [
+                              "IBM Plex Mono"
+                      ],
+                      "headline-display": [
+                              "Barlow Condensed"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-hero": [
+                              "Barlow Condensed"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "code-lg": [
+                              "IBM Plex Mono"
+                      ],
+                      "headline-sm": [
+                              "Space Grotesk"
+                      ]
+              },
+              "fontSize": {
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.04em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.45",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "40px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "label-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "code-md": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.12em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-display": [
+                              "88px",
+                              {
+                                      "lineHeight": "0.95",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.55",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-hero": [
+                              "60px",
+                              {
+                                      "lineHeight": "0.95",
+                                      "letterSpacing": "0.06em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.55",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "code-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.12em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .blue-glow {
+            box-shadow: 0 0 15px rgba(0, 184, 255, 0.4);
+        }
+        .crimson-glow {
+            box-shadow: 0 0 20px rgba(225, 29, 72, 0.5);
+        }
+        .vignette {
+            background: radial-gradient(circle, transparent 50%, rgba(0,0,0,0.8) 100%);
+        }
+        .film-grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-canvas text-on-surface min-h-screen flex flex-col items-center justify-center relative overflow-hidden antialiased selection:bg-mafia-crimson selection:text-white">
+<div class="film-grain"></div>
+<div class="absolute inset-0 vignette pointer-events-none z-10"></div>
+<main class="w-full max-w-md mx-auto px-page-mobile flex flex-col items-center justify-center min-h-screen relative z-20 py-12 gap-xl">
+<div class="text-center w-full relative">
+<h1 class="font-headline-display text-headline-display text-white uppercase tracking-widest relative inline-block z-10">
+                The City Awakens
+            </h1>
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-mafia-crimson/10 to-transparent blur-xl -z-10"></div>
+</div>
+<div class="w-full relative group">
+<div class="absolute inset-0 bg-mafia-crimson opacity-10 blur-2xl rounded-xl"></div>
+<div class="relative bg-surface-card border border-border-strong rounded-lg p-md overflow-hidden transform transition-transform group-hover:scale-[1.01] duration-500 dossier-panel shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+<div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+<div class="relative mb-md">
+<div class="aspect-square w-full sm:w-3/4 mx-auto bg-surface-deep border border-border-subtle p-sm shadow-xl relative overflow-hidden">
+<div class="w-full h-full relative z-10">
+<img alt="Victim Polaroid" class="w-full h-full object-cover grayscale opacity-80 mix-blend-luminosity" data-alt="A gritty, black and white polaroid photograph of a shadowy figure standing in a dimly lit alleyway. The image has a high-contrast, film-noir aesthetic with harsh shadows and bright highlights. The photograph appears slightly worn and distressed, contributing to a sense of mystery and suspense within a dark, urban setting. A jagged, vibrant red graphic slashes horizontally across the center of the image." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBagUnEzwFWoPOG8FCRcU-SQZ4cX2A1jhfXGhEHudV0wVpcSerZ2FiEZTWQg6a8mcR7Mn6jU6FfN61YwQoAjhpQs113SkKxnh2Ev3WxovvLMLRxDG-vKfSBlvMWPN-ZIWIPd1SW2HNmzTlVMARwoyfTy4CREZH7M6QMrMbdXYDzP6VxYpd_n01kCuByRD3ldKtnmEbzUyZPASdE4ogE82qza47JqlnspHDZJmvNNIE17-N5V4S2EaZOkOteGk2oEn0qz4l_ukL6IqQ"/>
+<div class="absolute top-1/2 left-0 w-full h-[2px] bg-mafia-crimson shadow-[0_0_10px_rgba(225,29,72,0.8)] -translate-y-1/2 z-20 transform rotate-2"></div>
+<div class="absolute inset-0 border-[4px] border-surface-card pointer-events-none z-30"></div>
+</div>
+</div>
+</div>
+<div class="text-center space-y-md relative z-10">
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-[320px] mx-auto break-words leading-relaxed">
+<span class="font-bold text-white">Alexander</span> was found dead.
+                    </p>
+<div class="inline-flex items-center gap-sm bg-surface-deep/80 border border-mafia-crimson/30 px-md py-sm rounded-DEFAULT crimson-glow backdrop-blur-sm">
+<span class="material-symbols-outlined text-mafia-crimson" style="font-variation-settings: 'FILL' 1;">
+                            warning
+                        </span>
+<p class="font-code-md text-code-md text-mafia-crimson uppercase tracking-widest">
+                            ROLE: VILLAGER
+                        </p>
+</div>
+</div>
+</div>
+<div class="absolute -inset-0.5 bg-gradient-to-r from-mafia-crimson/0 via-mafia-crimson/20 to-mafia-crimson/0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 blur-sm -z-10 rounded-xl"></div>
+</div>
+<div class="w-full mt-xl">
+<button class="w-full h-tap-target bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded uppercase tracking-wider flex items-center justify-center gap-sm blue-glow hover:bg-primary transition-colors duration-300 relative overflow-hidden group">
+<span class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></span>
+<span class="relative z-10">Acknowledge</span>
+</button>
+</div>
+</main>
+</body></html>

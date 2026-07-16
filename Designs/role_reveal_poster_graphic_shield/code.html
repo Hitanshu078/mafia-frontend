@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mafia - Doctor Role</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;family=IBM+Plex+Mono:wght@600&amp;family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#00b8ff",
+                      "on-surface-variant": "#bdc8d2",
+                      "on-tertiary": "#68001a",
+                      "on-tertiary-fixed-variant": "#920028",
+                      "on-primary-fixed": "#001e2e",
+                      "surface-dim": "#0e1419",
+                      "on-surface": "#F3F8FF",
+                      "primary-soft": "#7DD3FC",
+                      "inverse-on-surface": "#2b3136",
+                      "on-tertiary-container": "#860024",
+                      "background": "#0e1419",
+                      "on-secondary-fixed-variant": "#34495c",
+                      "surface-deep": "#00020A",
+                      "outline": "#87929b",
+                      "surface-container": "#1b2025",
+                      "on-error": "#690005",
+                      "on-primary": "#00344c",
+                      "mafia-crimson": "#E11D48",
+                      "on-surface-faint": "#647890",
+                      "tertiary-fixed": "#ffdada",
+                      "border-disabled": "#334155",
+                      "surface-variant": "#30353b",
+                      "border-subtle": "#12304A",
+                      "warning": "#F59E0B",
+                      "surface-card": "#091827",
+                      "neutral": "#F3F8FF",
+                      "inverse-primary": "#00658e",
+                      "tertiary-fixed-dim": "#ffb3b6",
+                      "secondary-fixed": "#cfe5fd",
+                      "tertiary": "#E11D48",
+                      "inverse-surface": "#dee3ea",
+                      "ink": "#020617",
+                      "on-secondary-fixed": "#051d2f",
+                      "on-secondary-container": "#a5bbd2",
+                      "outline-variant": "#3d4850",
+                      "surface-card-elevated": "#0D2236",
+                      "tertiary-container": "#ff8a92",
+                      "error-container": "#93000a",
+                      "surface-bright": "#343a3f",
+                      "surface": "#02040A",
+                      "surface-container-highest": "#30353b",
+                      "primary-fixed-dim": "#84cfff",
+                      "error": "#FFB4C2",
+                      "surface-modal": "#08131F",
+                      "surface-container-low": "#171c21",
+                      "surface-container-high": "#252b30",
+                      "secondary-fixed-dim": "#b3c9e0",
+                      "secondary": "#b3c9e0",
+                      "border-locked": "#7DD3FC",
+                      "surface-container-lowest": "#090f13",
+                      "on-surface-secondary": "#A9BFD6",
+                      "primary": "#88d0ff",
+                      "border-interactive": "#00B8FF",
+                      "on-secondary": "#1d3245",
+                      "surface-tint": "#84cfff",
+                      "secondary-container": "#364b5e",
+                      "on-tertiary-fixed": "#40000c",
+                      "border-strong": "#1E5278",
+                      "success": "#22C55E",
+                      "on-primary-fixed-variant": "#004c6c",
+                      "on-background": "#dee3ea",
+                      "primary-fixed": "#c7e7ff",
+                      "on-error-container": "#ffdad6",
+                      "primary-deep": "#0077B6",
+                      "on-primary-container": "#004563",
+                      "surface-panel": "#07111F",
+                      "surface-canvas": "#050914",
+                      "mafia-deep": "#8F1230"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "page-mobile": "24px",
+                      "lg": "24px",
+                      "tap-target": "44px",
+                      "3xl": "64px",
+                      "page-desktop": "48px",
+                      "md": "16px",
+                      "gutter": "16px",
+                      "none": "0px",
+                      "xs": "4px",
+                      "2xl": "48px",
+                      "4xl": "96px",
+                      "sm": "8px",
+                      "xl": "32px"
+              },
+              "fontFamily": {
+                      "code-lg": [
+                              "IBM Plex Mono"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "label-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Space Grotesk"
+                      ],
+                      "headline-sm": [
+                              "Space Grotesk"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "headline-display": [
+                              "Barlow Condensed"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "code-md": [
+                              "IBM Plex Mono"
+                      ],
+                      "headline-hero": [
+                              "Barlow Condensed"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Barlow Condensed"
+                      ]
+              },
+              "fontSize": {
+                      "code-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.12em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.55",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.45",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.04em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-display": [
+                              "88px",
+                              {
+                                      "lineHeight": "0.95",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.55",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "code-md": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.12em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-hero": [
+                              "60px",
+                              {
+                                      "lineHeight": "0.95",
+                                      "letterSpacing": "0.06em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "40px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "800"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .comic-panel {
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
+        }
+        .blue-glow {
+            box-shadow: 0 0 15px rgba(0, 184, 255, 0.4), inset 0 0 10px rgba(0, 184, 255, 0.2);
+        }
+        .ice-glow {
+            box-shadow: 0 0 20px rgba(125, 211, 252, 0.3);
+        }
+        .red-glow {
+            box-shadow: 0 0 20px rgba(225, 29, 72, 0.4);
+        }
+        .inset-highlight {
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        .grain-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md min-h-screen relative overflow-x-hidden selection:bg-primary-container selection:text-on-primary-fixed">
+<div class="fixed inset-0 grain-overlay z-50"></div>
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full bg-background border-b border-border-strong flex items-center justify-between px-page-mobile h-16 z-40">
+<button class="text-primary hover:bg-surface-variant transition-colors duration-300 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu</span>
+</button>
+<h1 class="font-headline-display text-headline-display tracking-widest text-mafia-crimson uppercase text-[2rem]">MAFIA</h1>
+<div class="w-10"></div> <!-- Spacer for balance -->
+</header>
+<!-- Main Canvas -->
+<main class="pt-24 pb-32 px-page-mobile max-w-lg mx-auto flex flex-col gap-lg">
+<!-- Timer / Status -->
+<div class="flex justify-center mb-md">
+<div class="bg-surface-card border border-border-strong px-4 py-2 rounded-DEFAULT inset-highlight flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-soft text-sm">schedule</span>
+<span class="font-code-md text-code-md text-primary-soft">00:45</span>
+</div>
+</div>
+<!-- Poster Graphic Card (Default State) -->
+<div class="relative w-full aspect-[3/4] bg-surface-card border border-border-interactive rounded-DEFAULT comic-panel blue-glow p-1 inset-highlight overflow-hidden group">
+<!-- Corner Ticks -->
+<div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-primary z-10"></div>
+<div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-primary z-10"></div>
+<div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-primary z-10"></div>
+<!-- Image Area -->
+<div class="absolute inset-1 bg-surface-canvas overflow-hidden comic-panel">
+<img alt="" class="w-full h-full object-cover object-center opacity-80 mix-blend-luminosity group-hover:scale-105 transition-transform duration-700" data-alt="A stylized, high-contrast comic-book illustration of a stoic doctor figure standing resolutely in front of a brilliant, blinding vertical beam of cyan light. The scene is rendered in deep midnight blues and stark blacks, evoking a moody, Brutalist-Noir graphic novel cover. The doctor wears a minimalist medical coat with sharp, angular folds, casting dramatic silhouettes. The overall aesthetic is intense, premium, and atmospheric, devoid of any Marvel superhero IP." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0nFEqQLNS9lDOEy15xLCntWp60Rm76nymHEQvzLnApMh6uOgAyNetToeMwd1oHjJnHd-PtDlencU6GdGF9HnDtx0t15ZjvMBPeIfIondFvJOkH3Q1Q_7hpzKRrSHxt90t8IsYZDZmSM4j_9rzWCwYLslIwq9I8UpRHbDUBq_vaRX21dKxU2dTZITuxUo5veumVulHQjx2LPMDSCO5Nxqyd6ka7eITANmmdr0ogCPQSwfUbwKca-j2MT8iq3f5RQbWmrkuZkI0uQo"/>
+<!-- Cyan Rim Lighting Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-deep via-transparent to-transparent"></div>
+<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary-soft/20 via-transparent to-transparent opacity-50 mix-blend-screen"></div>
+</div>
+<!-- Title Block -->
+<div class="absolute bottom-6 left-0 right-0 flex justify-center z-20">
+<div class="bg-surface-deep border-y border-border-interactive px-6 py-2 shadow-2xl backdrop-blur-sm transform -skew-x-12">
+<h2 class="font-headline-display text-headline-display text-[4rem] text-primary-soft tracking-[0.2em] transform skew-x-12 leading-none drop-shadow-md">DOCTOR</h2>
+</div>
+</div>
+<!-- Icon Badge -->
+<div class="absolute top-4 right-4 bg-surface-deep border border-primary p-2 rounded-full z-20 blue-glow flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-soft" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+</div>
+<div class="text-center px-4">
+<p class="font-body-lg text-body-lg text-on-surface-variant">Protect a player tonight. If they are targeted by the Mafia, they will survive.</p>
+</div>
+<!-- Action Area -->
+<div class="mt-md space-y-4">
+<button class="w-full h-tap-target bg-primary-container text-on-primary-fixed font-label-lg text-label-lg rounded-DEFAULT blue-glow hover:bg-primary-soft transition-colors flex items-center justify-center uppercase tracking-wider relative overflow-hidden group">
+<span class="relative z-10">Select Target</span>
+<div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+</button>
+<!-- Pre-arrival Keyframe Example (Red to Cyan Fade) -->
+<div class="hidden w-full h-2 rounded-full overflow-hidden bg-surface-variant mt-8">
+<div class="h-full bg-gradient-to-r from-mafia-crimson via-surface-variant to-primary-soft w-full animate-pulse"></div>
+</div>
+</div>
+</main>
+<!-- Bottom Nav Bar (Suppressed due to Private Screen / Hero focus, but included structurally as per guidelines if considered a destination, though typically roles are linear. Assuming it's a focus screen, suppressing it. Adding a standard FAB instead for specific actions if needed, or keeping it clean.) -->
+</body></html>

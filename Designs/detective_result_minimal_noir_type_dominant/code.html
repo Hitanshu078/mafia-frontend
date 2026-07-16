@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Investigation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=IBM+Plex+Mono:wght@600&amp;family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#00344c",
+                        "secondary": "#b3c9e0",
+                        "primary-fixed": "#c7e7ff",
+                        "surface-container": "#1b2025",
+                        "surface-dim": "#0e1419",
+                        "outline": "#87929b",
+                        "primary-deep": "#0077B6",
+                        "surface-bright": "#343a3f",
+                        "tertiary": "#E11D48",
+                        "border-strong": "#1E5278",
+                        "on-primary-fixed": "#001e2e",
+                        "on-tertiary-container": "#860024",
+                        "tertiary-container": "#ff8a92",
+                        "mafia-deep": "#8F1230",
+                        "warning": "#F59E0B",
+                        "mafia-crimson": "#E11D48",
+                        "surface-deep": "#00020A",
+                        "on-primary-fixed-variant": "#004c6c",
+                        "primary-fixed-dim": "#84cfff",
+                        "border-interactive": "#00B8FF",
+                        "surface-variant": "#30353b",
+                        "outline-variant": "#3d4850",
+                        "border-locked": "#7DD3FC",
+                        "inverse-primary": "#00658e",
+                        "surface-card": "#091827",
+                        "on-surface-variant": "#bdc8d2",
+                        "inverse-surface": "#dee3ea",
+                        "secondary-fixed-dim": "#b3c9e0",
+                        "secondary-container": "#364b5e",
+                        "on-surface-secondary": "#A9BFD6",
+                        "surface-panel": "#07111F",
+                        "error-container": "#93000a",
+                        "border-disabled": "#334155",
+                        "on-secondary": "#1d3245",
+                        "background": "#0e1419",
+                        "border-subtle": "#12304A",
+                        "surface-tint": "#84cfff",
+                        "on-primary-container": "#004563",
+                        "primary-soft": "#7DD3FC",
+                        "on-surface": "#F3F8FF",
+                        "on-surface-faint": "#647890",
+                        "surface-container-highest": "#30353b",
+                        "surface-container-high": "#252b30",
+                        "on-secondary-fixed-variant": "#34495c",
+                        "inverse-on-surface": "#2b3136",
+                        "surface-modal": "#08131F",
+                        "primary-container": "#00b8ff",
+                        "on-error-container": "#ffdad6",
+                        "ink": "#020617",
+                        "surface-container-lowest": "#090f13",
+                        "on-background": "#dee3ea",
+                        "on-tertiary-fixed": "#40000c",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed-variant": "#920028",
+                        "error": "#FFB4C2",
+                        "tertiary-fixed": "#ffdada",
+                        "on-secondary-fixed": "#051d2f",
+                        "tertiary-fixed-dim": "#ffb3b6",
+                        "surface-card-elevated": "#0D2236",
+                        "surface": "#02040A",
+                        "success": "#22C55E",
+                        "on-secondary-container": "#a5bbd2",
+                        "secondary-fixed": "#cfe5fd",
+                        "surface-container-low": "#171c21",
+                        "neutral": "#F3F8FF",
+                        "primary": "#88d0ff",
+                        "surface-canvas": "#050914",
+                        "on-tertiary": "#68001a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "2xl": "48px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "page-mobile": "24px",
+                        "sm": "8px",
+                        "none": "0px",
+                        "gutter": "16px",
+                        "tap-target": "44px",
+                        "page-desktop": "48px",
+                        "xl": "32px",
+                        "4xl": "96px",
+                        "3xl": "64px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "code-lg": ["IBM Plex Mono"],
+                        "headline-md": ["Space Grotesk"],
+                        "headline-display": ["Barlow Condensed"],
+                        "headline-hero": ["Barlow Condensed"],
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Barlow Condensed"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Space Grotesk"],
+                        "body-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "code-md": ["IBM Plex Mono"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.55", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "code-lg": ["32px", { "lineHeight": "1.0", "letterSpacing": "0.12em", "fontWeight": "600" }],
+                        "headline-md": ["32px", { "lineHeight": "1.1", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-display": ["88px", { "lineHeight": "0.95", "letterSpacing": "0.08em", "fontWeight": "800" }],
+                        "headline-hero": ["60px", { "lineHeight": "0.95", "letterSpacing": "0.06em", "fontWeight": "800" }],
+                        "body-sm": ["14px", { "lineHeight": "1.45", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "800" }],
+                        "label-sm": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.08em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1.1", "letterSpacing": "0.04em", "fontWeight": "600" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.2", "letterSpacing": "0em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.55", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "label-lg": ["18px", { "lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "code-md": ["18px", { "lineHeight": "1.1", "letterSpacing": "0.12em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background min-h-screen text-on-surface antialiased overflow-hidden flex flex-col items-center justify-center font-body-md">
+<!-- Minimal Header for Focused View (Excluded shared TopAppBar) -->
+<header class="absolute top-0 left-0 w-full p-md flex items-center justify-between z-10">
+<button class="w-tap-target h-tap-target flex items-center justify-center text-on-surface hover:text-primary transition-colors focus:outline-none focus:ring-1 focus:ring-border-interactive rounded-DEFAULT">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="font-label-md text-on-surface-faint tracking-widest uppercase">Investigation</div>
+<div class="w-tap-target h-tap-target"></div> <!-- Spacer -->
+</header>
+<!-- Main Container - Dossier Frame -->
+<main class="w-full max-w-sm mx-auto px-page-mobile flex flex-col items-center justify-center flex-1 relative z-0">
+<!-- Pre-flip / Target Profile -->
+<div class="relative w-full aspect-[3/4] border border-border-subtle bg-surface-panel rounded-DEFAULT p-md flex flex-col items-center justify-between overflow-hidden shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)]">
+<!-- Scan Beam Effect (Electric Blue Thin Line) -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1px] h-full bg-border-interactive opacity-70 shadow-[0_0_8px_rgba(0,184,255,0.5)] z-0"></div>
+<div class="z-10 text-center w-full mt-xl">
+<div class="w-24 h-24 mx-auto mb-md bg-surface-card-elevated border border-border-interactive rounded-DEFAULT relative overflow-hidden flex items-center justify-center shadow-[0_0_12px_rgba(0,184,255,0.2)]">
+<!-- Silhouette/Avatar Placeholder -->
+<span class="material-symbols-outlined text-4xl text-border-interactive opacity-50" data-icon="person">person</span>
+</div>
+<h2 class="font-headline-lg text-on-surface">DAVID</h2>
+<p class="font-code-md text-primary-soft uppercase tracking-widest mt-xs">Target Profile</p>
+</div>
+<div class="z-10 w-full text-center pb-md">
+<p class="font-label-sm text-on-surface-faint uppercase tracking-widest opacity-50">Scanning Database...</p>
+</div>
+</div>
+</main>
+<!-- Overlays for Revealed States (Hidden by default, shown for demonstration of the requested states) -->
+<!-- Mafia Reveal (Crimson) -->
+<!-- 
+    <div class="fixed inset-0 z-50 bg-mafia-crimson flex flex-col items-center justify-center p-page-mobile text-center shadow-[inset_0_0_100px_rgba(0,0,0,0.8)]">
+        <h1 class="font-headline-display text-surface opacity-90 tracking-widest drop-shadow-md">MAFIA</h1>
+        <p class="font-body-lg text-surface opacity-80 mt-lg max-w-xs">This information is yours alone. Use it wisely.</p>
+    </div>
+    -->
+<!-- Innocent Reveal (Civic Ice) -->
+<!--
+    <div class="fixed inset-0 z-50 bg-primary-soft flex flex-col items-center justify-center p-page-mobile text-center shadow-[inset_0_0_100px_rgba(0,0,0,0.5)]">
+        <h1 class="font-headline-display text-surface-deep opacity-90 tracking-widest drop-shadow-sm">INNOCENT</h1>
+        <p class="font-body-lg text-surface-deep opacity-80 mt-lg max-w-xs font-semibold">This information is yours alone. Use it wisely.</p>
+    </div>
+    -->
+</body></html>

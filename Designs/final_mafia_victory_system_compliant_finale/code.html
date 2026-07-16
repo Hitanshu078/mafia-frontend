@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Game Over - Mafia Wins</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Barlow+Condensed:wght@800&amp;family=Space+Grotesk:wght@700&amp;family=IBM+Plex+Mono:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#051d2f",
+                      "on-secondary-container": "#a5bbd2",
+                      "primary-fixed": "#c7e7ff",
+                      "primary": "#88d0ff",
+                      "primary-container": "#00b8ff",
+                      "primary-fixed-dim": "#84cfff",
+                      "on-error-container": "#ffdad6",
+                      "surface-container": "#1b2025",
+                      "secondary-fixed": "#cfe5fd",
+                      "surface-deep": "#00020A",
+                      "on-surface": "#F3F8FF",
+                      "on-tertiary-container": "#860024",
+                      "surface-dim": "#0e1419",
+                      "success": "#22C55E",
+                      "surface-container-highest": "#30353b",
+                      "surface-modal": "#08131F",
+                      "tertiary-fixed": "#ffdada",
+                      "border-subtle": "#12304A",
+                      "surface-panel": "#07111F",
+                      "surface-canvas": "#050914",
+                      "on-surface-secondary": "#A9BFD6",
+                      "tertiary-container": "#ff8a92",
+                      "on-tertiary-fixed-variant": "#920028",
+                      "tertiary": "#E11D48",
+                      "surface-card-elevated": "#0D2236",
+                      "secondary-container": "#364b5e",
+                      "on-error": "#690005",
+                      "background": "#0e1419",
+                      "error-container": "#93000a",
+                      "border-strong": "#1E5278",
+                      "surface-tint": "#84cfff",
+                      "on-background": "#dee3ea",
+                      "neutral": "#F3F8FF",
+                      "surface-container-low": "#171c21",
+                      "on-primary-fixed-variant": "#004c6c",
+                      "outline-variant": "#3d4850",
+                      "mafia-deep": "#8F1230",
+                      "surface-container-high": "#252b30",
+                      "border-locked": "#7DD3FC",
+                      "mafia-crimson": "#E11D48",
+                      "surface-bright": "#343a3f",
+                      "secondary": "#b3c9e0",
+                      "outline": "#87929b",
+                      "on-primary-fixed": "#001e2e",
+                      "on-primary-container": "#004563",
+                      "inverse-primary": "#00658e",
+                      "on-secondary": "#1d3245",
+                      "on-primary": "#00344c",
+                      "secondary-fixed-dim": "#b3c9e0",
+                      "primary-soft": "#7DD3FC",
+                      "primary-deep": "#0077B6",
+                      "warning": "#F59E0B",
+                      "on-surface-variant": "#bdc8d2",
+                      "on-tertiary-fixed": "#40000c",
+                      "inverse-surface": "#dee3ea",
+                      "inverse-on-surface": "#2b3136",
+                      "surface-card": "#091827",
+                      "border-interactive": "#00B8FF",
+                      "on-tertiary": "#68001a",
+                      "surface": "#02040A",
+                      "on-secondary-fixed-variant": "#34495c",
+                      "on-surface-faint": "#647890",
+                      "surface-container-lowest": "#090f13",
+                      "tertiary-fixed-dim": "#ffb3b6",
+                      "border-disabled": "#334155",
+                      "ink": "#020617",
+                      "surface-variant": "#30353b",
+                      "error": "#FFB4C2"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "3xl": "64px",
+                      "4xl": "96px",
+                      "lg": "24px",
+                      "gutter": "16px",
+                      "md": "16px",
+                      "sm": "8px",
+                      "tap-target": "44px",
+                      "page-mobile": "24px",
+                      "xl": "32px",
+                      "none": "0px",
+                      "xs": "4px",
+                      "2xl": "48px",
+                      "page-desktop": "48px"
+              },
+              "fontFamily": {
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "headline-hero": [
+                              "Barlow Condensed"
+                      ],
+                      "headline-lg": [
+                              "Barlow Condensed"
+                      ],
+                      "headline-md": [
+                              "Space Grotesk"
+                      ],
+                      "label-lg": [
+                              "Inter"
+                      ],
+                      "headline-display": [
+                              "Barlow Condensed"
+                      ],
+                      "code-md": [
+                              "IBM Plex Mono"
+                      ],
+                      "headline-sm": [
+                              "Space Grotesk"
+                      ],
+                      "code-lg": [
+                              "IBM Plex Mono"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.45",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.55",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.04em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-hero": [
+                              "60px",
+                              {
+                                      "lineHeight": "0.95",
+                                      "letterSpacing": "0.06em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "headline-lg": [
+                              "40px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-display": [
+                              "88px",
+                              {
+                                      "lineHeight": "0.95",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "code-md": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.12em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "code-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.12em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.55",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .noise-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3C/rect%3E%3C/svg%3E");
+            opacity: 0.15;
+            mix-blend-mode: overlay;
+            pointer-events: none;
+        }
+        .vignette-overlay {
+            background: radial-gradient(circle at center, transparent 30%, rgba(2, 4, 10, 0.9) 100%);
+            opacity: 0.35;
+            mix-blend-mode: multiply;
+        }
+        .radial-crimson {
+            background: radial-gradient(circle at center, #8F1230 0%, #02040A 100%);
+        }
+        .blue-glow {
+            box-shadow: 0 0 20px rgba(0, 184, 255, 0.4), inset 0 0 10px rgba(0, 184, 255, 0.2);
+        }
+        .ember {
+            position: absolute;
+            background: #E11D48;
+            border-radius: 50%;
+            filter: blur(1px);
+            animation: float 4s infinite linear;
+            opacity: 0;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-20vh) scale(1); opacity: 0; }
+        }
+        .title-arrival {
+            animation: titleScale 4000ms ease-out forwards;
+        }
+        @keyframes titleScale {
+            0% { transform: scale(0.9); opacity: 0; }
+            20% { transform: scale(1); opacity: 1; }
+            100% { opacity: 1; }
+        }
+        .truncate-12 {
+            max-width: 12ch;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+      </style>
+</head>
+<body class="bg-surface-canvas text-on-surface min-h-screen relative overflow-x-hidden selection:bg-primary-container selection:text-ink">
+<div class="fixed inset-0 radial-crimson z-0"></div>
+<div class="fixed inset-0 noise-overlay z-0"></div>
+<div class="fixed inset-0 vignette-overlay pointer-events-none z-0"></div>
+<header class="fixed top-0 w-full bg-surface-canvas dark:bg-surface-canvas text-primary dark:text-primary font-headline-sm text-headline-sm border-b border-border-subtle shadow-none transition-all duration-300 ease-in-out flex items-center justify-between px-md h-tap-target z-50">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">terminal</span>
+<span class="font-headline-lg text-headline-lg tracking-widest text-on-surface uppercase hover:opacity-80">EPILOGUE</span>
+</div>
+</header>
+<main class="relative z-10 pt-2xl pb-3xl px-page-mobile md:px-page-desktop max-w-4xl mx-auto flex flex-col gap-2xl overflow-y-auto max-h-[calc(100vh-180px)] scrollbar-hide">
+<section class="text-center py-xl border-y border-mafia-crimson/30 bg-surface-panel/50 backdrop-blur-sm relative my-lg">
+<div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-mafia-crimson to-transparent opacity-50"></div>
+<h1 class="font-headline-display text-headline-display text-mafia-crimson tracking-widest drop-shadow-[0_0_10px_rgba(225,29,72,0.5)] title-arrival">THE MAFIA WINS</h1>
+<p class="font-headline-sm text-headline-sm text-on-surface-secondary mt-sm uppercase tracking-widest">VERDICT: CITY OVERRUN</p>
+<div class="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-mafia-crimson to-transparent opacity-50"></div>
+</section>
+<section class="flex flex-col gap-lg">
+<h2 class="font-headline-md text-headline-md text-primary border-b border-border-subtle pb-sm mb-md">The Victors</h2>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-md">
+<div class="bg-surface-card border border-border-interactive rounded-lg p-md flex flex-col gap-sm blue-glow relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-[1px] bg-primary-soft opacity-70"></div>
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 bg-surface-deep border border-primary/30 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<span class="font-code-md text-code-md text-primary">01</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface truncate-12">Vito Scaletta</h3>
+<p class="font-body-sm text-body-sm text-mafia-crimson uppercase tracking-wider mt-xs">Godfather</p>
+</div>
+</div>
+<div class="bg-surface-card border border-border-interactive rounded-lg p-md flex flex-col gap-sm blue-glow relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-[1px] bg-primary-soft opacity-70"></div>
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 bg-surface-deep border border-primary/30 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<span class="font-code-md text-code-md text-primary">02</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface truncate-12">Tommy Angelo</h3>
+<p class="font-body-sm text-body-sm text-mafia-crimson uppercase tracking-wider mt-xs">Hitman</p>
+</div>
+</div>
+</div>
+</section>
+<section class="flex flex-col gap-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface-secondary border-b border-border-subtle pb-sm mb-md">The Eliminated</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-sm">
+<div class="bg-surface-panel border border-border-subtle border-dashed rounded p-sm flex items-center gap-md opacity-45 grayscale bg-surface-container-lowest border-none opacity-60">
+<div class="w-8 h-8 bg-surface-deep border border-border-subtle rounded-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-faint text-[20px]">skull</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-faint line-through">Sarah</p>
+<p class="font-label-sm text-label-sm text-on-surface-faint">Doctor</p>
+</div>
+</div>
+<div class="bg-surface-panel border border-border-subtle border-dashed rounded p-sm flex items-center gap-md opacity-45 grayscale bg-surface-container-lowest border-none opacity-60">
+<div class="w-8 h-8 bg-surface-deep border border-border-subtle rounded-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-faint text-[20px]">skull</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-faint line-through">Mike</p>
+<p class="font-label-sm text-label-sm text-on-surface-faint">Detective</p>
+</div>
+</div>
+<div class="bg-surface-panel border border-border-subtle border-dashed rounded p-sm flex items-center gap-md opacity-45 grayscale bg-surface-container-lowest border-none opacity-60">
+<div class="w-8 h-8 bg-surface-deep border border-border-subtle rounded-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-faint text-[20px]">skull</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-faint line-through">Elena</p>
+<p class="font-label-sm text-label-sm text-on-surface-faint">Villager</p>
+</div>
+</div>
+<div class="bg-surface-panel border border-border-subtle border-dashed rounded p-sm flex items-center gap-md opacity-45 grayscale bg-surface-container-lowest border-none opacity-60">
+<div class="w-8 h-8 bg-surface-deep border border-border-subtle rounded-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-faint text-[20px]">skull</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-faint line-through">David</p>
+<p class="font-label-sm text-label-sm text-on-surface-faint">Villager</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-center gap-md px-lg py-md pb-safe bg-surface-canvas/95 backdrop-blur-md border-t border-border-subtle"><a class="flex items-center justify-center gap-sm bg-primary text-on-primary px-xl py-md rounded-xl font-label-lg transition-all hover:brightness-110 active:scale-95 shadow-[0_0_15px_rgba(0,184,255,0.4)]" href="#"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">replay</span><span class="font-label-md">Play Again</span></a><a class="flex items-center justify-center gap-sm text-on-surface-variant bg-transparent border border-border-strong px-xl py-md rounded-xl font-label-lg transition-all hover:bg-surface-variant active:scale-95" href="#"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">logout</span><span class="font-label-md">Leave Game</span></a></nav>
+<div class="fixed inset-0 pointer-events-none z-10 overflow-hidden"><div class="ember w-1 h-1" style="left: 10%; animation-delay: 0s;"></div><div class="ember w-2 h-2" style="left: 30%; animation-delay: 1s;"></div><div class="ember w-1 h-1" style="left: 55%; animation-delay: 2s;"></div><div class="ember w-2 h-2" style="left: 80%; animation-delay: 1.5s;"></div><div class="ember w-1 h-1" style="left: 95%; animation-delay: 3s;"></div></div></body></html>

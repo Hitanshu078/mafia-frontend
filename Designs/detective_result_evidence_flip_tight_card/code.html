@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cinematic Detective Sequence</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=IBM+Plex+Mono:wght@600&amp;family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#00344c",
+                    "secondary": "#b3c9e0",
+                    "primary-fixed": "#c7e7ff",
+                    "surface-container": "#1b2025",
+                    "surface-dim": "#0e1419",
+                    "outline": "#87929b",
+                    "primary-deep": "#0077B6",
+                    "surface-bright": "#343a3f",
+                    "tertiary": "#E11D48",
+                    "border-strong": "#1E5278",
+                    "on-primary-fixed": "#001e2e",
+                    "on-tertiary-container": "#860024",
+                    "tertiary-container": "#ff8a92",
+                    "mafia-deep": "#8F1230",
+                    "warning": "#F59E0B",
+                    "mafia-crimson": "#E11D48",
+                    "surface-deep": "#00020A",
+                    "on-primary-fixed-variant": "#004c6c",
+                    "primary-fixed-dim": "#84cfff",
+                    "border-interactive": "#00B8FF",
+                    "surface-variant": "#30353b",
+                    "outline-variant": "#3d4850",
+                    "border-locked": "#7DD3FC",
+                    "inverse-primary": "#00658e",
+                    "surface-card": "#091827",
+                    "on-surface-variant": "#bdc8d2",
+                    "inverse-surface": "#dee3ea",
+                    "secondary-fixed-dim": "#b3c9e0",
+                    "secondary-container": "#364b5e",
+                    "on-surface-secondary": "#A9BFD6",
+                    "surface-panel": "#07111F",
+                    "error-container": "#93000a",
+                    "border-disabled": "#334155",
+                    "on-secondary": "#1d3245",
+                    "background": "#0e1419",
+                    "border-subtle": "#12304A",
+                    "surface-tint": "#84cfff",
+                    "on-primary-container": "#004563",
+                    "primary-soft": "#7DD3FC",
+                    "on-surface": "#F3F8FF",
+                    "on-surface-faint": "#647890",
+                    "surface-container-highest": "#30353b",
+                    "surface-container-high": "#252b30",
+                    "on-secondary-fixed-variant": "#34495c",
+                    "inverse-on-surface": "#2b3136",
+                    "surface-modal": "#08131F",
+                    "primary-container": "#00b8ff",
+                    "on-error-container": "#ffdad6",
+                    "ink": "#020617",
+                    "surface-container-lowest": "#090f13",
+                    "on-background": "#dee3ea",
+                    "on-tertiary-fixed": "#40000c",
+                    "on-error": "#690005",
+                    "on-tertiary-fixed-variant": "#920028",
+                    "error": "#FFB4C2",
+                    "tertiary-fixed": "#ffdada",
+                    "on-secondary-fixed": "#051d2f",
+                    "tertiary-fixed-dim": "#ffb3b6",
+                    "surface-card-elevated": "#0D2236",
+                    "surface": "#02040A",
+                    "success": "#22C55E",
+                    "on-secondary-container": "#a5bbd2",
+                    "secondary-fixed": "#cfe5fd",
+                    "surface-container-low": "#171c21",
+                    "neutral": "#F3F8FF",
+                    "primary": "#88d0ff",
+                    "surface-canvas": "#050914",
+                    "on-tertiary": "#68001a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "2xl": "48px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "page-mobile": "24px",
+                    "sm": "8px",
+                    "none": "0px",
+                    "gutter": "16px",
+                    "tap-target": "44px",
+                    "page-desktop": "48px",
+                    "xl": "32px",
+                    "4xl": "96px",
+                    "3xl": "64px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter", "sans-serif"],
+                    "code-lg": ["IBM Plex Mono", "monospace"],
+                    "headline-md": ["Space Grotesk", "sans-serif"],
+                    "headline-display": ["Barlow Condensed", "sans-serif"],
+                    "headline-hero": ["Barlow Condensed", "sans-serif"],
+                    "body-sm": ["Inter", "sans-serif"],
+                    "headline-lg": ["Barlow Condensed", "sans-serif"],
+                    "label-sm": ["Inter", "sans-serif"],
+                    "label-md": ["Inter", "sans-serif"],
+                    "headline-sm": ["Space Grotesk", "sans-serif"],
+                    "body-md": ["Inter", "sans-serif"],
+                    "label-lg": ["Inter", "sans-serif"],
+                    "code-md": ["IBM Plex Mono", "monospace"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom glows for cinematic depth */
+        .glow-interactive { box-shadow: 0 0 16px rgba(0, 184, 255, 0.25); }
+        .glow-mafia { box-shadow: 0 0 24px rgba(225, 29, 72, 0.35); }
+        .glow-innocent { box-shadow: 0 0 24px rgba(125, 211, 252, 0.3); }
+        
+        /* Subtle scanline/grain overlay effect */
+        .scanline-overlay::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-deep text-on-surface font-body-md min-h-screen overflow-x-hidden selection:bg-border-interactive selection:text-ink">
+<!-- Minimal Header (Back-to-Main Exception for Focused View) -->
+<header class="sticky top-0 z-50 flex items-center justify-between p-md bg-surface-deep/90 backdrop-blur-sm border-b border-surface-container">
+<button class="flex items-center justify-center w-tap-target h-tap-target text-border-interactive hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[28px]" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-label-md uppercase tracking-[0.1em] text-on-surface-faint">Investigation Sequence</h1>
+<div class="w-tap-target"></div> <!-- Spacer for centering -->
+</header>
+<main class="flex flex-col items-center w-full max-w-[480px] mx-auto p-page-mobile gap-3xl pb-4xl">
+<!-- SEQUENCE 1: PRE-FLIP (TARGET LOCKED) -->
+<section class="w-full flex flex-col gap-sm">
+<header class="flex items-center gap-xs text-border-interactive mb-xs">
+<span class="material-symbols-outlined text-[16px]" data-icon="radar">radar</span>
+<span class="font-code-md text-label-sm uppercase tracking-widest opacity-80">Phase 01 // Target Acquired</span>
+</header>
+<article class="relative w-full aspect-[3/4] bg-surface-panel border border-border-interactive rounded shadow-lg glow-interactive overflow-hidden flex flex-col">
+<!-- Cinematic Top Highlight -->
+<div class="absolute top-0 inset-x-0 h-[1px] bg-primary opacity-50 z-10"></div>
+<!-- Vertical BEAM element -->
+<div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[2px] bg-border-interactive opacity-30 shadow-[0_0_8px_#00B8FF] z-10"></div>
+<div class="flex-1 w-full relative">
+<img alt="Target Portrait" class="w-full h-full object-cover opacity-60 grayscale mix-blend-luminosity scanline-overlay" data-alt="A stark, high-contrast portrait of a mysterious male figure partially obscured in heavy shadow, fitting a midnight comic-noir aesthetic. The character is illuminated by harsh, angular rim lighting in sharp electric blue against a deep, almost black structural background. The image evokes a sense of cinematic tension and espionage, resembling a digital dossier photograph heavily processed with subtle static grain and a tight vignette. The overall mood is intense, secretive, and distinctly brutalist-noir, emphasizing sharp imposing silhouettes over fine welcoming details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBn3JSdGpRzX6Yv64w0aydo8fFrJN3qkz22-DotvIu9uR93HqA3OcX4HZkLzqvYBQvWywPFXUEe_-gQrT1BNJlNUzSrLVpgnASz1mS4EHhxmpUaEHHVC3sMW8Vxgr_lMYSDPGmIFNlf64I5Kof6JMqfFd9zq9DUpsOXC_s7ZvJ1o1UqUXp29OtWz27sIO97pEo8XDUGe12e-WlOMzGEh2eGHlsYMZr7KU6W3leSnt3NQss2_nGzSz_yFcyCxaBgh_EaSfS2fQszl9Q"/>
+<!-- Gradient overlay for text legibility -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-panel via-surface-panel/40 to-transparent"></div>
+</div>
+<div class="relative z-20 flex flex-col items-center justify-center p-lg pb-xl bg-surface-panel border-t border-border-subtle text-center">
+<h2 class="font-headline-hero text-headline-lg text-neutral tracking-wide mb-xs">VINCENZO</h2>
+<div class="flex items-center gap-2 px-md py-xs border border-border-disabled rounded-full bg-surface-container-lowest">
+<span class="w-2 h-2 rounded-full bg-outline-variant animate-pulse"></span>
+<p class="font-code-md text-label-sm text-secondary uppercase tracking-widest">Role: Unknown</p>
+</div>
+</div>
+</article>
+</section>
+<!-- SEQUENCE 2: REVEALED - MAFIA -->
+<section class="w-full flex flex-col gap-sm">
+<header class="flex items-center gap-xs text-mafia-crimson mb-xs">
+<span class="material-symbols-outlined text-[16px]" data-icon="fingerprint">fingerprint</span>
+<span class="font-code-md text-label-sm uppercase tracking-widest opacity-80">Phase 02A // Negative Result</span>
+</header>
+<article class="relative w-full aspect-[3/4] bg-mafia-deep border border-mafia-crimson rounded shadow-2xl glow-mafia overflow-hidden flex flex-col justify-end">
+<!-- Cinematic Highlights & Notches -->
+<div class="absolute top-0 inset-x-0 h-[2px] bg-tertiary-container opacity-50 z-10"></div>
+<div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-mafia-crimson z-10"></div>
+<div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-mafia-crimson z-10"></div>
+<div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-mafia-crimson z-10"></div>
+<div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-mafia-crimson z-10"></div>
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-[url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&amp;w=600&amp;auto=format&amp;fit=crop')] bg-cover bg-center opacity-40 mix-blend-multiply scanline-overlay" data-alt="A dramatic, abstract background texture evoking a violent, high-stakes revelation in a midnight comic-noir style. The composition is entirely dominated by deep, oppressive crimsons and absolute pitch blacks, featuring harsh diagonal shadows and subtle, gritty digital static. The lighting is cinematic and aggressive, suggesting a sudden, dangerous discovery within a dark room. The aesthetic is raw, structural, and dripping with tension, devoid of any soft edges, friendly elements, or standard photographic realism.">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-deep via-mafia-deep/80 to-transparent"></div>
+</div>
+<div class="relative z-20 flex flex-col items-center justify-center p-xl text-center mb-xl">
+<span class="material-symbols-outlined text-[48px] text-mafia-crimson mb-md drop-shadow-[0_0_12px_rgba(225,29,72,0.8)]" data-icon="warning">warning</span>
+<h2 class="font-headline-display text-[72px] leading-none text-white tracking-[0.08em] mb-sm drop-shadow-lg">MAFIA</h2>
+<p class="font-body-sm text-body-sm text-tertiary-fixed-dim max-w-[280px]">This information is yours alone. Use it wisely.</p>
+</div>
+</article>
+</section>
+<!-- SEQUENCE 3: REVEALED - INNOCENT -->
+<section class="w-full flex flex-col gap-sm">
+<header class="flex items-center gap-xs text-border-locked mb-xs">
+<span class="material-symbols-outlined text-[16px]" data-icon="verified_user">verified_user</span>
+<span class="font-code-md text-label-sm uppercase tracking-widest opacity-80">Phase 02B // Positive Result</span>
+</header>
+<article class="relative w-full aspect-[3/4] bg-surface-card-elevated border border-primary-soft rounded shadow-2xl glow-innocent overflow-hidden flex flex-col justify-end">
+<!-- Cinematic Highlights -->
+<div class="absolute top-0 inset-x-0 h-[2px] bg-primary-fixed opacity-70 z-10"></div>
+<div class="absolute inset-y-0 left-0 w-[1px] bg-primary-soft opacity-30 z-10"></div>
+<div class="absolute inset-y-0 right-0 w-[1px] bg-primary-soft opacity-30 z-10"></div>
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-[url('https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&amp;w=600&amp;auto=format&amp;fit=crop')] bg-cover bg-center opacity-30 mix-blend-luminosity scanline-overlay grayscale" data-alt="A cold, clinical abstract background texture representing a stark revelation in a midnight comic-noir universe. The palette relies strictly on deep navy blacks and piercing ice-blue highlights that cut through the darkness like a scanner beam. The composition features rigid, structural geometry and subtle atmospheric digital grain, creating a sense of chilling clarity and unyielding truth. The mood is highly somber, rigidly focused, and intensely atmospheric, avoiding any warmth, comfort, or generic abstract shapes.">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-deep via-surface-card-elevated/90 to-transparent"></div>
+</div>
+<div class="relative z-20 flex flex-col items-center justify-center p-xl text-center mb-xl">
+<span class="material-symbols-outlined text-[48px] text-border-locked mb-md drop-shadow-[0_0_12px_rgba(125,211,252,0.8)]" data-icon="shield">shield</span>
+<h2 class="font-headline-display text-[72px] leading-none text-white tracking-[0.08em] mb-sm drop-shadow-lg">INNOCENT</h2>
+<p class="font-body-sm text-body-sm text-secondary-fixed max-w-[280px]">This information is yours alone. Use it wisely.</p>
+</div>
+</article>
+</section>
+</main>
+</body></html>

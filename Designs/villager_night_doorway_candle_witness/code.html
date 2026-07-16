@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mafia: The City - Night Phase</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary": "#02040A",
+                      "on-secondary-fixed-variant": "#34495c",
+                      "on-surface-faint": "#647890",
+                      "surface-tint": "#84cfff",
+                      "mafia-crimson": "#E11D48",
+                      "surface-bright": "#343a3f",
+                      "outline-variant": "#3d4850",
+                      "surface-card": "#091827",
+                      "surface-canvas": "#050914",
+                      "on-tertiary": "#68001a",
+                      "on-secondary-container": "#a5bbd2",
+                      "tertiary-fixed-dim": "#ffb3b6",
+                      "surface-container": "#1b2025",
+                      "inverse-primary": "#00658e",
+                      "surface-container-highest": "#30353b",
+                      "primary-container": "#00b8ff",
+                      "on-surface": "#F3F8FF",
+                      "on-tertiary-fixed": "#40000c",
+                      "primary-deep": "#0077B6",
+                      "outline": "#87929b",
+                      "inverse-surface": "#dee3ea",
+                      "error": "#FFB4C2",
+                      "border-interactive": "#00B8FF",
+                      "primary-soft": "#7DD3FC",
+                      "on-tertiary-container": "#860024",
+                      "on-error-container": "#ffdad6",
+                      "surface-variant": "#30353b",
+                      "surface-panel": "#07111F",
+                      "on-secondary-fixed": "#051d2f",
+                      "on-secondary": "#1d3245",
+                      "surface": "#02040A",
+                      "neutral": "#F3F8FF",
+                      "on-surface-variant": "#bdc8d2",
+                      "warning": "#F59E0B",
+                      "on-primary-container": "#004563",
+                      "on-background": "#dee3ea",
+                      "mafia-deep": "#8F1230",
+                      "secondary-fixed": "#cfe5fd",
+                      "primary": "#88d0ff",
+                      "surface-card-elevated": "#0D2236",
+                      "on-primary-fixed-variant": "#004c6c",
+                      "surface-deep": "#00020A",
+                      "inverse-on-surface": "#2b3136",
+                      "secondary-fixed-dim": "#b3c9e0",
+                      "surface-modal": "#08131F",
+                      "surface-container-low": "#171c21",
+                      "surface-container-lowest": "#090f13",
+                      "tertiary": "#E11D48",
+                      "secondary-container": "#364b5e",
+                      "primary-fixed-dim": "#84cfff",
+                      "border-disabled": "#334155",
+                      "tertiary-fixed": "#ffdada",
+                      "border-subtle": "#12304A",
+                      "surface-dim": "#0e1419",
+                      "primary-fixed": "#c7e7ff",
+                      "success": "#22C55E",
+                      "ink": "#020617",
+                      "tertiary-container": "#ff8a92",
+                      "border-locked": "#7DD3FC",
+                      "error-container": "#93000a",
+                      "on-primary-fixed": "#001e2e",
+                      "background": "#0e1419",
+                      "border-strong": "#1E5278",
+                      "on-surface-secondary": "#A9BFD6",
+                      "on-tertiary-fixed-variant": "#920028",
+                      "surface-container-high": "#252b30",
+                      "secondary": "#b3c9e0",
+                      "on-error": "#690005"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "16px",
+                      "lg": "24px",
+                      "3xl": "64px",
+                      "page-desktop": "48px",
+                      "sm": "8px",
+                      "xs": "4px",
+                      "none": "0px",
+                      "xl": "32px",
+                      "md": "16px",
+                      "4xl": "96px",
+                      "tap-target": "44px",
+                      "2xl": "48px",
+                      "page-mobile": "24px"
+              },
+              "fontFamily": {
+                      "code-lg": [
+                              "IBM Plex Mono"
+                      ],
+                      "headline-display": [
+                              "Barlow Condensed"
+                      ],
+                      "headline-hero": [
+                              "Barlow Condensed"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "code-md": [
+                              "IBM Plex Mono"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Space Grotesk"
+                      ],
+                      "headline-sm": [
+                              "Space Grotesk"
+                      ],
+                      "label-lg": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Barlow Condensed"
+                      ]
+              },
+              "fontSize": {
+                      "code-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.12em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-display": [
+                              "88px",
+                              {
+                                      "lineHeight": "0.95",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "headline-hero": [
+                              "60px",
+                              {
+                                      "lineHeight": "0.95",
+                                      "letterSpacing": "0.06em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.55",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.55",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "code-md": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.12em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.45",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.04em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "40px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "800"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&amp;family=Barlow+Condensed:wght@800&amp;family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Atmospheric Effects */
+        .vignette-overlay {
+            background: radial-gradient(circle at center, transparent 40%, rgba(2, 4, 10, 0.95) 100%);
+            pointer-events: none;
+        }
+        
+        .dust-grain {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-canvas text-on-surface h-screen w-full overflow-hidden flex flex-col relative selection:bg-primary-soft/30">
+<!-- Cinematic Background Plate -->
+<div class="absolute inset-0 z-0 bg-surface-deep flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 bg-center bg-cover bg-no-repeat opacity-40 mix-blend-luminosity" data-alt="A cinematic, desaturated blue-grey noir scene depicting a silhouetted doorway or window frame. A faint, soft-glow candle or streetlamp light bleeds in from the outside, creating high-contrast edges in the dark room. The atmosphere is tense and quiet, evoking a graphic novel aesthetic with deep shadows and minimal detail. Floating dust particles are barely visible in the single beam of light." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCoLoHBTnlnhhQ-R5Hvd8AS4VjO-QX--KekeLkCz3ptszU1dPRp5e66qNORiMSBtOoiSuc4sVd1QcLrvOJU4SCjo58nYshhZvWNL5umlZoJGRY_12EbpTdIktQxEzWYJADTDJ6FOgiRomOec2EA5bF1kZqXIQNY-ONEfpYtdEvsO_U3mQYhskx1K-E_tKcuZAzeJwXHE1Hut4Z0XxCouZMw5VkMN5ApwjUTxAyxJwdJEfY4UQQsNI1Jk2rfNip_RkFlRwmO1H81zRY');">
+</div>
+<!-- Faint Window Frame Silhouette Overlay -->
+<div class="absolute inset-0 z-10 border-[40px] md:border-[80px] border-surface-canvas opacity-90 shadow-[inset_0_0_100px_rgba(0,0,0,1)]"></div>
+<!-- Vignette & Grain -->
+<div class="absolute inset-0 z-20 vignette-overlay"></div>
+<div class="absolute inset-0 z-30 dust-grain mix-blend-overlay"></div>
+<!-- Soft Glow / Light Leak -->
+<div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary-soft/5 rounded-full blur-3xl z-10"></div>
+</div>
+<!-- Top Navigation Anchor (Suppressed shell, but keeping structural top safe area for the timer) -->
+<header class="w-full h-tap-target flex justify-center items-center pt-safe z-50 relative mt-lg">
+<!-- Demoted Timer -->
+<div class="flex items-center gap-xs px-md py-xs rounded-full bg-surface-deep/80 border border-border-subtle backdrop-blur-md shadow-md shadow-mafia-deep/5">
+<span class="material-symbols-outlined text-on-surface-faint text-[16px]" style="font-variation-settings: 'FILL' 0;">schedule</span>
+<span class="font-code-md text-code-md text-on-surface-variant tracking-wider">00:42</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full flex flex-col justify-center items-center z-40 relative px-page-mobile md:px-page-desktop">
+<div class="flex flex-col items-center justify-center text-center max-w-md mx-auto space-y-lg relative">
+<!-- Icon/Symbol -->
+<div class="w-20 h-20 rounded-full bg-surface-card border border-border-subtle flex items-center justify-center shadow-[0_0_30px_rgba(125,211,252,0.05)] mb-md">
+<span class="material-symbols-outlined text-on-surface-faint text-[32px]" style="font-variation-settings: 'FILL' 1;">bedtime</span>
+</div>
+<!-- Narrative Text -->
+<div class="space-y-sm">
+<h1 class="font-headline-hero text-headline-hero text-on-surface uppercase tracking-widest drop-shadow-md">
+                    The city sleeps...
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant opacity-80 max-w-sm mx-auto">
+                    Close your eyes.
+                </p>
+</div>
+<!-- Subtle decorative divider -->
+<div class="w-12 h-px bg-border-interactive/30 mt-xl"></div>
+</div>
+</main>
+<!-- Bottom Action Area (Empty to prioritize the narrative canvas) -->
+<footer class="h-24 w-full z-40 relative pb-safe">
+<!-- Kept empty intentionally to emphasize the "Night Phase" dead-end state -->
+</footer>
+</body></html>

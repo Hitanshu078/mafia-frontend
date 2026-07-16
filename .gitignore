@@ -1,0 +1,33 @@
+# Third-party clones — reference only, never ours to redistribute.
+# repos/coss is AGPLv3: committing it here would pull this repo into its
+# copyleft. The others are MIT but still 1.4GB of someone else's code.
+repos/
+
+# Deps & build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Generated from DESIGN.md by `pnpm build:tokens` — never hand-edit, never commit.
+# Source of truth is Designs/mafia_midnight_comic_noir/DESIGN.md.
+apps/client/src/styles/tokens.css
+apps/client/src/styles/motion.ts
+apps/client/tailwind.config.ts
+
+# Local env — VITE_SOCKET_URL lives here. See .env.example.
+.env
+.env.local
+.env.*.local
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Tooling scratch
+.gstack/
+.design-backups/
+
+# Stray tooling
+.bin/

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MAFIA NOIR - Game Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;family=IBM+Plex+Mono:wght@600&amp;family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "warning": "#F59E0B",
+                        "surface-modal": "#08131F",
+                        "primary-deep": "#0077B6",
+                        "secondary-fixed": "#cfe5fd",
+                        "background": "#0e1419",
+                        "on-primary-fixed-variant": "#004c6c",
+                        "tertiary-fixed-dim": "#ffb3b6",
+                        "primary-fixed": "#c7e7ff",
+                        "border-disabled": "#334155",
+                        "inverse-primary": "#00658e",
+                        "border-subtle": "#12304A",
+                        "surface-container-lowest": "#090f13",
+                        "ink": "#020617",
+                        "on-error": "#690005",
+                        "surface-panel": "#07111F",
+                        "on-secondary": "#1d3245",
+                        "on-background": "#dee3ea",
+                        "on-surface": "#F3F8FF",
+                        "on-primary": "#00344c",
+                        "primary-soft": "#7DD3FC",
+                        "on-tertiary-fixed-variant": "#920028",
+                        "on-primary-fixed": "#001e2e",
+                        "mafia-deep": "#8F1230",
+                        "primary": "#88d0ff",
+                        "on-tertiary": "#68001a",
+                        "on-surface-faint": "#647890",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#ff8a92",
+                        "on-secondary-fixed": "#051d2f",
+                        "secondary": "#b3c9e0",
+                        "mafia-crimson": "#E11D48",
+                        "surface-container": "#1b2025",
+                        "surface": "#02040A",
+                        "surface-canvas": "#050914",
+                        "surface-container-high": "#252b30",
+                        "success": "#22C55E",
+                        "border-interactive": "#00B8FF",
+                        "primary-container": "#00b8ff",
+                        "on-primary-container": "#004563",
+                        "inverse-on-surface": "#2b3136",
+                        "inverse-surface": "#dee3ea",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#34495c",
+                        "surface-dim": "#0e1419",
+                        "primary-fixed-dim": "#84cfff",
+                        "on-tertiary-container": "#860024",
+                        "on-surface-secondary": "#A9BFD6",
+                        "error": "#FFB4C2",
+                        "border-locked": "#7DD3FC",
+                        "surface-container-low": "#171c21",
+                        "surface-container-highest": "#30353b",
+                        "surface-card": "#091827",
+                        "surface-deep": "#00020A",
+                        "secondary-fixed-dim": "#b3c9e0",
+                        "surface-card-elevated": "#0D2236",
+                        "on-surface-variant": "#bdc8d2",
+                        "border-strong": "#1E5278",
+                        "surface-variant": "#30353b",
+                        "on-secondary-container": "#a5bbd2",
+                        "outline-variant": "#3d4850",
+                        "outline": "#87929b",
+                        "secondary-container": "#364b5e",
+                        "neutral": "#F3F8FF",
+                        "surface-tint": "#84cfff",
+                        "tertiary-fixed": "#ffdada",
+                        "tertiary": "#E11D48",
+                        "surface-bright": "#343a3f",
+                        "on-tertiary-fixed": "#40000c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "gutter": "16px",
+                        "3xl": "64px",
+                        "page-mobile": "24px",
+                        "2xl": "48px",
+                        "4xl": "96px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "tap-target": "44px",
+                        "xl": "32px",
+                        "page-desktop": "48px",
+                        "sm": "8px",
+                        "none": "0px"
+                    },
+                    "fontFamily": {
+                        "code-md": ["IBM Plex Mono"],
+                        "body-sm": ["Inter"],
+                        "code-lg": ["IBM Plex Mono"],
+                        "label-lg": ["Inter"],
+                        "headline-md": ["Space Grotesk"],
+                        "body-lg": ["Inter"],
+                        "headline-display": ["Barlow Condensed"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Barlow Condensed"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Space Grotesk"],
+                        "body-md": ["Inter"],
+                        "headline-hero": ["Barlow Condensed"]
+                    },
+                    "fontSize": {
+                        "code-md": ["18px", {"lineHeight": "1.1", "letterSpacing": "0.12em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "1.45", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "code-lg": ["32px", {"lineHeight": "1.0", "letterSpacing": "0.12em", "fontWeight": "600"}],
+                        "label-lg": ["18px", {"lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "1.1", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.55", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "headline-display": ["88px", {"lineHeight": "0.95", "letterSpacing": "0.08em", "fontWeight": "800"}],
+                        "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                        "headline-lg": ["40px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "800"}],
+                        "label-md": ["14px", {"lineHeight": "1.1", "letterSpacing": "0.04em", "fontWeight": "600"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.2", "letterSpacing": "0em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.55", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "headline-hero": ["60px", {"lineHeight": "0.95", "letterSpacing": "0.06em", "fontWeight": "800"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .blue-glow { box-shadow: 0 0 12px 2px rgba(0, 184, 255, 0.4); }
+        .ice-glow { box-shadow: 0 0 8px 1px rgba(125, 211, 252, 0.3); }
+        .red-glow { box-shadow: 0 0 15px 3px rgba(225, 29, 72, 0.5); }
+        .inset-highlight { box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.1); }
+        
+        /* Custom Scrollbar for Noir theme */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050914; }
+        ::-webkit-scrollbar-thumb { background: #1E5278; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00B8FF; }
+
+        /* Switch Toggle Styling */
+        .toggle-checkbox:checked { right: 0; border-color: #00B8FF; }
+        .toggle-checkbox:checked + .toggle-label { background-color: #00B8FF; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-canvas text-on-surface antialiased flex justify-end h-screen w-full overflow-hidden">
+<!-- Main Content Canvas (Blurred/Dimmed in background to focus on Drawer) -->
+<div class="flex-1 bg-surface-deep opacity-50 relative pointer-events-none" style="background-image: radial-gradient(circle at center, #0a111a 0%, #00020a 100%);">
+<!-- Filler content just to show context -->
+<div class="p-page-desktop">
+<h1 class="font-headline-display text-headline-display text-on-surface-variant opacity-20">LOBBY</h1>
+</div>
+</div>
+<!-- Navigation Drawer (Side Panel Desktop) -->
+<aside class="h-full w-full max-w-md bg-surface-modal flex flex-col border-l border-border-interactive shadow-[-8px_0px_30px_rgba(0,184,255,0.05)] relative z-50">
+<!-- Header -->
+<header class="px-gutter py-xl border-b border-border-subtle flex flex-col gap-sm relative inset-highlight">
+<h2 class="font-headline-md text-headline-md text-primary dark:text-primary-soft uppercase tracking-wide">
+                Game Settings
+            </h2>
+<p class="font-body-sm text-body-sm text-on-surface-secondary">
+                Configure match parameters. Changes apply immediately to lobby.
+            </p>
+</header>
+<!-- Warning Banner (Conditional: Settings Locked) -->
+<div class="bg-surface-card border-b border-warning/30 px-gutter py-md flex items-center gap-sm">
+<span class="material-symbols-outlined text-warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+<p class="font-label-sm text-label-sm text-warning uppercase tracking-widest">Settings locked—game in progress</p>
+</div>
+<!-- Scrollable Settings List -->
+<div class="flex-1 overflow-y-auto py-md px-gutter flex flex-col gap-sm">
+<!-- Setting Item: Game Phase Timer -->
+<div class="bg-surface-panel border border-border-subtle rounded p-md flex flex-col md:flex-row md:items-center justify-between gap-md group hover:border-border-strong transition-colors inset-highlight">
+<div class="flex items-start gap-md">
+<span class="material-symbols-outlined text-primary-soft mt-1" style="font-variation-settings: 'FILL' 0;">timer</span>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface">Game Phase Timer</h3>
+<p class="font-body-sm text-body-sm text-on-surface-faint mt-xs">Duration for discussion and action phases.</p>
+</div>
+</div>
+<!-- Read-only Chip (Guest View Example) -->
+<div class="bg-surface-card border border-border-locked rounded px-md py-sm flex items-center justify-center ice-glow">
+<span class="font-code-md text-code-md text-primary-soft">120s</span>
+</div>
+</div>
+<!-- Setting Item: Role Reveal -->
+<div class="bg-surface-panel border border-border-subtle rounded p-md flex flex-col md:flex-row md:items-center justify-between gap-md group hover:border-border-strong transition-colors inset-highlight">
+<div class="flex items-start gap-md">
+<span class="material-symbols-outlined text-primary-soft mt-1" style="font-variation-settings: 'FILL' 0;">visibility</span>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface">Role Reveal</h3>
+<p class="font-body-sm text-body-sm text-on-surface-faint mt-xs">Reveal roles upon player elimination.</p>
+</div>
+</div>
+<!-- Switch (Host View Example - Disabled state since game in progress) -->
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in opacity-50 cursor-not-allowed">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-surface-modal border-2 border-border-subtle appearance-none cursor-not-allowed" disabled="" id="toggle_reveal" name="toggle_reveal" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-border-subtle cursor-not-allowed" for="toggle_reveal"></label>
+</div>
+</div>
+<!-- Setting Item: Discussion Time -->
+<div class="bg-surface-panel border border-border-subtle rounded p-md flex flex-col md:flex-row md:items-center justify-between gap-md group hover:border-border-strong transition-colors inset-highlight">
+<div class="flex items-start gap-md">
+<span class="material-symbols-outlined text-primary-soft mt-1" style="font-variation-settings: 'FILL' 0;">forum</span>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface">Discussion Time</h3>
+<p class="font-body-sm text-body-sm text-on-surface-faint mt-xs">Time limit strictly for day debates.</p>
+</div>
+</div>
+<!-- Read-only Chip -->
+<div class="bg-surface-card border border-border-locked rounded px-md py-sm flex items-center justify-center ice-glow">
+<span class="font-code-md text-code-md text-primary-soft">180s</span>
+</div>
+</div>
+<!-- Setting Item: Voting Method -->
+<div class="bg-surface-panel border border-border-subtle rounded p-md flex flex-col md:flex-row md:items-center justify-between gap-md group hover:border-border-strong transition-colors inset-highlight">
+<div class="flex items-start gap-md">
+<span class="material-symbols-outlined text-primary-soft mt-1" style="font-variation-settings: 'FILL' 0;">how_to_vote</span>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface">Voting Method</h3>
+<p class="font-body-sm text-body-sm text-on-surface-faint mt-xs">Majority vs Plurality execution rules.</p>
+</div>
+</div>
+<!-- Select Input (Host View Example - Disabled state) -->
+<div class="relative">
+<select class="bg-surface-modal border border-border-subtle text-on-surface text-label-md rounded focus:ring-border-interactive focus:border-border-interactive block w-full p-2.5 opacity-50 cursor-not-allowed appearance-none pr-8" disabled="">
+<option>Majority</option>
+<option>Plurality</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-on-surface-faint opacity-50">
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Setting Item: Sound Effects -->
+<div class="bg-surface-panel border border-border-subtle rounded p-md flex flex-col md:flex-row md:items-center justify-between gap-md group hover:border-border-strong transition-colors inset-highlight">
+<div class="flex items-start gap-md">
+<span class="material-symbols-outlined text-primary-soft mt-1" style="font-variation-settings: 'FILL' 0;">volume_up</span>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface">Sound Effects</h3>
+<p class="font-body-sm text-body-sm text-on-surface-faint mt-xs">Atmospheric and event audio cues.</p>
+</div>
+</div>
+<!-- Switch (Host View Example) -->
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-surface-modal border-2 border-border-subtle appearance-none cursor-pointer" id="toggle_sfx" name="toggle_sfx" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-border-interactive cursor-pointer" for="toggle_sfx"></label>
+</div>
+</div>
+<!-- Setting Item: Anonymous Voting -->
+<div class="bg-surface-panel border border-border-subtle rounded p-md flex flex-col md:flex-row md:items-center justify-between gap-md group hover:border-border-strong transition-colors inset-highlight mb-xl">
+<div class="flex items-start gap-md">
+<span class="material-symbols-outlined text-primary-soft mt-1" style="font-variation-settings: 'FILL' 0;">lock_person</span>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface">Anonymous Voting</h3>
+<p class="font-body-sm text-body-sm text-on-surface-faint mt-xs">Hide voter identities until tallying.</p>
+</div>
+</div>
+<!-- Read-only Chip -->
+<div class="bg-surface-card border border-border-locked rounded px-md py-sm flex items-center justify-center ice-glow">
+<span class="font-label-md text-label-md text-primary-soft uppercase tracking-widest">OFF</span>
+</div>
+</div>
+</div>
+<!-- Sticky Footer -->
+<footer class="p-gutter border-t border-border-subtle bg-surface-modal inset-highlight mt-auto">
+<button class="w-full bg-surface-card border border-border-strong text-primary-soft font-label-lg text-label-lg rounded py-md px-xl flex items-center justify-center gap-sm hover:border-border-interactive hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary-container h-tap-target">
+<span class="material-symbols-outlined">close</span>
+                Close Settings
+            </button>
+</footer>
+</aside>
+</body></html>

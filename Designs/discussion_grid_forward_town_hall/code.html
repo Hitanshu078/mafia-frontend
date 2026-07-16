@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Mafia: The City - Day Discussion</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&amp;family=IBM+Plex+Mono:wght@600&amp;family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#00344c",
+                        "primary-deep": "#0077B6",
+                        "error": "#FFB4C2",
+                        "surface-tint": "#84cfff",
+                        "outline": "#87929b",
+                        "inverse-surface": "#dee3ea",
+                        "primary": "#88d0ff",
+                        "background": "#0e1419",
+                        "surface-panel": "#07111F",
+                        "neutral": "#F3F8FF",
+                        "border-locked": "#7DD3FC",
+                        "surface": "#02040A",
+                        "surface-modal": "#08131F",
+                        "primary-fixed": "#c7e7ff",
+                        "on-tertiary-container": "#860024",
+                        "on-surface-variant": "#bdc8d2",
+                        "warning": "#F59E0B",
+                        "border-strong": "#1E5278",
+                        "secondary-fixed-dim": "#b3c9e0",
+                        "surface-card": "#091827",
+                        "on-surface": "#F3F8FF",
+                        "primary-soft": "#7DD3FC",
+                        "mafia-deep": "#8F1230",
+                        "tertiary-container": "#ff8a92",
+                        "on-secondary-fixed": "#051d2f",
+                        "on-surface-secondary": "#A9BFD6",
+                        "secondary-container": "#364b5e",
+                        "primary-fixed-dim": "#84cfff",
+                        "surface-bright": "#343a3f",
+                        "secondary": "#b3c9e0",
+                        "tertiary-fixed": "#ffdada",
+                        "surface-container": "#1b2025",
+                        "on-tertiary": "#68001a",
+                        "on-error": "#690005",
+                        "on-background": "#dee3ea",
+                        "surface-container-low": "#171c21",
+                        "on-secondary": "#1d3245",
+                        "on-secondary-fixed-variant": "#34495c",
+                        "on-secondary-container": "#a5bbd2",
+                        "inverse-on-surface": "#2b3136",
+                        "ink": "#020617",
+                        "outline-variant": "#3d4850",
+                        "border-disabled": "#334155",
+                        "border-interactive": "#00B8FF",
+                        "inverse-primary": "#00658e",
+                        "surface-container-highest": "#30353b",
+                        "border-subtle": "#12304A",
+                        "surface-deep": "#00020A",
+                        "surface-variant": "#30353b",
+                        "on-surface-faint": "#647890",
+                        "surface-container-lowest": "#090f13",
+                        "on-primary-container": "#004563",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#920028",
+                        "surface-dim": "#0e1419",
+                        "tertiary": "#E11D48",
+                        "tertiary-fixed-dim": "#ffb3b6",
+                        "error-container": "#93000a",
+                        "surface-container-high": "#252b30",
+                        "mafia-crimson": "#E11D48",
+                        "on-primary-fixed-variant": "#004c6c",
+                        "primary-container": "#00b8ff",
+                        "on-tertiary-fixed": "#40000c",
+                        "surface-card-elevated": "#0D2236",
+                        "on-primary-fixed": "#001e2e",
+                        "surface-canvas": "#050914",
+                        "success": "#22C55E",
+                        "secondary-fixed": "#cfe5fd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "2xl": "48px",
+                        "tap-target": "44px",
+                        "4xl": "96px",
+                        "sm": "8px",
+                        "3xl": "64px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "page-mobile": "24px",
+                        "page-desktop": "48px",
+                        "none": "0px",
+                        "gutter": "16px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-hero": ["Barlow Condensed"],
+                        "label-lg": ["Inter"],
+                        "code-md": ["IBM Plex Mono"],
+                        "headline-md": ["Space Grotesk"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-sm": ["Space Grotesk"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Barlow Condensed"],
+                        "label-md": ["Inter"],
+                        "headline-display": ["Barlow Condensed"],
+                        "code-lg": ["IBM Plex Mono"]
+                    },
+                    "fontSize": {
+                        "headline-hero": ["60px", {"lineHeight": "0.95", "letterSpacing": "0.06em", "fontWeight": "800"}],
+                        "label-lg": ["18px", {"lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "code-md": ["18px", {"lineHeight": "1.1", "letterSpacing": "0.12em", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "1.1", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.45", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.2", "letterSpacing": "0em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.55", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.55", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "headline-lg": ["40px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "800"}],
+                        "label-md": ["14px", {"lineHeight": "1.1", "letterSpacing": "0.04em", "fontWeight": "600"}],
+                        "headline-display": ["88px", {"lineHeight": "0.95", "letterSpacing": "0.08em", "fontWeight": "800"}],
+                        "code-lg": ["32px", {"lineHeight": "1.0", "letterSpacing": "0.12em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .blue-glow { box-shadow: 0 0 12px rgba(0, 184, 255, 0.4); }
+        .ice-glow { box-shadow: 0 0 8px rgba(125, 211, 252, 0.3); }
+        .crimson-glow { box-shadow: 0 0 12px rgba(225, 29, 72, 0.4); }
+        .bg-noise { background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E"); }
+        .vignette { background: radial-gradient(circle at center, transparent 40%, rgba(2, 4, 10, 0.8) 100%); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen font-body-md antialiased overflow-x-hidden relative flex flex-col">
+<!-- Atmospheric Overlays -->
+<div class="fixed inset-0 pointer-events-none bg-noise z-0"></div>
+<div class="fixed inset-0 pointer-events-none vignette z-0"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 border-b border-border-subtle bg-surface-deep/80 backdrop-blur-md shadow-md shadow-mafia-deep/10 flex justify-between items-center px-gutter h-tap-target">
+<button class="text-on-surface-variant hover:bg-surface-card-elevated transition-colors active:scale-95 duration-150 ease-in-out p-2 flex items-center justify-center rounded">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu</span>
+</button>
+<h1 class="font-headline-lg text-headline-lg font-black text-mafia-crimson uppercase tracking-tighter">MAFIA: THE CITY</h1>
+<button class="text-on-surface-variant hover:bg-surface-card-elevated transition-colors active:scale-95 duration-150 ease-in-out p-2 flex items-center justify-center rounded">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-[calc(44px+24px)] pb-[calc(80px+24px)] px-gutter relative z-10 flex flex-col max-w-4xl mx-auto w-full">
+<!-- Discussion Header & Timer -->
+<section class="flex flex-col items-center mb-lg space-y-md">
+<div class="text-center">
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-wide uppercase">Day 1 — Discussion</h2>
+<p class="font-body-sm text-body-sm text-on-surface-secondary mt-xs">Analyze the evidence. Find the lie.</p>
+</div>
+<div class="bg-surface-card border border-mafia-crimson px-lg py-sm rounded-DEFAULT shadow-lg flex items-center space-x-md">
+<span class="material-symbols-outlined text-mafia-crimson animate-pulse">timer</span>
+<span class="font-code-lg text-code-lg text-mafia-crimson tracking-widest">00:14</span>
+</div>
+</section>
+<!-- Player Grid (Town Hall) -->
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-sm sm:gap-md">
+<!-- Player 1 (Active/Self) -->
+<div class="bg-surface-card border border-border-interactive rounded-DEFAULT p-sm flex flex-col items-center relative overflow-hidden blue-glow group">
+<div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-primary-soft to-transparent"></div>
+<div class="w-16 h-16 rounded-full bg-surface-deep border border-primary-soft mb-sm overflow-hidden relative">
+<img alt="Avatar" class="w-full h-full object-cover opacity-80" data-alt="A cinematic, high-contrast portrait of a rugged man in a dark trench coat standing under a harsh street lamp at night. Deep blue shadows obscure half his face, creating a moody, noir comic aesthetic. Electric blue rim lighting highlights his strong jawline against a pitch-black background. The scene feels tense and mysterious, perfectly fitting a neo-noir digital dossier style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ4OfhYAsG0MpZd58L4doR5wNpdok3z8acc0fZrwXyirHIZX9TYBpp1fDgMLdkKVE9kr0AtDBfugXZEKlRgVz8EJ6FY9mQzyRp57R05ing9IcYazfs9GJ-UwFvaBwFS4e4R8M9ouXDjMWTHKHQ6O_gpM5NSM5Ovws7Xde1VS8oEvTzAjNTD2kM75jaO8a8slAWSRr8-aeQv8ylXcDoeRI6h69CAy7_Y-cU_Xh7o6vGTTW6T-UdhTQnOiAffdX3T7_oVA3HvjArul0"/>
+</div>
+<span class="font-label-md text-label-md text-on-surface truncate w-full text-center">Jack M.</span>
+<span class="font-label-sm text-label-sm text-primary-soft mt-xs uppercase">You</span>
+</div>
+<!-- Player 2 (Normal) -->
+<div class="bg-surface-card border border-border-subtle rounded-DEFAULT p-sm flex flex-col items-center relative overflow-hidden transition-colors hover:border-outline-variant">
+<div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-surface-tint to-transparent opacity-30"></div>
+<div class="w-16 h-16 rounded-full bg-surface-deep border border-outline-variant mb-sm overflow-hidden relative grayscale opacity-70">
+<img alt="Avatar" class="w-full h-full object-cover" data-alt="A stylized noir portrait of a woman looking suspiciously to the side. Heavy ink-like shadows mask her eyes, with a faint, cool blue rim light isolating her silhouette. The background is a solid, featureless dark navy blue. The image evokes a tense, graphic novel interrogation scene." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCF2JDBGqjXOvkc3idDCd-KuwaYJJqXe9U01NH-vtizQA7cthCyGcldkjYiflj5FW2BqxSJMMU8FmErD98geeWiCjbk5IIVFnxWWIM2XwJg9C29XKJP2YHEsIfwgtGi4umm5D9urEJhtjdXBljP_EO66hqp9qtckSpIM-eVRIy0qO2fK4n6x_oHS76vS0m6eSkCjMM86Efa863E2Ny6ch7ivmNszZyTSPuaWm7Ub5q8kiFD4ZT6O_uJ4o3tJB3zMDMrQHiQEifSmOQ"/>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant truncate w-full text-center">Sarah_99</span>
+</div>
+<!-- Player 3 (Disconnected) -->
+<div class="bg-surface-card border border-border-disabled border-dashed rounded-DEFAULT p-sm flex flex-col items-center relative overflow-hidden opacity-45">
+<div class="w-16 h-16 rounded-full bg-surface-deep border border-border-disabled mb-sm overflow-hidden relative flex items-center justify-center">
+<span class="material-symbols-outlined text-outline-variant">wifi_off</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant truncate w-full text-center line-through">MikeyB</span>
+<span class="font-label-sm text-label-sm text-outline-variant mt-xs uppercase">Offline</span>
+</div>
+<!-- Player 4 (Dead Reveal) -->
+<div class="bg-surface-container-lowest border border-border-subtle rounded-DEFAULT p-sm flex flex-col items-center relative overflow-hidden opacity-60">
+<div class="absolute inset-0 bg-surface-canvas/50"></div>
+<div class="w-16 h-16 rounded-full bg-surface-deep border border-outline-variant mb-sm overflow-hidden relative grayscale">
+<img alt="Avatar" class="w-full h-full object-cover" data-alt="A stark, desaturated profile of an older man with glasses, looking downward in defeat. Deep shadows swallow the edges of the frame, leaving only a faint, cold grey highlight on his features. The aesthetic is grim and brutalist, representing a fallen character in a dark, atmospheric narrative." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoMq2pBQS9QGhoBX-rQGY8Et7b-pl4FQhqS7nRvKeVTY2d8GNiiSM6iYvUGmsrGj3iGYSS6-mfHy-8AvG8fA0F-GS5QcAGAVVSUROsiD8jyk1JUtuYU1tuAmyr0IWXNbnapw_LjZ_L-Lxf0Oz18QpmkEphLki06ZY781PPfxUxZvivCLQrqM9VShTlMI1G6YuufOuCFYf1EAebvPL3l7-6agWpR0JSVboKWMzgysFSY-yjCPSFj4DcVQ9ONn-c1piQV4E8RVcoBac"/>
+</div>
+<span class="font-label-md text-label-md text-on-surface-faint truncate w-full text-center">OldTimer</span>
+<div class="bg-surface-bright px-2 py-0.5 mt-xs border border-outline-variant rounded-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Villager</span>
+</div>
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<span class="material-symbols-outlined text-mafia-crimson/80" style="font-size: 48px; font-variation-settings: 'FILL' 0;">close</span>
+</div>
+</div>
+<!-- Player 5 (Normal) -->
+<div class="bg-surface-card border border-border-subtle rounded-DEFAULT p-sm flex flex-col items-center relative overflow-hidden transition-colors hover:border-outline-variant">
+<div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-surface-tint to-transparent opacity-30"></div>
+<div class="w-16 h-16 rounded-full bg-surface-deep border border-outline-variant mb-sm overflow-hidden relative grayscale opacity-70">
+<img alt="Avatar" class="w-full h-full object-cover" data-alt="A moody, high-contrast digital illustration of a young man with messy hair, wearing a dark hoodie. He is illuminated by a faint, icy blue glow from an unseen screen below him. The rest of the scene is engulfed in deep midnight blue and black tones, emphasizing a secretive, hacker-like persona." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTIsCMcbwgGX02qrBUTtgj_nPAFtOKX7LzCY5zQG8yFt3Gy-UYvZvhBGyu_JmLxMXGbAdE598uYLI2lLXu3tp2IjlfUzxdrKsI1qrTmXMEJVZVpsglh5eUkgRsEl0H2CBWdVKtdOFGMJPe4SM4VovZH67Z0-ZVb-jnMgKu91pkx3xnbmluzgDCVRClsKIAy7jq7WKRXZHoksaX-m8slELcVz2iePs-ww4qM9_R8J7Ryi0h0pzzZHmp7nukcKurL7G1nxDXflulq5Q"/>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant truncate w-full text-center">Leo_Z</span>
+</div>
+</div>
+</main>
+<!-- Sticky Host Bar -->
+<div class="fixed bottom-[80px] w-full px-gutter pb-sm z-40 max-w-4xl left-1/2 -translate-x-1/2">
+<div class="bg-surface-panel border border-border-strong rounded-lg p-sm shadow-[0_-8px_24px_rgba(0,0,0,0.8)] flex items-center justify-between backdrop-blur-sm">
+<div class="flex items-center space-x-sm">
+<span class="material-symbols-outlined text-primary-soft">admin_panel_settings</span>
+<span class="font-label-md text-label-md text-on-surface uppercase tracking-wide">Host Controls</span>
+</div>
+<button class="bg-surface-card border border-border-interactive text-on-surface font-label-md text-label-md uppercase px-lg py-2 rounded-DEFAULT flex items-center space-x-xs blue-glow hover:bg-surface-card-elevated active:scale-95 transition-all">
+<span class="material-symbols-outlined text-primary-soft text-sm" style="font-variation-settings: 'FILL' 1;">add</span>
+<span>30s</span>
+</button>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 border-t border-border-strong bg-surface-panel shadow-[0_-4px_12px_rgba(0,0,0,0.5)] flex justify-around items-center h-20 px-md pb-safe">
+<!-- Active Tab (Home/Town Hall implicitly active during day discussion) -->
+<a class="flex flex-col items-center justify-center text-primary-soft shadow-[0_0_15px_rgba(125,211,252,0.3)] bg-surface-card-elevated rounded-xl p-2 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm uppercase mt-1">Town</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-faint p-2 hover:text-on-surface hover:bg-surface-container transition-all active:scale-90 rounded-xl" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">group</span>
+<span class="font-label-sm text-label-sm uppercase mt-1">Roles</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-faint p-2 hover:text-on-surface hover:bg-surface-container transition-all active:scale-90 rounded-xl" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">history</span>
+<span class="font-label-sm text-label-sm uppercase mt-1">Log</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-faint p-2 hover:text-on-surface hover:bg-surface-container transition-all active:scale-90 rounded-xl" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">person</span>
+<span class="font-label-sm text-label-sm uppercase mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

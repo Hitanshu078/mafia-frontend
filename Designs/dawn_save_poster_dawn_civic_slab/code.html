@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dawn — Save</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;800&amp;family=IBM+Plex+Mono:wght@400;600&amp;family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#84cfff",
+                    "neutral": "#F3F8FF",
+                    "on-tertiary-fixed": "#40000c",
+                    "inverse-surface": "#dee3ea",
+                    "surface-bright": "#343a3f",
+                    "on-tertiary-container": "#860024",
+                    "tertiary-fixed": "#ffdada",
+                    "tertiary": "#E11D48",
+                    "error": "#FFB4C2",
+                    "on-secondary-fixed": "#051d2f",
+                    "error-container": "#93000a",
+                    "surface-card": "#091827",
+                    "warning": "#F59E0B",
+                    "surface-container-highest": "#30353b",
+                    "secondary": "#b3c9e0",
+                    "primary-container": "#00b8ff",
+                    "inverse-primary": "#00658e",
+                    "border-disabled": "#334155",
+                    "surface": "#02040A",
+                    "border-interactive": "#00B8FF",
+                    "border-locked": "#7DD3FC",
+                    "secondary-fixed": "#cfe5fd",
+                    "primary": "#88d0ff",
+                    "on-primary": "#00344c",
+                    "surface-tint": "#84cfff",
+                    "surface-container": "#1b2025",
+                    "on-primary-fixed-variant": "#004c6c",
+                    "success": "#22C55E",
+                    "on-surface": "#dee3ea",
+                    "surface-canvas": "#050914",
+                    "primary-soft": "#7DD3FC",
+                    "on-error": "#690005",
+                    "mafia-deep": "#8F1230",
+                    "on-surface-secondary": "#A9BFD6",
+                    "border-subtle": "#12304A",
+                    "surface-panel": "#07111F",
+                    "surface-dim": "#0e1419",
+                    "surface-modal": "#08131F",
+                    "on-secondary-container": "#a5bbd2",
+                    "on-tertiary": "#68001a",
+                    "on-background": "#dee3ea",
+                    "outline": "#87929b",
+                    "tertiary-container": "#ff8a92",
+                    "surface-deep": "#00020A",
+                    "ink": "#020617",
+                    "secondary-container": "#364b5e",
+                    "secondary-fixed-dim": "#b3c9e0",
+                    "primary-fixed": "#c7e7ff",
+                    "outline-variant": "#3d4850",
+                    "on-primary-container": "#004563",
+                    "surface-variant": "#30353b",
+                    "on-tertiary-fixed-variant": "#920028",
+                    "on-primary-fixed": "#001e2e",
+                    "inverse-on-surface": "#2b3136",
+                    "on-secondary-fixed-variant": "#34495c",
+                    "border-strong": "#1E5278",
+                    "background": "#0e1419",
+                    "tertiary-fixed-dim": "#ffb3b6",
+                    "on-secondary": "#1d3245",
+                    "surface-card-elevated": "#0D2236",
+                    "surface-container-low": "#171c21",
+                    "surface-container-high": "#252b30",
+                    "mafia-crimson": "#E11D48",
+                    "on-surface-faint": "#647890",
+                    "surface-container-lowest": "#090f13",
+                    "on-error-container": "#ffdad6",
+                    "on-surface-variant": "#bdc8d2",
+                    "primary-deep": "#0077B6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "2xl": "48px",
+                    "md": "16px",
+                    "page-desktop": "48px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "gutter": "16px",
+                    "page-mobile": "24px",
+                    "tap-target": "44px",
+                    "none": "0px",
+                    "4xl": "96px",
+                    "lg": "24px",
+                    "3xl": "64px"
+            },
+            "fontFamily": {
+                    "label-sm": [
+                            "Inter"
+                    ],
+                    "code-lg": [
+                            "IBM Plex Mono"
+                    ],
+                    "body-sm": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "headline-hero": [
+                            "Barlow Condensed"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "label-lg": [
+                            "Inter"
+                    ],
+                    "label-md": [
+                            "Inter"
+                    ],
+                    "code-md": [
+                            "IBM Plex Mono"
+                    ],
+                    "headline-sm": [
+                            "Space Grotesk"
+                    ],
+                    "headline-md": [
+                            "Space Grotesk"
+                    ],
+                    "headline-display": [
+                            "Barlow Condensed"
+                    ],
+                    "headline-lg": [
+                            "Barlow Condensed"
+                    ]
+            },
+            "fontSize": {
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "1.0",
+                                    "letterSpacing": "0.08em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "code-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.0",
+                                    "letterSpacing": "0.12em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-sm": [
+                            "14px",
+                            {
+                                    "lineHeight": "1.45",
+                                    "letterSpacing": "0em",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "1.55",
+                                    "letterSpacing": "0em",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-hero": [
+                            "60px",
+                            {
+                                    "lineHeight": "0.95",
+                                    "letterSpacing": "0.06em",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.55",
+                                    "letterSpacing": "0em",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "letterSpacing": "0.02em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "letterSpacing": "0.04em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "code-md": [
+                            "18px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "letterSpacing": "0.12em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-sm": [
+                            "24px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "0em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-md": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-display": [
+                            "88px",
+                            {
+                                    "lineHeight": "0.95",
+                                    "letterSpacing": "0.08em",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "headline-lg": [
+                            "40px",
+                            {
+                                    "lineHeight": "1.0",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "800"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        .blue-glow {
+            box-shadow: 0 0 15px rgba(0, 184, 255, 0.4);
+        }
+        .ice-glow {
+            box-shadow: 0 0 20px rgba(125, 211, 252, 0.3);
+        }
+        .inset-highlight {
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+        }
+        .bg-gradient-radial-bottom {
+            background: radial-gradient(circle at bottom, rgba(0, 184, 255, 0.15) 0%, rgba(5, 9, 20, 1) 60%);
+        }
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            z-index: 50;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-canvas text-on-surface min-h-screen flex flex-col font-body-md overflow-hidden relative selection:bg-primary-soft selection:text-ink">
+<div class="grain-overlay"></div>
+<!-- Reconnecting Banner (Hidden by default, shown for state demonstration) -->
+<div class="fixed top-0 left-0 w-full bg-warning text-ink font-label-sm text-label-sm py-2 px-4 flex justify-center items-center z-[100] border-b border-ink inset-highlight shadow-lg opacity-0 pointer-events-none transition-opacity">
+<span class="material-symbols-outlined mr-2 text-[16px]" style="font-variation-settings: 'FILL' 1;">wifi_off</span>
+        CONNECTION LOST • RETRYING...
+    </div>
+<!-- Background Layer: Solid blue-to-black gradient lift from bottom -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-card via-surface-canvas to-surface-deep z-0"></div>
+<div class="absolute inset-0 bg-gradient-radial-bottom opacity-80 z-0"></div>
+<!-- Main Canvas -->
+<main class="flex-1 flex flex-col justify-center items-center relative z-10 px-page-mobile md:px-page-desktop h-[884px] w-full max-w-7xl mx-auto">
+<!-- Opening State Beat (Visually suppressed but structurally present for narrative context) -->
+<div class="absolute top-1/4 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-0 pointer-events-none flex flex-col items-center">
+<h2 class="font-headline-sm text-headline-sm text-primary-soft tracking-[0.2em] uppercase text-center ice-glow px-4 py-2 rounded-sm border border-border-interactive/30">
+                The City Awakens
+            </h2>
+</div>
+<!-- Outcome State: Dominant Display Slab -->
+<div class="flex flex-col items-center justify-center w-full max-w-4xl mx-auto text-center relative mt-12 md:mt-24">
+<!-- Context Label -->
+<span class="font-code-md text-code-md text-primary-soft mb-8 tracking-widest uppercase opacity-80 relative">
+<span class="absolute -left-4 top-1/2 w-2 h-px bg-primary-soft"></span>
+                Dawn Report
+                <span class="absolute -right-4 top-1/2 w-2 h-px bg-primary-soft"></span>
+</span>
+<!-- The Typographic Slab -->
+<h1 class="font-headline-display text-headline-display md:text-[120px] lg:text-[140px] text-neutral leading-none uppercase drop-shadow-[0_10px_30px_rgba(0,184,255,0.15)] relative">
+<span class="block text-primary-soft text-opacity-20 absolute -top-8 left-1/2 transform -translate-x-1/2 text-2xl font-code-lg tracking-[0.5em] blur-sm select-none">SAFE</span>
+                The city<br/>
+                survived<br/>
+                the night.
+            </h1>
+<!-- Bottom Ice-Blue Light Source Effect for Typography -->
+<div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2 w-full h-32 bg-primary-soft/10 blur-[80px] rounded-full pointer-events-none"></div>
+<!-- Supporting Metric/Detail -->
+<div class="mt-16 flex flex-col items-center opacity-70">
+<p class="font-label-lg text-label-lg text-on-surface-secondary flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-soft" style="font-variation-settings: 'FILL' 1;">shield</span>
+                    NO CASUALTIES DETECTED
+                </p>
+<div class="h-8 border-l border-border-interactive/30 my-4"></div>
+<p class="font-code-md text-[14px] text-on-surface-faint tracking-widest">
+                    AWAITING NEXT CYCLE
+                </p>
+</div>
+</div>
+</main>
+<!-- Bottom Action Area (Sticky) -->
+<div class="fixed bottom-0 left-0 w-full px-page-mobile pb-8 pt-4 md:px-page-desktop z-20 bg-gradient-to-t from-surface-canvas via-surface-canvas/90 to-transparent">
+<div class="max-w-md mx-auto w-full">
+<button class="w-full h-tap-target bg-surface-card border border-border-interactive rounded-DEFAULT flex justify-center items-center font-label-lg text-label-lg text-primary uppercase tracking-widest relative overflow-hidden group hover:border-primary-soft transition-colors duration-300">
+<!-- Highlight line -->
+<div class="absolute top-0 left-0 w-full h-[1px] bg-primary-soft/50 group-hover:bg-primary-soft transition-colors"></div>
+<span class="relative z-10 flex items-center gap-2">
+                    Continue
+                    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</span>
+<!-- Subtle internal glow -->
+<div class="absolute inset-0 bg-primary-soft/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+</button>
+</div>
+</div>
+</body></html>

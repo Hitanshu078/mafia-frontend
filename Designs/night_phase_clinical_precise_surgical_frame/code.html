@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Doctor Night Phase - Clinical Frame</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;family=IBM+Plex+Mono:wght@600&amp;family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-soft": "#7DD3FC",
+                        "on-primary": "#00344c",
+                        "border-disabled": "#334155",
+                        "surface-container-low": "#171c21",
+                        "on-secondary-fixed": "#051d2f",
+                        "on-surface": "#dee3ea",
+                        "on-secondary-fixed-variant": "#34495c",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#ffb3b6",
+                        "on-tertiary": "#68001a",
+                        "inverse-on-surface": "#2b3136",
+                        "surface-card-elevated": "#0D2236",
+                        "surface-variant": "#30353b",
+                        "surface-dim": "#0e1419",
+                        "on-surface-secondary": "#A9BFD6",
+                        "on-secondary-container": "#a5bbd2",
+                        "secondary-fixed": "#cfe5fd",
+                        "secondary": "#b3c9e0",
+                        "border-locked": "#7DD3FC",
+                        "mafia-crimson": "#E11D48",
+                        "primary-fixed": "#c7e7ff",
+                        "border-strong": "#1E5278",
+                        "neutral": "#F3F8FF",
+                        "surface-modal": "#08131F",
+                        "primary-container": "#00b8ff",
+                        "tertiary-container": "#ff8a92",
+                        "inverse-surface": "#dee3ea",
+                        "surface-deep": "#00020A",
+                        "on-surface-variant": "#bdc8d2",
+                        "background": "#0e1419",
+                        "secondary-fixed-dim": "#b3c9e0",
+                        "on-tertiary-fixed-variant": "#920028",
+                        "surface-canvas": "#050914",
+                        "outline-variant": "#3d4850",
+                        "warning": "#F59E0B",
+                        "surface-card": "#091827",
+                        "on-surface-faint": "#647890",
+                        "on-tertiary-container": "#860024",
+                        "border-interactive": "#00B8FF",
+                        "surface": "#02040A",
+                        "on-secondary": "#1d3245",
+                        "border-subtle": "#12304A",
+                        "secondary-container": "#364b5e",
+                        "success": "#22C55E",
+                        "ink": "#020617",
+                        "primary-deep": "#0077B6",
+                        "primary": "#88d0ff",
+                        "surface-bright": "#343a3f",
+                        "primary-fixed-dim": "#84cfff",
+                        "on-primary-container": "#004563",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#E11D48",
+                        "surface-panel": "#07111F",
+                        "on-background": "#dee3ea",
+                        "mafia-deep": "#8F1230",
+                        "surface-container-lowest": "#090f13",
+                        "surface-tint": "#84cfff",
+                        "surface-container": "#1b2025",
+                        "on-primary-fixed": "#001e2e",
+                        "on-tertiary-fixed": "#40000c",
+                        "tertiary-fixed": "#ffdada",
+                        "surface-container-high": "#252b30",
+                        "error-container": "#93000a",
+                        "surface-container-highest": "#30353b",
+                        "on-primary-fixed-variant": "#004c6c",
+                        "inverse-primary": "#00658e",
+                        "outline": "#87929b",
+                        "error": "#FFB4C2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "page-desktop": "48px",
+                        "gutter": "16px",
+                        "none": "0px",
+                        "2xl": "48px",
+                        "tap-target": "44px",
+                        "lg": "24px",
+                        "3xl": "64px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "page-mobile": "24px",
+                        "4xl": "96px",
+                        "xl": "32px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Space Grotesk"],
+                        "headline-hero": ["Barlow Condensed"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "code-lg": ["IBM Plex Mono"],
+                        "code-md": ["IBM Plex Mono"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "headline-md": ["Space Grotesk"],
+                        "headline-lg": ["Barlow Condensed"],
+                        "headline-display": ["Barlow Condensed"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "1.1", "letterSpacing": "0.04em", "fontWeight": "600" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.2", "letterSpacing": "0em", "fontWeight": "700" }],
+                        "headline-hero": ["60px", { "lineHeight": "0.95", "letterSpacing": "0.06em", "fontWeight": "800" }],
+                        "body-sm": ["14px", { "lineHeight": "1.45", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.55", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "code-lg": ["32px", { "lineHeight": "1.0", "letterSpacing": "0.12em", "fontWeight": "600" }],
+                        "code-md": ["18px", { "lineHeight": "1.1", "letterSpacing": "0.12em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.08em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.55", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "label-lg": ["18px", { "lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "headline-md": ["32px", { "lineHeight": "1.1", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "800" }],
+                        "headline-display": ["88px", { "lineHeight": "0.95", "letterSpacing": "0.08em", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[radial-gradient(ellipse_at_top,_var(--tw-colors-surface-card-elevated),_var(--tw-colors-surface-deep))] text-on-surface antialiased min-h-screen flex flex-col relative pb-4xl">
+<!-- Atmospheric Overlay (Minimal Particles/Grain) -->
+<div class="pointer-events-none fixed inset-0 z-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMDIiLz4KPC9zdmc+')] opacity-20 mix-blend-overlay"></div>
+<!-- Task Header -->
+<header class="relative z-10 flex flex-col items-center justify-center pt-xl pb-md px-page-mobile border-b border-border-subtle bg-surface-canvas/80 backdrop-blur-md">
+<div class="font-label-sm text-label-sm text-primary mb-sm tracking-[0.1em]">NIGHT PHASE • PROTECTION</div>
+<!-- Mono Timer -->
+<div class="font-code-lg text-code-lg text-primary-soft bg-surface-panel border border-border-strong rounded-DEFAULT px-lg py-sm shadow-[0_0_20px_rgba(125,211,252,0.15)] flex items-center justify-center min-w-[140px]">
+            00:45
+        </div>
+<div class="font-body-sm text-body-sm text-on-surface-secondary mt-md max-w-sm text-center">
+            Select a target to shelter until dawn. Choose carefully.
+        </div>
+</header>
+<!-- Main Canvas / Dossier Grid -->
+<main class="relative z-10 flex-1 w-full max-w-5xl mx-auto p-page-mobile md:p-page-desktop">
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-md md:gap-lg">
+<!-- Card 1: Standard Player -->
+<button class="group relative flex flex-col bg-surface-card border border-border-subtle rounded-DEFAULT overflow-hidden transition-colors hover:border-border-strong text-left">
+<div class="absolute inset-x-0 top-0 h-px bg-surface-tint/10"></div>
+<div class="aspect-[3/4] relative bg-surface-dim overflow-hidden">
+<img class="w-full h-full object-cover mix-blend-luminosity opacity-70 group-hover:opacity-90 transition-opacity duration-300" data-alt="A moody, noir-inspired portrait of a male character looking off-camera in a dark, atmospheric setting. Cinematic rim lighting catches the edge of his jawline against a deep midnight blue background. The aesthetic is graphic novel-esque, utilizing high contrast, stark shadows, and a subtle film grain texture. The overall color palette relies on deep blacks and cold blues, reflecting a tense, investigative atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCS9EsOUrQkWp1A4pumNIIbOf3n14nMK_pq7gZ9YrOV64FQSrD8PI2oPj54xx4x7R45RfiZOI3ZG6gLk29Oqb0CT7hunqrgOPLYR7WbeFgZUlGB3FjzsMRnaM6zXMEd5ei5nJx1lq8s_Cs5uxYMTVTKmb0kVc4_7i5iX3MBk06-QN3GwmYubNMx3bp3xY8_9n1IoWgMIoZgN2EiXBGtZTiaPAf7N6oq7GwLPsbubre-4MUOyQfdPBKXKTG1Ltkj-4UQ2y3bUV_T1bE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-card via-surface-card/40 to-transparent"></div>
+</div>
+<div class="p-md flex flex-col relative z-10 -mt-xl">
+<span class="font-label-sm text-label-sm text-on-surface-faint mb-xs">FILE 01</span>
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Elias Vance</span>
+</div>
+</button>
+<!-- Card 2: Selected State (Surgical Cyan Rim) -->
+<div class="relative flex flex-col bg-surface-card border-2 border-border-interactive rounded-DEFAULT overflow-hidden transform -translate-y-2 shadow-[0_8px_30px_rgba(0,184,255,0.25)] z-20">
+<div class="absolute inset-x-0 top-0 h-px bg-primary-soft/50"></div>
+<!-- Surgical Corner Accents -->
+<div class="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-border-interactive z-30"></div>
+<div class="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-border-interactive z-30"></div>
+<!-- Clinical Indicator -->
+<div class="absolute top-sm right-sm text-border-interactive z-30 flex items-center justify-center w-8 h-8 bg-surface-deep/80 rounded-full border border-border-interactive backdrop-blur-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">add</span>
+</div>
+<div class="aspect-[3/4] relative bg-surface-dim overflow-hidden">
+<img class="w-full h-full object-cover mix-blend-luminosity opacity-100" data-alt="A striking, high-contrast portrait of a female character framed tightly within a dossier layout. She is illuminated by a sharp, electric blue rim light that cuts through the surrounding pitch-black shadows. The mood is clinical and tense, capturing a moment of intense scrutiny. The aesthetic perfectly matches a dark-mode, neo-noir graphic novel style, emphasizing sharp facial structures over soft lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIlK4oDXcl79RDSiQHCxXZL06J1093xR9t1gE-aDdlJY2tDwyMfANHbPSe_xGVPixlEpRsu8Wtne_o3Rv-_CYKmPoz6EecA9I5Mk6uBNHw_3Rk6WyD9Tv63Q3ZEIYQBz1Wz-ACDVxspsSfPa-rvh6PwladuoVdNLZWV6U4L1Usat-5FQTSC2SMl-FI4X4ihHjHnjCAyVIfzBKb1Fo33UtJ3gevtjtihbEyD0A8dAlBmgt0RcRV6rj-e619I2YYWcw7a0yQZTLPKPQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-card via-surface-card/20 to-transparent"></div>
+<!-- Scanline Overlay -->
+<div class="absolute inset-0 bg-[linear-gradient(transparent_50%,rgba(0,184,255,0.05)_50%)] bg-[length:100%_4px] pointer-events-none"></div>
+</div>
+<div class="p-md flex flex-col relative z-10 -mt-xl">
+<span class="font-label-sm text-label-sm text-primary mb-xs">FILE 02 • TARGET</span>
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Clara Reed</span>
+</div>
+</div>
+<!-- Card 3: Disabled State (Broken Border) -->
+<div class="relative flex flex-col bg-surface-card border-2 border-dashed border-border-disabled rounded-DEFAULT overflow-hidden opacity-45 cursor-not-allowed group">
+<div class="aspect-[3/4] relative bg-surface-dim overflow-hidden">
+<img class="w-full h-full object-cover mix-blend-luminosity opacity-40 grayscale" data-alt="A faded, low-contrast portrait of a male character meant to represent an unavailable or restricted target. The image is heavily desaturated, appearing almost monochrome against a stark, empty midnight background. Grain and subtle digital noise obscure fine details, creating a sense of distance and clinical detachment. The lighting is flat, completely lacking the dynamic rim lights seen on active targets." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1AsoK3lhp3_X9NzOU2ukwjO1kZVjsvVeZn1oKarSFBGV2rZ7lMYi8A5rCELQJ3NjYtrXbM4OuKYKtce-RRlSpvLLF9jVPmMn0aLKZEmw2gtaoeJYYkKMxa-ITdNdiBPw8KE2_WnfJ4IfEOqbLDN0vYT0bo3GW5vPZHM8NWJCY6dJkRxlBblj09W8dxeEIRj9Vmp93pt8sWFLTYuoOi8RlBLCNEDlZlyv3-tgrT5GaEQZGS42AhQf6phk66UWV5bbfVx2I3wgDMuQ"/>
+<div class="absolute inset-0 bg-surface-deep/40"></div>
+</div>
+<div class="p-md flex flex-col relative z-10 -mt-xl opacity-60">
+<span class="font-label-sm text-label-sm text-on-surface-faint mb-xs">FILE 03</span>
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Marcus Lin</span>
+</div>
+<!-- Persistent Tooltip for Disabled State -->
+<div class="absolute inset-0 flex items-center justify-center p-md bg-surface-deep/60 backdrop-blur-sm text-center">
+<div class="font-body-sm text-body-sm text-on-surface bg-surface-panel border border-border-disabled p-sm rounded-DEFAULT">
+                        You protected this player last night.
+                    </div>
+</div>
+</div>
+<!-- Card 4: Standard Player -->
+<button class="group relative flex flex-col bg-surface-card border border-border-subtle rounded-DEFAULT overflow-hidden transition-colors hover:border-border-strong text-left">
+<div class="absolute inset-x-0 top-0 h-px bg-surface-tint/10"></div>
+<div class="aspect-[3/4] relative bg-surface-dim overflow-hidden">
+<img class="w-full h-full object-cover mix-blend-luminosity opacity-70 group-hover:opacity-90 transition-opacity duration-300" data-alt="A shadowy, dramatic headshot of a female character positioned as a secondary dossier file. The subject is partially obscured by deep, inky shadows, with only half her face illuminated by a cold, diffused white light. The overall composition is tight and confined, enhancing the claustrophobic, high-stakes aesthetic of a midnight comic-noir universe. Texture is paramount, utilizing strong contrasts and muted secondary colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvh2-7x4peVWFpv1ixhhh2XlIdcVYsL2MVj6iflJZzdotapkR9TuzMZ4taPoI8lyuvEs_s3lvFv5YFgJ5unbvnLF-0y5O14na6b_NZCyvEO3jKjWdcxgL1NyyM8JZnjkVuysoEqY5rlHI6V6WCsXADme5-2d3w85NaPbkyQ6a-3jaD-mbSvy9thRC80L4WLzIG_muuaXH8BKjEBR2WEk9RgpVIFPTMcuLnRvpGGf9evPF-L8WI6wKWnlmvzvQxTokUv14XloDaSwg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-card via-surface-card/40 to-transparent"></div>
+</div>
+<div class="p-md flex flex-col relative z-10 -mt-xl">
+<span class="font-label-sm text-label-sm text-on-surface-faint mb-xs">FILE 04</span>
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Sarah Jenkins</span>
+</div>
+</button>
+</div>
+</main>
+<!-- Sticky Bottom CTAs (Task-focused suppression of main nav) -->
+<footer class="fixed bottom-0 left-0 w-full z-50 bg-surface-canvas/95 backdrop-blur-xl border-t border-border-subtle px-page-mobile py-md pb-safe flex items-center justify-center gap-md shadow-[0_-10px_40px_rgba(0,0,0,0.5)]">
+<div class="w-full max-w-xl flex gap-md">
+<button class="h-tap-target px-lg bg-surface-container-high border border-outline text-on-surface font-label-lg text-label-lg rounded-DEFAULT hover:bg-surface-variant transition-colors flex items-center justify-center">
+                CANCEL
+            </button>
+<button class="h-tap-target flex-1 bg-border-interactive text-ink font-label-lg text-label-lg rounded-DEFAULT shadow-[0_0_20px_rgba(0,184,255,0.3)] hover:brightness-110 transition-all flex items-center justify-center gap-sm">
+                CONFIRM PROTECTION
+            </button>
+</div>
+</footer>
+</body></html>

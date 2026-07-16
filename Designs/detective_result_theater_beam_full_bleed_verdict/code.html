@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Investigation Verdict - Mafia</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;family=IBM+Plex+Mono:wght@600&amp;family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#00344c",
+                    "secondary": "#b3c9e0",
+                    "primary-fixed": "#c7e7ff",
+                    "surface-container": "#1b2025",
+                    "surface-dim": "#0e1419",
+                    "outline": "#87929b",
+                    "primary-deep": "#0077B6",
+                    "surface-bright": "#343a3f",
+                    "tertiary": "#E11D48",
+                    "border-strong": "#1E5278",
+                    "on-primary-fixed": "#001e2e",
+                    "on-tertiary-container": "#860024",
+                    "tertiary-container": "#ff8a92",
+                    "mafia-deep": "#8F1230",
+                    "warning": "#F59E0B",
+                    "mafia-crimson": "#E11D48",
+                    "surface-deep": "#00020A",
+                    "on-primary-fixed-variant": "#004c6c",
+                    "primary-fixed-dim": "#84cfff",
+                    "border-interactive": "#00B8FF",
+                    "surface-variant": "#30353b",
+                    "outline-variant": "#3d4850",
+                    "border-locked": "#7DD3FC",
+                    "inverse-primary": "#00658e",
+                    "surface-card": "#091827",
+                    "on-surface-variant": "#bdc8d2",
+                    "inverse-surface": "#dee3ea",
+                    "secondary-fixed-dim": "#b3c9e0",
+                    "secondary-container": "#364b5e",
+                    "on-surface-secondary": "#A9BFD6",
+                    "surface-panel": "#07111F",
+                    "error-container": "#93000a",
+                    "border-disabled": "#334155",
+                    "on-secondary": "#1d3245",
+                    "background": "#0e1419",
+                    "border-subtle": "#12304A",
+                    "surface-tint": "#84cfff",
+                    "on-primary-container": "#004563",
+                    "primary-soft": "#7DD3FC",
+                    "on-surface": "#F3F8FF",
+                    "on-surface-faint": "#647890",
+                    "surface-container-highest": "#30353b",
+                    "surface-container-high": "#252b30",
+                    "on-secondary-fixed-variant": "#34495c",
+                    "inverse-on-surface": "#2b3136",
+                    "surface-modal": "#08131F",
+                    "primary-container": "#00b8ff",
+                    "on-error-container": "#ffdad6",
+                    "ink": "#020617",
+                    "surface-container-lowest": "#090f13",
+                    "on-background": "#dee3ea",
+                    "on-tertiary-fixed": "#40000c",
+                    "on-error": "#690005",
+                    "on-tertiary-fixed-variant": "#920028",
+                    "error": "#FFB4C2",
+                    "tertiary-fixed": "#ffdada",
+                    "on-secondary-fixed": "#051d2f",
+                    "tertiary-fixed-dim": "#ffb3b6",
+                    "surface-card-elevated": "#0D2236",
+                    "surface": "#02040A",
+                    "success": "#22C55E",
+                    "on-secondary-container": "#a5bbd2",
+                    "secondary-fixed": "#cfe5fd",
+                    "surface-container-low": "#171c21",
+                    "neutral": "#F3F8FF",
+                    "primary": "#88d0ff",
+                    "surface-canvas": "#050914",
+                    "on-tertiary": "#68001a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "2xl": "48px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "page-mobile": "24px",
+                    "sm": "8px",
+                    "none": "0px",
+                    "gutter": "16px",
+                    "tap-target": "44px",
+                    "page-desktop": "48px",
+                    "xl": "32px",
+                    "4xl": "96px",
+                    "3xl": "64px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter", "sans-serif"],
+                    "code-lg": ["IBM Plex Mono", "monospace"],
+                    "headline-md": ["Space Grotesk", "sans-serif"],
+                    "headline-display": ["Barlow Condensed", "sans-serif"],
+                    "headline-hero": ["Barlow Condensed", "sans-serif"],
+                    "body-sm": ["Inter", "sans-serif"],
+                    "headline-lg": ["Barlow Condensed", "sans-serif"],
+                    "label-sm": ["Inter", "sans-serif"],
+                    "label-md": ["Inter", "sans-serif"],
+                    "headline-sm": ["Space Grotesk", "sans-serif"],
+                    "body-md": ["Inter", "sans-serif"],
+                    "label-lg": ["Inter", "sans-serif"],
+                    "code-md": ["IBM Plex Mono", "monospace"]
+            }
+          }
+        }
+      }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .text-headline-display {
+                font-size: 88px;
+                line-height: 0.95;
+                letter-spacing: 0.08em;
+                font-weight: 800;
+            }
+            .text-headline-md {
+                font-size: 32px;
+                line-height: 1.1;
+                letter-spacing: -0.01em;
+                font-weight: 700;
+            }
+            .text-body-lg {
+                font-size: 18px;
+                line-height: 1.55;
+                letter-spacing: 0em;
+                font-weight: 400;
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-deep text-neutral min-h-screen font-body-lg antialiased selection:bg-mafia-crimson selection:text-white">
+<div class="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden">
+<!-- Minimal Back Navigation (Focused View) -->
+<header class="absolute top-0 left-0 w-full px-page-mobile py-4 flex items-center z-50">
+<button aria-label="Go back" class="h-tap-target w-tap-target flex items-center justify-center text-on-surface-variant hover:text-neutral transition-colors">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+</header>
+<!-- Cinematic Theater Beam Explosion Background -->
+<div class="absolute inset-0 z-0 pointer-events-none flex items-center justify-center">
+<!-- Central Crimson Burst -->
+<div class="w-[150vw] h-[150vw] md:w-[80vw] md:h-[80vw] bg-[radial-gradient(ellipse_at_center,theme(colors.mafia-crimson/0.25)_0%,theme(colors.surface-deep/0)_60%)] blur-3xl opacity-80 mix-blend-screen"></div>
+<!-- Noir Vignette Overlay -->
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,theme(colors.ink)_100%)] opacity-90"></div>
+<!-- Static Grain Effect Placeholder (simulated via CSS noise/opacity) -->
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMDUiLz4KPC9zdmc+')] opacity-20 mix-blend-overlay"></div>
+</div>
+<!-- Dossier Content Frame -->
+<main class="relative z-10 flex flex-col items-center w-full px-page-mobile pb-xl">
+<!-- Player Card - Mafia Reveal State -->
+<div class="relative w-64 h-80 md:w-72 md:h-96 rounded-DEFAULT border border-mafia-crimson shadow-[0_0_40px_theme(colors.mafia-crimson/0.4)] overflow-hidden mb-lg flex flex-col justify-end bg-surface-card-elevated group">
+<!-- 1px Inset Highlight (Metallic Edge) -->
+<div class="absolute top-0 left-0 right-0 h-[1px] bg-white/10 z-20"></div>
+<!-- Corner Notches (Mafia Motif) -->
+<div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-mafia-crimson z-20"></div>
+<div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-mafia-crimson z-20"></div>
+<div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-mafia-crimson z-20"></div>
+<div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-mafia-crimson z-20"></div>
+<!-- Player Portrait -->
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A cinematic, high-contrast portrait of a mysterious female character in a dark, graphic novel style. She is framed by sharp panel borders and illuminated by dramatic, harsh crimson rim lighting against a pitch-black background. The scene exudes a tense, dangerous Brutalist-Noir atmosphere with deep shadows and sophisticated tonal layering. Subtle vignette overlays, static grain, and glowing red accents emphasize her role as a secret agent or criminal in a high-stakes midnight setting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAXdxZLCBoYsSEqTY6NoxqF5V8gDL4E_9RrHALQSpm0Mi1OAFI2AKqxqZwLIi7zr2IlxvfA-za92PBqotRh5nOP2RHmU1KifWI9lnmUK6CSJkH1wDZElDULBMzsVlLD0SglxNnj17hqlDfRJ_SuZ1pxX9F0SFunXbBwmMdFIx_T0r9LR-BUngEWiLutKMzpxE4s-KQqG4IM71eihedgSij37HsHikpjgAQf3Q0uxCrldTbLPJ1WOQnvhq5N92TE2LWi4nrl9gY43vI');">
+</div>
+<!-- Gradient Mask for Text Readability -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-deep via-surface-deep/60 to-transparent z-10"></div>
+<!-- Player Name Label -->
+<div class="relative z-20 p-md text-center w-full">
+<div class="inline-flex items-center justify-center space-x-2 border-b border-mafia-crimson/30 pb-xs">
+<span class="material-symbols-outlined text-mafia-crimson text-sm" style="font-variation-settings: 'FILL' 1;">target</span>
+<h2 class="font-headline-md text-headline-md text-neutral tracking-widest uppercase shadow-black drop-shadow-md">Elena</h2>
+</div>
+</div>
+</div>
+<!-- Verdict Typographic Block -->
+<div class="flex flex-col items-center justify-center space-y-md text-center max-w-sm">
+<h1 class="font-headline-display text-headline-display text-mafia-crimson uppercase tracking-[0.08em] drop-shadow-[0_0_20px_theme(colors.mafia-crimson/0.8)] m-none p-none">MAFIA</h1>
+<div class="h-[1px] w-12 bg-mafia-crimson/50 mb-sm"></div>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-[280px]">
+                    This information is yours alone. Use it wisely.
+                </p>
+</div>
+</main>
+</div>
+</body></html>

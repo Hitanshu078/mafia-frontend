@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Doctor - Night Phase</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-soft": "#7DD3FC",
+                        "on-primary": "#00344c",
+                        "border-disabled": "#334155",
+                        "surface-container-low": "#171c21",
+                        "on-secondary-fixed": "#051d2f",
+                        "on-surface": "#dee3ea",
+                        "on-secondary-fixed-variant": "#34495c",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#ffb3b6",
+                        "on-tertiary": "#68001a",
+                        "inverse-on-surface": "#2b3136",
+                        "surface-card-elevated": "#0D2236",
+                        "surface-variant": "#30353b",
+                        "surface-dim": "#0e1419",
+                        "on-surface-secondary": "#A9BFD6",
+                        "on-secondary-container": "#a5bbd2",
+                        "secondary-fixed": "#cfe5fd",
+                        "secondary": "#b3c9e0",
+                        "border-locked": "#7DD3FC",
+                        "mafia-crimson": "#E11D48",
+                        "primary-fixed": "#c7e7ff",
+                        "border-strong": "#1E5278",
+                        "neutral": "#F3F8FF",
+                        "surface-modal": "#08131F",
+                        "primary-container": "#00b8ff",
+                        "tertiary-container": "#ff8a92",
+                        "inverse-surface": "#dee3ea",
+                        "surface-deep": "#00020A",
+                        "on-surface-variant": "#bdc8d2",
+                        "background": "#0e1419",
+                        "secondary-fixed-dim": "#b3c9e0",
+                        "on-tertiary-fixed-variant": "#920028",
+                        "surface-canvas": "#050914",
+                        "outline-variant": "#3d4850",
+                        "warning": "#F59E0B",
+                        "surface-card": "#091827",
+                        "on-surface-faint": "#647890",
+                        "on-tertiary-container": "#860024",
+                        "border-interactive": "#00B8FF",
+                        "surface": "#02040A",
+                        "on-secondary": "#1d3245",
+                        "border-subtle": "#12304A",
+                        "secondary-container": "#364b5e",
+                        "success": "#22C55E",
+                        "ink": "#020617",
+                        "primary-deep": "#0077B6",
+                        "primary": "#88d0ff",
+                        "surface-bright": "#343a3f",
+                        "primary-fixed-dim": "#84cfff",
+                        "on-primary-container": "#004563",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#E11D48",
+                        "surface-panel": "#07111F",
+                        "on-background": "#dee3ea",
+                        "mafia-deep": "#8F1230",
+                        "surface-container-lowest": "#090f13",
+                        "surface-tint": "#84cfff",
+                        "surface-container": "#1b2025",
+                        "on-primary-fixed": "#001e2e",
+                        "on-tertiary-fixed": "#40000c",
+                        "tertiary-fixed": "#ffdada",
+                        "surface-container-high": "#252b30",
+                        "error-container": "#93000a",
+                        "surface-container-highest": "#30353b",
+                        "on-primary-fixed-variant": "#004c6c",
+                        "inverse-primary": "#00658e",
+                        "outline": "#87929b",
+                        "error": "#FFB4C2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "page-desktop": "48px",
+                        "gutter": "16px",
+                        "none": "0px",
+                        "2xl": "48px",
+                        "tap-target": "44px",
+                        "lg": "24px",
+                        "3xl": "64px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "page-mobile": "24px",
+                        "4xl": "96px",
+                        "xl": "32px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Space Grotesk"],
+                        "headline-hero": ["Barlow Condensed"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "code-lg": ["IBM Plex Mono"],
+                        "code-md": ["IBM Plex Mono"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "headline-md": ["Space Grotesk"],
+                        "headline-lg": ["Barlow Condensed"],
+                        "headline-display": ["Barlow Condensed"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "1.1", "letterSpacing": "0.04em", "fontWeight": "600" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.2", "letterSpacing": "0em", "fontWeight": "700" }],
+                        "headline-hero": ["60px", { "lineHeight": "0.95", "letterSpacing": "0.06em", "fontWeight": "800" }],
+                        "body-sm": ["14px", { "lineHeight": "1.45", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.55", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "code-lg": ["32px", { "lineHeight": "1.0", "letterSpacing": "0.12em", "fontWeight": "600" }],
+                        "code-md": ["18px", { "lineHeight": "1.1", "letterSpacing": "0.12em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.08em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.55", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "label-lg": ["18px", { "lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "headline-md": ["32px", { "lineHeight": "1.1", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "800" }],
+                        "headline-display": ["88px", { "lineHeight": "0.95", "letterSpacing": "0.08em", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;family=IBM+Plex+Mono:wght@600&amp;family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        /* Custom Noir Effects */
+        .blue-glow { box-shadow: 0 0 15px rgba(0, 184, 255, 0.4); }
+        .ice-glow { box-shadow: 0 0 20px rgba(125, 211, 252, 0.5); }
+        .success-glow { box-shadow: 0 0 20px rgba(34, 197, 94, 0.4); }
+        
+        .bg-grain {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+        }
+        
+        .vignette {
+            background: radial-gradient(circle at center, transparent 30%, rgba(0,2,10,0.85) 100%);
+        }
+
+        .volumetric-cyan-wash {
+            background: radial-gradient(circle at top center, rgba(0, 184, 255, 0.15) 0%, transparent 60%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-deep text-on-surface antialiased min-h-screen flex flex-col relative overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- Atmosphere Layers -->
+<div class="fixed inset-0 pointer-events-none bg-grain z-0"></div>
+<div class="fixed inset-0 pointer-events-none vignette z-0"></div>
+<div class="fixed inset-0 pointer-events-none volumetric-cyan-wash z-0"></div>
+<!-- Top App Bar (Hidden Bottom NavBar context for focused phase) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-lg h-tap-target bg-surface-deep dark:bg-surface-deep border-b border-border-strong flat no shadows">
+<button aria-label="Go Back" class="w-10 h-10 flex items-center justify-center text-primary dark:text-primary-soft hover:text-primary-container transition-colors active:scale-95 duration-150 rounded-full">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<h1 class="font-headline-display text-headline-sm uppercase tracking-widest text-on-surface">ROLE ASSIGNMENT</h1>
+<div class="w-10"></div> <!-- Spacer for centering -->
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-page-mobile md:px-page-desktop pt-[calc(44px+24px)] pb-[calc(80px+32px)] relative z-10 flex flex-col">
+<!-- Timer & Phase Status -->
+<div class="flex flex-col items-center justify-center mb-xl w-full max-w-md mx-auto">
+<div class="inline-flex items-center gap-sm bg-surface-card-elevated border border-border-subtle rounded px-md py-sm mb-md">
+<span class="material-symbols-outlined text-primary-soft text-[18px]">bedtime</span>
+<span class="font-label-md text-label-md text-primary-soft tracking-wider uppercase">Night Phase</span>
+</div>
+<!-- Mono Timer -->
+<div class="font-code-lg text-code-lg text-on-surface bg-surface-panel border border-border-strong px-lg py-sm rounded-lg inset-highlight tracking-widest relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-[1px] bg-white/10"></div>
+                00:14
+            </div>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-lg text-center">Who will you protect?</h2>
+<p class="font-body-md text-body-md text-on-surface-faint text-center mt-sm max-w-sm">Select one player to save from the Mafia's attack tonight.</p>
+</div>
+<!-- Notification Toast - Protection Applied -->
+<div class="w-full max-w-md mx-auto mb-lg bg-surface-card border border-border-interactive rounded-lg p-md flex items-center gap-md blue-glow relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-border-interactive"></div>
+<div class="w-8 h-8 rounded-full bg-success/20 flex items-center justify-center border border-success/50">
+<span class="material-symbols-outlined text-success text-[18px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Protection applied.</p>
+<p class="font-body-sm text-body-sm text-on-surface-faint">Your target is safe for the night.</p>
+</div>
+</div>
+<!-- Dossier Grid - Submitted State -->
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-md md:gap-lg mb-2xl relative">
+<!-- Player 1: Dimmed -->
+<button class="opacity-30 relative group flex flex-col bg-surface-card border border-border-subtle rounded-lg overflow-hidden transition-all duration-300 pointer-events-none">
+<div class="absolute top-0 left-0 w-full h-[1px] bg-white/5 z-10"></div>
+<div class="aspect-square w-full relative bg-surface-panel border-b border-border-subtle/50">
+<img alt="A high-contrast cinematic portrait of a young woman with short hair, illuminated by moody, low-key lighting with subtle blue rim highlights. She wears a dark jacket, sitting in a dimly lit, gritty room that evokes a classic graphic novel dossier aesthetic. The atmosphere is tense and mysterious." class="w-full h-full object-cover grayscale mix-blend-luminosity opacity-60" data-alt="A high-contrast cinematic portrait of a young woman with short hair, illuminated by moody, low-key lighting with subtle blue rim highlights. She wears a dark jacket, sitting in a dimly lit, gritty room that evokes a classic graphic novel dossier aesthetic. The atmosphere is tense and mysterious." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMtu4k6vhyC7HZgAxZf7S0SuFzCcvG8920Ts2-SydKCnjnDz8ZqT-7uRNpnLHwaIneFGsSU-B98EmWT9PAjQmD_mENTPimdQ2kBDaHOLk7jraFxqp0_ojDnizG37K4f34y_UKHgAdnA8AUkRdfOYUjJN157PLxPu4Ch8bKzq9U7_cYksBRqLTRsc9aTt2D3xHfkG91uiYMCSAKwNT3Th8tip8RHrvmTLX7OO8FuPW_2lQcz523FNjqX4ykdt5XbFxWTRFtr-w4rXM"/>
+</div>
+<div class="p-sm flex justify-between items-center bg-surface-card">
+<span class="font-label-md text-label-md text-on-surface truncate">Alice W.</span>
+<span class="font-code-md text-code-md text-on-surface-faint text-[14px]">#01</span>
+</div>
+</button>
+<!-- Player 2: Confirmed Target (Protected) -->
+<div class="relative group flex flex-col bg-surface-card-elevated border-2 border-border-interactive rounded-lg overflow-hidden transition-all duration-300 transform scale-105 z-20 ice-glow">
+<div class="absolute top-0 left-0 w-full h-[1px] bg-white/20 z-10"></div>
+<!-- Confirmation Seal Overlay -->
+<div class="absolute inset-0 bg-surface-deep/40 z-20 flex items-center justify-center backdrop-blur-[2px]">
+<div class="w-16 h-16 rounded-full bg-surface-card-elevated border-2 border-success flex items-center justify-center success-glow transform rotate-[-15deg]">
+<span class="material-symbols-outlined text-success text-[32px]" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+</div>
+<div class="aspect-square w-full relative bg-surface-panel border-b border-border-interactive">
+<img alt="A cinematic, noir-style portrait of a man looking slightly downward, lit by a strong, cool blue light source from the side. Deep shadows obscure half his face, creating a dramatic, high-stakes atmosphere reminiscent of a detective thriller. The background is pure darkness." class="w-full h-full object-cover mix-blend-luminosity brightness-75 contrast-125" data-alt="A cinematic, noir-style portrait of a man looking slightly downward, lit by a strong, cool blue light source from the side. Deep shadows obscure half his face, creating a dramatic, high-stakes atmosphere reminiscent of a detective thriller. The background is pure darkness." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSQikm-7G-gJj_--qKNQ_r0v3-Q-bBkHwgARYe851zUq_0ai5-uyAg-tOHvtJnmdsi5C9Efz7VaU-11LG5WNe77XQsVNGxlIW3ElIVWhctsJYZ47_ZlYuGYjTHjF5Dh-CtsvyZj97nnAE0Thb0d45uPRGJML969kCnqjC8wD25ZmYTnMPGMvzGIJGoh3HigUX_VdgkFT87hKANtgWIiiMNc4awH_wtBAHPJosgK_zAIJUXkT7WKzv2gaSYnee4rgRybcatiBMwd7U"/>
+<!-- Cyan wash overlay for selected state -->
+<div class="absolute inset-0 bg-primary-soft/10 mix-blend-overlay"></div>
+</div>
+<div class="p-sm flex justify-between items-center bg-surface-card-elevated">
+<span class="font-label-md text-label-md text-primary-soft truncate">Bob M.</span>
+<span class="font-code-md text-code-md text-primary-soft text-[14px]">#02</span>
+</div>
+</div>
+<!-- Player 3: Dimmed -->
+<button class="opacity-30 relative group flex flex-col bg-surface-card border border-border-subtle rounded-lg overflow-hidden transition-all duration-300 pointer-events-none">
+<div class="absolute top-0 left-0 w-full h-[1px] bg-white/5 z-10"></div>
+<div class="aspect-square w-full relative bg-surface-panel border-b border-border-subtle/50">
+<img alt="A shadowy, low-light portrait of a person wearing round glasses, their face partially obscured by heavy vignette shadows. The lighting is harsh and angular, emphasizing a brutalist, raw aesthetic suitable for a suspect dossier. The overall tone is cold and unforgiving." class="w-full h-full object-cover grayscale mix-blend-luminosity opacity-60" data-alt="A shadowy, low-light portrait of a person wearing round glasses, their face partially obscured by heavy vignette shadows. The lighting is harsh and angular, emphasizing a brutalist, raw aesthetic suitable for a suspect dossier. The overall tone is cold and unforgiving." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA26avUajPm9Srw4aKFMruULWfPNBJmj6zRqs1kMEiim3jkvq-oRL8LIxBMzttJMwuhILtmyrkRaJY24zzmdnGXRyA9yH6JhYrpY1lC9Y07m4mdp8jAnJNXExK2WBJrSQ5B9HEkkcoeINMwKuIPBYvznw6brbONG56pvJzfCxEYkxtcPzAEA8mx0csL_llrjiOR0NkuLe0o8MSX-DJ6qjUad7Z-oCCl33to3nmwezNfHvM2JOCX2fxQDwGjk3f7ttuucF0EZ20D7pw"/>
+</div>
+<div class="p-sm flex justify-between items-center bg-surface-card">
+<span class="font-label-md text-label-md text-on-surface truncate">Charlie D.</span>
+<span class="font-code-md text-code-md text-on-surface-faint text-[14px]">#03</span>
+</div>
+</button>
+<!-- Player 4: Dimmed -->
+<button class="opacity-30 relative group flex flex-col bg-surface-card border border-border-subtle rounded-lg overflow-hidden transition-all duration-300 pointer-events-none hidden lg:flex">
+<div class="absolute top-0 left-0 w-full h-[1px] bg-white/5 z-10"></div>
+<div class="aspect-square w-full relative bg-surface-panel border-b border-border-subtle/50">
+<img alt="A tight close-up portrait of a woman looking intensely at the camera, set against a pitch-black background. Subtle, cool rim lighting catches the edge of her profile, giving the image a polished yet grim noir feel. The photo has a slightly grainy texture." class="w-full h-full object-cover grayscale mix-blend-luminosity opacity-60" data-alt="A tight close-up portrait of a woman looking intensely at the camera, set against a pitch-black background. Subtle, cool rim lighting catches the edge of her profile, giving the image a polished yet grim noir feel. The photo has a slightly grainy texture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8KNDBlmelfaSmByVlRN6CxccT6619Lu8F80xMvKDzRWLDUvUn2bsr7aQo8qG6DdyLwtllhZwhaUTJWgVomNqKr_ZlNPF_LigY9SlduY2Vb2xVBNwjnVIGILuTI89B0T4Eq99JfrALI_LFAood4jQGxgiRKwDY3MkqVIqciayB289qhSdua8c9BvIYQbjGsuFkbPI_5brW8-KmKK0aFr6r2j-fHKkYSPWaMWgiFdTG990kyeqggz9Utd5yBTUZUz4IYotJRfnmxhw"/>
+</div>
+<div class="p-sm flex justify-between items-center bg-surface-card">
+<span class="font-label-md text-label-md text-on-surface truncate">Diana K.</span>
+<span class="font-code-md text-code-md text-on-surface-faint text-[14px]">#04</span>
+</div>
+</button>
+</div>
+</main>
+<!-- Sticky Bottom CTA Area -->
+<div class="fixed bottom-0 left-0 w-full z-40 bg-surface-canvas/95 backdrop-blur-md border-t border-border-subtle p-page-mobile pb-safe">
+<div class="max-w-md mx-auto">
+<button class="w-full h-tap-target flex items-center justify-center bg-surface-variant text-on-surface-faint border border-border-disabled rounded font-label-lg text-label-lg uppercase tracking-wider opacity-60 cursor-not-allowed" disabled="">
+                CONFIRMED
+            </button>
+</div>
+</div>
+</body></html>

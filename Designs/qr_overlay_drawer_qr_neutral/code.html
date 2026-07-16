@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mafia - Invite Players QR Overlay</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;family=IBM+Plex+Mono:wght@600&amp;family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error": "#690005",
+                      "surface-canvas": "#050914",
+                      "on-primary-container": "#004563",
+                      "on-secondary-fixed-variant": "#34495c",
+                      "border-locked": "#7DD3FC",
+                      "error": "#FFB4C2",
+                      "tertiary-fixed": "#ffdada",
+                      "surface-container-lowest": "#090f13",
+                      "success": "#22C55E",
+                      "surface": "#02040A",
+                      "border-interactive": "#00B8FF",
+                      "on-primary": "#00344c",
+                      "on-secondary-container": "#a5bbd2",
+                      "on-surface": "#dee3ea",
+                      "on-surface-secondary": "#A9BFD6",
+                      "surface-container": "#1b2025",
+                      "on-background": "#dee3ea",
+                      "primary": "#88d0ff",
+                      "error-container": "#93000a",
+                      "outline": "#87929b",
+                      "on-primary-fixed": "#001e2e",
+                      "background": "#0e1419",
+                      "border-subtle": "#12304A",
+                      "primary-container": "#00b8ff",
+                      "surface-container-high": "#252b30",
+                      "inverse-primary": "#00658e",
+                      "inverse-on-surface": "#2b3136",
+                      "warning": "#F59E0B",
+                      "surface-variant": "#30353b",
+                      "on-tertiary-fixed": "#40000c",
+                      "secondary": "#b3c9e0",
+                      "mafia-deep": "#8F1230",
+                      "surface-dim": "#0e1419",
+                      "surface-card-elevated": "#0D2236",
+                      "tertiary-fixed-dim": "#ffb3b6",
+                      "primary-soft": "#7DD3FC",
+                      "on-primary-fixed-variant": "#004c6c",
+                      "secondary-fixed": "#cfe5fd",
+                      "surface-tint": "#84cfff",
+                      "on-tertiary": "#68001a",
+                      "on-surface-faint": "#647890",
+                      "surface-container-low": "#171c21",
+                      "on-tertiary-fixed-variant": "#920028",
+                      "tertiary": "#E11D48",
+                      "primary-fixed": "#c7e7ff",
+                      "on-secondary": "#1d3245",
+                      "neutral": "#F3F8FF",
+                      "surface-bright": "#343a3f",
+                      "outline-variant": "#3d4850",
+                      "primary-deep": "#0077B6",
+                      "surface-card": "#091827",
+                      "surface-panel": "#07111F",
+                      "surface-modal": "#08131F",
+                      "secondary-container": "#364b5e",
+                      "surface-container-highest": "#30353b",
+                      "secondary-fixed-dim": "#b3c9e0",
+                      "ink": "#020617",
+                      "border-disabled": "#334155",
+                      "on-error-container": "#ffdad6",
+                      "surface-deep": "#00020A",
+                      "on-tertiary-container": "#860024",
+                      "on-surface-variant": "#bdc8d2",
+                      "on-secondary-fixed": "#051d2f",
+                      "inverse-surface": "#dee3ea",
+                      "tertiary-container": "#ff8a92",
+                      "primary-fixed-dim": "#84cfff",
+                      "mafia-crimson": "#E11D48",
+                      "border-strong": "#1E5278"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "xl": "32px",
+                      "4xl": "96px",
+                      "tap-target": "44px",
+                      "none": "0px",
+                      "page-desktop": "48px",
+                      "md": "16px",
+                      "sm": "8px",
+                      "page-mobile": "24px",
+                      "xs": "4px",
+                      "2xl": "48px",
+                      "lg": "24px",
+                      "3xl": "64px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "label-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-hero": ["Barlow Condensed"],
+                      "headline-sm": ["Space Grotesk"],
+                      "headline-lg": ["Barlow Condensed"],
+                      "label-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "headline-display": ["Barlow Condensed"],
+                      "body-md": ["Inter"],
+                      "code-md": ["IBM Plex Mono"],
+                      "body-sm": ["Inter"],
+                      "headline-md": ["Space Grotesk"],
+                      "code-lg": ["IBM Plex Mono"]
+              },
+              "fontSize": {
+                      "label-md": ["14px", { "lineHeight": "1.1", "letterSpacing": "0.04em", "fontWeight": "600" }],
+                      "body-lg": ["18px", { "lineHeight": "1.55", "letterSpacing": "0em", "fontWeight": "400" }],
+                      "headline-hero": ["60px", { "lineHeight": "0.95", "letterSpacing": "0.06em", "fontWeight": "800" }],
+                      "headline-sm": ["24px", { "lineHeight": "1.2", "letterSpacing": "0em", "fontWeight": "700" }],
+                      "headline-lg": ["40px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "800" }],
+                      "label-lg": ["18px", { "lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                      "label-sm": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.08em", "fontWeight": "600" }],
+                      "headline-display": ["88px", { "lineHeight": "0.95", "letterSpacing": "0.08em", "fontWeight": "800" }],
+                      "body-md": ["16px", { "lineHeight": "1.55", "letterSpacing": "0em", "fontWeight": "400" }],
+                      "code-md": ["18px", { "lineHeight": "1.1", "letterSpacing": "0.12em", "fontWeight": "600" }],
+                      "body-sm": ["14px", { "lineHeight": "1.45", "letterSpacing": "0em", "fontWeight": "400" }],
+                      "headline-md": ["32px", { "lineHeight": "1.1", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                      "code-lg": ["32px", { "lineHeight": "1.0", "letterSpacing": "0.12em", "fontWeight": "600" }]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .blue-glow {
+            box-shadow: 0 0 15px rgba(0, 184, 255, 0.4);
+        }
+        .inset-highlight {
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-canvas min-h-screen flex items-center justify-center p-md">
+<!-- QR Overlay Drawer Structure (Stress-tested at 320px width for mobile baseline) -->
+<div class="bg-surface-modal w-full max-w-[320px] min-h-[568px] h-[884px] md:h-auto md:max-h-[800px] flex flex-col border border-border-strong rounded-xl overflow-hidden shadow-2xl relative">
+<!-- Header -->
+<header class="px-page-mobile py-lg border-b border-border-strong flex justify-between items-center inset-highlight bg-surface-modal shrink-0">
+<h1 class="font-headline-lg text-headline-lg text-on-surface uppercase tracking-widest">INVITE PLAYERS</h1>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors flex items-center justify-center w-tap-target h-tap-target rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">close</span>
+</button>
+</header>
+<!-- Content Area -->
+<main class="flex-1 overflow-y-auto p-page-mobile flex flex-col items-center justify-center gap-xl bg-surface-modal">
+<!-- Dossier-style QR Card -->
+<div class="bg-surface-card-elevated border border-border-subtle p-md rounded-xl shadow-lg w-full max-w-[260px] flex flex-col items-center gap-md inset-highlight">
+<div class="w-full aspect-square bg-neutral rounded-lg flex items-center justify-center p-sm">
+<!-- High contrast placeholder for QR Code -->
+<div class="w-full h-full bg-ink flex items-center justify-center rounded-sm">
+<span class="text-neutral font-code-md text-code-md opacity-50">QR_DATA</span>
+</div>
+</div>
+</div>
+<!-- Room Code Fallback -->
+<div class="flex flex-col items-center gap-sm text-center">
+<span class="font-label-md text-label-md text-on-surface-faint uppercase">Room Code</span>
+<div class="bg-surface-panel border border-border-interactive px-xl py-sm rounded-lg inset-highlight blue-glow flex items-center gap-sm cursor-pointer active:scale-95 transition-transform min-h-tap-target">
+<span class="font-code-lg text-code-lg text-primary-container tracking-[0.2em]">X79Q0</span>
+<span class="material-symbols-outlined text-primary-container text-[20px]" style="font-variation-settings: 'FILL' 0;">content_copy</span>
+</div>
+</div>
+</main>
+<!-- Footer Control -->
+<footer class="p-page-mobile bg-surface-modal border-t border-border-strong shrink-0">
+<button class="w-full h-tap-target bg-surface-panel border border-border-interactive text-primary-container font-label-lg text-label-lg rounded-DEFAULT flex items-center justify-center hover:bg-surface-card-elevated transition-colors uppercase tracking-widest inset-highlight">
+                CLOSE
+            </button>
+</footer>
+</div>
+</body></html>
