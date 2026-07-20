@@ -2,8 +2,7 @@ import type { Player, RoomSettings } from '@mafia/types';
 
 export const mockSettings: RoomSettings = {
   discussionTimer: 150,
-  voteTimer: 10,
-  nightTimer: 10,
+  voteTimer: 15,
   roleRevealOnDeath: true,
   allowHostExtension: true,
   soundEffects: false,

@@ -1,4 +1,5 @@
 
+import * as React from "react"
 import type { GameOverPayload } from "@mafia/types"
 import { Header } from "@/components/ui/header"
 import { Crown, RefreshCcw, LogOut } from "lucide-react"
@@ -6,7 +7,8 @@ import { Button } from "@/components/ui/button"
 import { useGameStore } from "@/game/gameStore"
 import { useNavigate } from "react-router-dom"
 import { socketClient } from "@/net/socketClient"
-import { Confetti } from "@/components/magicui/confetti"
+import { Confetti, type ConfettiRef } from "@/components/magicui/confetti"
+import { playerAvatarUrl } from "@/lib/avatar"
 
 export interface GameOverProps {
   devPayload?: GameOverPayload
@@ -34,6 +36,29 @@ export default function GameOver({ devPayload }: GameOverProps) {
     .filter(([_, role]) => role === 'mafia')
     .map(([id]) => players.find(p => p.id === id)?.name || "Unknown Player")
 
+  const confettiRef = React.useRef<ConfettiRef>(null)
+
+  React.useEffect(() => {
+    if (isMafiaWin) return
+
+    // A handful of small, randomly-timed bursts over ~4s reads as a calm
+    // celebration rather than a single particle-cannon dump.
+    const burstCount = 5 + Math.floor(Math.random() * 2)
+    const timers: ReturnType<typeof setTimeout>[] = []
+    for (let i = 0; i < burstCount; i++) {
+      const delay = i * 650 + Math.random() * 350
+      timers.push(setTimeout(() => {
+        confettiRef.current?.fire({
+          particleCount: 18 + Math.floor(Math.random() * 14),
+          spread: 55 + Math.random() * 45,
+          startVelocity: 22 + Math.random() * 12,
+          origin: { x: 0.2 + Math.random() * 0.6, y: 0.15 + Math.random() * 0.2 },
+        })
+      }, delay))
+    }
+    return () => timers.forEach(clearTimeout)
+  }, [isMafiaWin])
+
   return (
     <div className="flex flex-col h-[100dvh] bg-surface-canvas text-on-surface relative overflow-hidden">
       {isMafiaWin && (
@@ -41,7 +66,8 @@ export default function GameOver({ devPayload }: GameOverProps) {
       )}
       {!isMafiaWin && (
         <Confetti
-          options={{ particleCount: 150, spread: 90, origin: { y: 0.3 } }}
+          ref={confettiRef}
+          manualstart
           className="absolute inset-0 z-[999] pointer-events-none w-full h-full"
         />
       )}
@@ -94,10 +120,12 @@ export default function GameOver({ devPayload }: GameOverProps) {
               <h3 className="font-headline-sm text-headline-sm text-primary uppercase mb-sm border-b border-border-subtle pb-xs">Leaderboard</h3>
               <ol className="text-body-md text-on-surface text-left space-y-xs">
                 {payload.leaderboard.map((str, i) => {
-                  const name = players.find(p => p.id === str)?.name || str
+                  const player = players.find(p => p.id === str)
+                  const name = player?.name || str
                   return (
-                    <li key={str} className="flex gap-md">
+                    <li key={str} className="flex items-center gap-md">
                       <span className="text-on-surface-faint w-4">{i + 1}.</span>
+                      {player && <img src={playerAvatarUrl(player.avatarId)} alt="" className="w-6 h-6 rounded-full" />}
                       <span>{name}</span>
                     </li>
                   )

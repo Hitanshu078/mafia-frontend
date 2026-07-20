@@ -21,8 +21,8 @@ export function Countdown({ secondsLeft, onCancel }: CountdownProps) {
 
   return (
     <div className="relative w-full h-full bg-surface-deep overflow-hidden flex flex-col items-center justify-center font-body-md">
-      <Header 
-        className="fixed bg-surface-deep/80 backdrop-blur-md shadow-md shadow-mafia-deep/10"
+      <Header
+        className="fixed top-0 bg-surface-deep/80 backdrop-blur-md shadow-md shadow-mafia-deep/10"
         left={<button className="text-on-surface-secondary min-w-tap-target min-h-tap-target p-sm rounded flex items-center justify-center hover:bg-surface-card-elevated transition-colors"><Menu className="w-6 h-6" /></button>}
         right={<button className="text-on-surface-secondary min-w-tap-target min-h-tap-target p-sm rounded flex items-center justify-center hover:bg-surface-card-elevated transition-colors"><Settings className="w-6 h-6" /></button>}
       />

@@ -3,8 +3,9 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 import type { Player } from "@mafia/types"
 import { Badge } from "@/components/ui/badge"
-import { User, UserPlus } from "lucide-react"
-import { BorderBeam } from "@/components/magicui/border-beam"
+import { User, UserPlus, Check } from "lucide-react"
+import { PulseRing } from "@/components/ui/pulse-ring"
+import { playerAvatarUrl } from "@/lib/avatar"
 
 const playerCardVariants = cva(
   "rounded-md border p-md flex flex-col items-center justify-center relative transition-colors",
@@ -107,8 +108,16 @@ const PlayerCard = React.forwardRef<HTMLDivElement, PlayerCardProps>(
               : "border-border-subtle text-on-surface-faint"
           )}
         >
-          {/* Avatar Placeholder based on avatarId */}
-          <User className="w-8 h-8" />
+          {player.avatarId ? (
+            <img
+              src={playerAvatarUrl(player.avatarId)}
+              alt=""
+              className="w-full h-full"
+              draggable={false}
+            />
+          ) : (
+            <User className="w-8 h-8" />
+          )}
         </div>
         <span
           className={cn(
@@ -132,14 +141,26 @@ const PlayerCard = React.forwardRef<HTMLDivElement, PlayerCardProps>(
             Eliminated
           </span>
         )}
-        {(actualVariant === "selected" || actualVariant === "danger") && (
-          <BorderBeam 
-            size={120} 
-            duration={8} 
-            borderWidth={2}
-            colorFrom={actualVariant === "selected" ? "var(--color-primary)" : "var(--color-mafia-crimson)"}
-            colorTo={actualVariant === "selected" ? "var(--color-primary-soft)" : "var(--color-mafia-glow)"}
-          />
+        {(actualVariant === "selected" || actualVariant === "danger" || actualVariant === "confirmed" || actualVariant === "doctor-confirmed") && (
+          <>
+            <PulseRing
+              color={
+                actualVariant === "danger"
+                  ? "var(--color-mafia-crimson)"
+                  : actualVariant === "doctor-confirmed"
+                  ? "var(--color-success)"
+                  : "var(--color-primary)"
+              }
+            />
+            <div
+              className={cn(
+                "absolute top-xs right-xs w-5 h-5 rounded-full flex items-center justify-center shadow-md z-10",
+                actualVariant === "danger" ? "bg-mafia-crimson" : actualVariant === "doctor-confirmed" ? "bg-success" : "bg-primary"
+              )}
+            >
+              <Check className="w-3 h-3 text-on-primary" strokeWidth={3} />
+            </div>
+          </>
         )}
       </div>
     )

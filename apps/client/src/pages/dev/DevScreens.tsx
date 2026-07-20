@@ -105,9 +105,9 @@ function DevRouter({ fixtureName }: { fixtureName: string | null }) {
     const isSyndicate2 = fixtureName.includes('2 Mafia')
     const isSyndicate3 = fixtureName.includes('3 Mafia')
     
-    let allies: string[] = []
-    if (isSyndicate2) allies = ['DON VITO']
-    if (isSyndicate3) allies = ['DON VITO', 'LUCA BRASI']
+    let allies: { id: string; name: string; avatarId: number }[] = []
+    if (isSyndicate2) allies = [{ id: 'don-vito', name: 'DON VITO', avatarId: 4 }]
+    if (isSyndicate3) allies = [{ id: 'don-vito', name: 'DON VITO', avatarId: 4 }, { id: 'luca-brasi', name: 'LUCA BRASI', avatarId: 7 }]
     
     return <RoleReveal role={role} isAcknowledged={ack} allies={allies} />
   }

@@ -1,7 +1,9 @@
 import * as React from "react"
 import { useNavigate } from "react-router-dom"
+import { AnimatePresence, motion } from "motion/react"
 import { useGameStore } from "@/game/gameStore"
 import { socketClient } from "@/net/socketClient"
+import { motionBase } from "@/styles/motion"
 import HotRoom from "@/pages/HotRoom"
 import { Countdown } from "@/pages/Countdown"
 import { RoleReveal } from "@/pages/RoleReveal"
@@ -41,55 +43,75 @@ export default function GameRoute() {
 
   const myPlayer = players.find((p) => p.id === myPlayerId)
   const isDead = myPlayer ? !myPlayer.isAlive : false
+  const showSpectator = isDead && SPECTATOR_PHASES.has(phase)
 
-  if (isDead && SPECTATOR_PHASES.has(phase)) {
-    return <Spectator />
+  function renderPhase(): React.ReactNode {
+    if (showSpectator) return <Spectator />
+
+    switch (phase) {
+      case "lobby":
+        return <HotRoom />
+
+      case "countdown":
+        return (
+          <Countdown
+            secondsLeft={countdownSeconds ?? 0}
+            onCancel={() => socketClient.emit("game:cancel_start")}
+          />
+        )
+
+      case "role_reveal":
+        return (
+          <RoleReveal
+            role={myRole ?? "villager"}
+            allies={(myAllies ?? []).map((a) => ({
+              id: a.id,
+              name: a.name,
+              avatarId: players.find((p) => p.id === a.id)?.avatarId ?? 1,
+            }))}
+            isAcknowledged={acked}
+            onAcknowledge={() => {
+              setAcked(true)
+              socketClient.emit("game:acknowledge_role")
+            }}
+          />
+        )
+
+      case "night":
+        return <Night />
+
+      case "dawn":
+        return <Dawn />
+
+      case "discussion":
+        return <Discussion />
+
+      case "voting":
+        return <Voting />
+
+      case "vote_results":
+        return <VoteResults />
+
+      case "game_over":
+        return <GameOver />
+
+      default:
+        return null
+    }
   }
 
-  switch (phase) {
-    case "lobby":
-      return <HotRoom />
-
-    case "countdown":
-      return (
-        <Countdown
-          secondsLeft={countdownSeconds ?? 0}
-          onCancel={() => socketClient.emit("game:cancel_start")}
-        />
-      )
-
-    case "role_reveal":
-      return (
-        <RoleReveal
-          role={myRole ?? "villager"}
-          allies={(myAllies ?? []).map((a) => a.name)}
-          isAcknowledged={acked}
-          onAcknowledge={() => {
-            setAcked(true)
-            socketClient.emit("game:acknowledge_role")
-          }}
-        />
-      )
-
-    case "night":
-      return <Night />
-
-    case "dawn":
-      return <Dawn />
-
-    case "discussion":
-      return <Discussion />
-
-    case "voting":
-      return <Voting />
-
-    case "vote_results":
-      return <VoteResults />
-
-    case "game_over":
-      return <GameOver />
-
-    default:
-      return null
-  }
+  return (
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={`${phase}-${showSpectator}`}
+        initial={{ opacity: 0, scale: 0.98, filter: "blur(6px)" }}
+        animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+        exit={{ opacity: 0, scale: 1.02, filter: "blur(6px)" }}
+        transition={{ duration: motionBase / 1000, ease: "easeInOut" }}
+        className="w-full min-h-[100dvh]"
+      >
+        {renderPhase()}
+      </motion.div>
+    </AnimatePresence>
+  )
 }

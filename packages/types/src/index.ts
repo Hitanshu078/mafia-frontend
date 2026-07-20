@@ -14,11 +14,12 @@ export const MIN_PLAYERS = 5;
 export const MAX_PLAYERS = 15;
 
 export const DEFAULT_DISCUSSION_TIMER = 150;
-export const DISCUSSION_TIMER_OPTIONS = [60, 120, 150, 180, 240, 300];
-export const DEFAULT_VOTE_TIMER = 10;
-export const VOTE_TIMER_OPTIONS = [10, 15, 20, 30];
-export const DEFAULT_NIGHT_TIMER = 10;
-export const NIGHT_TIMER_OPTIONS = [10, 15, 20, 30];
+export const DEFAULT_VOTE_TIMER = 15;
+export const TIMER_STEP_SECONDS = 15;
+export const DISCUSSION_TIMER_MIN_SECONDS = 15;
+export const DISCUSSION_TIMER_MAX_SECONDS = 300;
+export const VOTE_TIMER_MIN_SECONDS = 15;
+export const VOTE_TIMER_MAX_SECONDS = 30;
 
 export const RoleSchema = z.enum(['villager', 'mafia', 'doctor', 'detective']);
 export type Role = z.infer<typeof RoleSchema>;
@@ -69,7 +70,6 @@ export type Player = z.infer<typeof PlayerSchema>;
 export const RoomSettingsSchema = z.object({
   discussionTimer: z.number(),
   voteTimer: z.number(),
-  nightTimer: z.number(),
   roleRevealOnDeath: z.boolean(),
   allowHostExtension: z.boolean(),
   soundEffects: z.boolean()

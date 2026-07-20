@@ -4,9 +4,11 @@ import { NumberTicker } from "@/components/magicui/number-ticker"
 import { PlayerCard } from "@/components/ui/player-card"
 import { Header } from "@/components/ui/header"
 import { Button } from "@/components/ui/button"
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
+import { AlertTriangle } from "lucide-react"
 import { socketClient } from "@/net/socketClient"
 import { formatCountdown } from "@/lib/time"
+import { useTimerSound } from "@/hooks/use-timer-sound"
+import { playSound } from "@/lib/sounds"
 
 export interface VotingProps {
   devTimer?: string
@@ -19,23 +21,48 @@ export default function Voting({ devTimer, devVotesIn, devTotalVoters }: VotingP
   const myPlayer = players.find(p => p.id === myPlayerId)
   const isDead = myPlayer ? !myPlayer.isAlive : false
 
+  // The player currently being voted for, or null (undecided / abstaining).
+  // This is intentionally freely changeable right up until the round
+  // resolves — every change is sent to the server immediately, and the
+  // server always keeps whichever choice arrived last.
   const [selectedId, setSelectedId] = React.useState<string | null>(null)
-  const [confirmId, setConfirmId] = React.useState<string | null>(null)
-  const [hasVoted, setHasVoted] = React.useState(false)
+
+  useTimerSound(timerExpiresAt, localTimeMs)
 
   React.useEffect(() => {
     // Reset local vote state at the start of every voting round.
     setSelectedId(null)
-    setHasVoted(false)
   }, [timerExpiresAt])
 
   const displayTimer = devTimer || formatCountdown(timerExpiresAt, localTimeMs)
   const votesIn = devVotesIn !== undefined ? devVotesIn : (voteCount?.votesIn ?? 0)
   const totalVoters = devTotalVoters !== undefined ? devTotalVoters : (voteCount?.totalVoters ?? players.filter(p => p.isAlive).length)
 
+  const selectedPlayer = players.find(p => p.id === selectedId)
+
+  const handleSelect = (targetId: string) => {
+    if (isDead) return
+    // Functional update keyed off the toggle itself (not a stale closure over
+    // `selectedId`) so rapid clicks can't race each other: click the
+    // currently-selected player again to deselect/retract, click any other
+    // alive player to switch to them instantly.
+    setSelectedId((prev) => {
+      const next = prev === targetId ? null : targetId
+      socketClient.emit('game:vote', { targetId: next })
+      if (next !== null) playSound('voteCast')
+      return next
+    })
+  }
+
+  const handleAbstain = () => {
+    if (isDead) return
+    setSelectedId(null)
+    socketClient.emit('game:vote', { targetId: null })
+  }
+
   return (
     <div className="relative w-full h-full min-h-[100dvh] bg-surface flex flex-col">
-      <Header  
+      <Header
         className="sticky top-0"
         left={<span className="font-code-md text-code-md text-on-surface-faint">VOTING</span>}
         center={
@@ -46,38 +73,42 @@ export default function Voting({ devTimer, devVotesIn, devTotalVoters }: VotingP
       />
 
       <main className="flex-1 px-gutter pt-lg pb-xl overflow-y-auto max-w-full w-full mx-auto">
-        <div className="flex flex-col items-center mb-xl gap-sm text-center">
+        <div className="flex flex-col items-center mb-md gap-sm text-center">
           <h1 className="font-headline-md text-headline-md uppercase text-on-surface tracking-wide">
             Cast Your Vote
           </h1>
           <p className="font-code-md text-code-md text-primary-soft uppercase tracking-widest flex items-center justify-center gap-xs">
             <NumberTicker value={votesIn} /> / {totalVoters} Votes Cast
           </p>
+          {!isDead && (
+            <p className="font-body-sm text-body-sm text-on-surface-faint">
+              {selectedPlayer ? <>Voting to eliminate <span className="text-on-surface">{selectedPlayer.name}</span> — tap again to change.</> : "No vote cast yet — tap a player to vote."}
+            </p>
+          )}
         </div>
+
+        {!isDead && (
+          <div className="flex items-start gap-sm bg-surface-panel border border-warning/40 rounded-md px-md py-sm mb-lg max-w-md mx-auto">
+            <AlertTriangle className="w-4 h-4 text-warning shrink-0 mt-[2px]" />
+            <p className="font-body-sm text-body-sm text-warning">
+              If you do not cast your vote before the timer ends, your vote will automatically be counted as Abstain.
+            </p>
+          </div>
+        )}
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-sm mb-4xl">
           {players.map((p) => {
-            // Neutral styling except for the selected state
             const isSelected = p.id === selectedId
-            // A player who is voted for just shows as selected, or maybe confirmed
-            let variant: "default" | "selected" | "confirmed" | "disabled" = "default"
-            if (!p.isAlive) {
-              variant = "disabled"
-            } else if (hasVoted && isSelected) {
-              variant = "confirmed"
-            } else if (isSelected) {
-              variant = "selected"
-            }
-            
+            const variant: "default" | "confirmed" | "disabled" = !p.isAlive ? "disabled" : isSelected ? "confirmed" : "default"
+
             return (
-              <PlayerCard 
-                key={p.id} 
-                player={p} 
+              <PlayerCard
+                key={p.id}
+                player={p}
                 variant={variant}
+                className={p.isAlive && !isDead ? "cursor-pointer" : ""}
                 onClick={() => {
-                  if (p.isAlive && !hasVoted && !isDead) {
-                    setConfirmId(p.id)
-                  }
+                  if (p.isAlive) handleSelect(p.id)
                 }}
               />
             )
@@ -85,53 +116,15 @@ export default function Voting({ devTimer, devVotesIn, devTotalVoters }: VotingP
         </div>
       </main>
 
-      {!hasVoted && !isDead && (
-        <div className="fixed bottom-0 left-0 w-full p-gutter bg-surface border-t border-border-subtle pb-[max(16px,env(safe-area-inset-bottom))] z-50">
-          <div className="max-w-full mx-auto flex flex-col gap-sm">
-            <Button
-              className="w-full uppercase tracking-widest"
-              variant="secondary"
-              onClick={() => {
-                // No separate abstain event exists — simply not casting a
-                // game:vote is what the server treats as abstaining.
-                setHasVoted(true)
-                setSelectedId(null)
-              }}
-            >
-              Abstain
-            </Button>
-          </div>
-        </div>
-      )}
-      
-      <Dialog open={!!confirmId} onOpenChange={(open) => !open && setConfirmId(null)}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle className="uppercase text-mafia-crimson">Vote to eliminate {players.find(p => p.id === confirmId)?.name}?</DialogTitle>
-            <DialogDescription>
-              This action is irreversible for this phase.
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button variant="secondary" onClick={() => setConfirmId(null)}>Cancel</Button>
-            <Button variant="danger" onClick={() => {
-              if (confirmId) socketClient.emit('game:vote', { targetId: confirmId })
-              setHasVoted(true)
-              setSelectedId(confirmId)
-              setConfirmId(null)
-            }}>Confirm</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-      {hasVoted && (
+      {!isDead && (
         <div className="fixed bottom-0 left-0 w-full p-gutter bg-surface border-t border-border-subtle pb-[max(16px,env(safe-area-inset-bottom))] z-50">
           <div className="max-w-full mx-auto">
             <Button
               className="w-full uppercase tracking-widest"
-              variant="secondary"
-              disabled
+              variant={selectedId === null ? "primary" : "secondary"}
+              onClick={handleAbstain}
             >
-              Waiting for others...
+              {selectedId === null ? "Abstaining" : "Abstain Instead"}
             </Button>
           </div>
         </div>

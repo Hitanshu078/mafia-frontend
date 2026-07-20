@@ -19,9 +19,11 @@ export type ClientEventMap = {
   'game:start': () => void;
   'game:cancel_start': () => void;
   'game:acknowledge_role': () => void;
-  'game:night_action': (payload: { targetId: string }) => void;
-  'game:vote': (payload: { targetId: string }) => void;
+  // targetId: null retracts the current selection (deselect/abstain).
+  'game:night_action': (payload: { targetId: string | null }) => void;
+  'game:vote': (payload: { targetId: string | null }) => void;
   'game:extend_timer': () => void;
+  'game:end_discussion': () => void;
   'game:play_again': () => void;
   'player:rejoin': (payload: { sessionToken: string }) => void;
 };

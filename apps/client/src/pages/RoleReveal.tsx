@@ -3,12 +3,19 @@ import { Header } from "@/components/ui/header"
 import { Menu, Fingerprint, EyeOff, CheckCircle } from "lucide-react"
 import { BlurFade } from "@/components/magicui/blur-fade"
 import { roleIcons } from "@/components/roles/RoleIcons"
+import { playerAvatarUrl } from "@/lib/avatar"
+
+export interface RoleRevealAlly {
+  id: string
+  name: string
+  avatarId: number
+}
 
 export interface RoleRevealProps {
   role: 'mafia' | 'doctor' | 'detective' | 'villager'
   onAcknowledge?: () => void
   isAcknowledged?: boolean
-  allies?: string[]
+  allies?: RoleRevealAlly[]
 }
 
 export function RoleReveal({ role, onAcknowledge, isAcknowledged = false, allies = [] }: RoleRevealProps) {
@@ -97,8 +104,11 @@ export function RoleReveal({ role, onAcknowledge, isAcknowledged = false, allies
                   <h3 className="font-label-sm text-label-sm text-mafia-crimson uppercase tracking-widest mb-xs">THE SYNDICATE</h3>
                   <div className="flex flex-col gap-xs items-center">
                     {allies.map((ally, idx) => (
-                      <BlurFade key={ally} delay={0.25 + idx * 0.15} inView>
-                        <span className="font-body-md text-body-md text-on-surface">{ally}</span>
+                      <BlurFade key={ally.id} delay={0.25 + idx * 0.15} inView>
+                        <span className="flex items-center gap-xs">
+                          <img src={playerAvatarUrl(ally.avatarId)} alt="" className="w-5 h-5 rounded-full" />
+                          <span className="font-body-md text-body-md text-on-surface">{ally.name}</span>
+                        </span>
                       </BlurFade>
                     ))}
                   </div>

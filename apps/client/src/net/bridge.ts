@@ -1,6 +1,7 @@
 import { socketClient } from './socketClient';
 import { useGameStore } from '../game/gameStore';
 import { toast } from '../hooks/use-toast';
+import { playSound, setSoundEffectsEnabled } from '../lib/sounds';
 
 let initialized = false;
 
@@ -16,21 +17,56 @@ export function initSocketBridge(): void {
 
   const store = useGameStore.getState();
 
-  socketClient.on('room:created', store.applyRoomCreated);
-  socketClient.on('room:joined', store.applyRoomJoined);
-  socketClient.on('room:updated', store.applyRoomUpdated);
+  useGameStore.subscribe((state, prevState) => {
+    if (state.settings?.soundEffects !== prevState.settings?.soundEffects) {
+      setSoundEffectsEnabled(state.settings?.soundEffects ?? true);
+    }
+  });
+
+  socketClient.on('room:created', (payload) => {
+    store.applyRoomCreated(payload);
+    playSound('lobbyJoin');
+  });
+  socketClient.on('room:joined', (payload) => {
+    store.applyRoomJoined(payload);
+    playSound('lobbyJoin');
+  });
+  socketClient.on('room:updated', (payload) => {
+    const previousCount = useGameStore.getState().players.length;
+    store.applyRoomUpdated(payload);
+    if (payload.players.length > previousCount) playSound('playerJoined');
+  });
   socketClient.on('room:host_transferred', store.applyRoomHostTransferred);
   socketClient.on('game:countdown', store.applyGameCountdown);
   socketClient.on('game:cancelled', store.applyGameCancelled);
-  socketClient.on('game:role', store.applyGameRole);
-  socketClient.on('game:phase', store.applyGamePhase);
+  socketClient.on('game:role', (payload) => {
+    store.applyGameRole(payload);
+    playSound('roleReveal');
+  });
+  socketClient.on('game:phase', (payload) => {
+    store.applyGamePhase(payload);
+    if (payload.phase === 'countdown') playSound('gameStart');
+    else if (payload.phase === 'night') playSound('nightBegins');
+    else if (payload.phase === 'discussion') playSound('dayBegins');
+  });
   socketClient.on('game:night_ack', store.applyGameNightAck);
-  socketClient.on('game:dawn', store.applyDawnResult);
+  socketClient.on('game:dawn', (payload) => {
+    store.applyDawnResult(payload);
+    if (payload.killed) playSound('playerEliminated');
+  });
   socketClient.on('game:detective_result', store.applyGameDetectiveResult);
   socketClient.on('game:vote_count', store.applyGameVoteCount);
   socketClient.on('game:vote_extension', store.applyGameVoteExtension);
-  socketClient.on('game:vote_results', store.applyGameVoteResults);
-  socketClient.on('game:over', store.applyGameOver);
+  socketClient.on('game:vote_results', (payload) => {
+    store.applyGameVoteResults(payload);
+    if (payload.eliminated) playSound('playerEliminated');
+  });
+  socketClient.on('game:over', (payload) => {
+    const myRole = useGameStore.getState().myRole;
+    const won = myRole ? (payload.winner === 'mafia') === (myRole === 'mafia') : payload.winner === 'city';
+    store.applyGameOver(payload);
+    playSound(won ? 'victory' : 'defeat');
+  });
   socketClient.on('player:reconnected', store.applyPlayerReconnected);
 
   socketClient.on('room:kicked', () => {

@@ -1,9 +1,12 @@
+import * as React from "react"
 import { useGameStore } from "@/game/gameStore"
 import { PlayerCard } from "@/components/ui/player-card"
 import { Header } from "@/components/ui/header"
-import { MessageSquare, Clock } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { MessageSquare, Clock, SkipForward } from "lucide-react"
 import { socketClient } from "@/net/socketClient"
 import { formatCountdown } from "@/lib/time"
+import { useTimerSound } from "@/hooks/use-timer-sound"
 
 export interface DiscussionProps {
   devTimer?: string
@@ -14,6 +17,10 @@ export default function Discussion({ devTimer }: DiscussionProps) {
 
   const isHost = players.find(p => p.id === myPlayerId)?.isHost ?? false
   const displayTimer = devTimer || formatCountdown(timerExpiresAt, localTimeMs)
+
+  useTimerSound(timerExpiresAt, localTimeMs)
+
+  const [ending, setEnding] = React.useState(false)
 
   return (
     <div className="relative w-full h-full min-h-[100dvh] bg-surface flex flex-col">
@@ -49,16 +56,30 @@ export default function Discussion({ devTimer }: DiscussionProps) {
         </div>
       </main>
 
-      {isHost && settings?.allowHostExtension && (
+      {isHost && (
         <div className="fixed bottom-0 left-0 w-full p-gutter bg-surface-panel/90 backdrop-blur-md border-t border-border-strong pb-[max(16px,env(safe-area-inset-bottom))] z-50">
-          <div className="max-w-full mx-auto">
-            <button
-              className="w-full h-tap-target flex items-center justify-center gap-sm border border-border-strong text-on-surface-secondary hover:border-primary hover:text-primary transition-colors uppercase tracking-widest font-label-md text-label-md"
-              onClick={() => socketClient.emit("game:extend_timer")}
+          <div className="max-w-full mx-auto flex gap-sm">
+            {settings?.allowHostExtension && (
+              <button
+                className="flex-1 h-tap-target flex items-center justify-center gap-sm border border-border-strong text-on-surface-secondary hover:border-primary hover:text-primary transition-colors uppercase tracking-widest font-label-md text-label-md rounded-md"
+                onClick={() => socketClient.emit("game:extend_timer")}
+              >
+                <Clock className="w-5 h-5" />
+                Add 30s
+              </button>
+            )}
+            <Button
+              className="flex-1 uppercase tracking-widest flex items-center justify-center gap-sm"
+              variant="primary"
+              disabled={ending}
+              onClick={() => {
+                setEnding(true)
+                socketClient.emit("game:end_discussion")
+              }}
             >
-              <Clock className="w-5 h-5" />
-              Add 30s
-            </button>
+              <SkipForward className="w-5 h-5" />
+              End Discussion
+            </Button>
           </div>
         </div>
       )}
