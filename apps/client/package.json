@@ -4,9 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "predev": "pnpm --filter mafia-app build:tokens",
+    "predev": "pnpm -w build:tokens",
     "dev": "vite",
-    "prebuild": "pnpm --filter mafia-app build:tokens",
+    "prebuild": "pnpm -w build:tokens",
     "build": "tsc -b && vite build",
     "lint": "oxlint && eslint . && tsx ../../scripts/check-tokens.ts",
     "preview": "vite preview"
